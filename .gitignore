@@ -1,0 +1,35 @@
+# Abhängigkeiten
+node_modules/
+
+# Build-Ausgabe
+dist/
+.astro/
+.wrangler/
+
+# Tina: wird bei jedem Start/Build neu erzeugt
+# (tina/tina-lock.json MUSS committet werden, Tina Cloud braucht sie)
+tina/__generated__/
+public/admin/
+
+# Alte Website-Bilder (lokale Sicherung, nicht ins Repo)
+alt/
+
+# Umgebungsvariablen und Geheimnisse
+.env
+.env.*
+!.env.example
+.dev.vars*
+
+# Logs und System
+*.log
+npm-debug.log*
+pnpm-debug.log*
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor (Ausnahme: gemeinsame Empfehlungen für VS Code)
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+.idea/

@@ -1,0 +1,56 @@
+---
+import TinaIsland from '@tinacms/astro/TinaIsland.astro';
+
+import SeiteInhalt from '../components/SeiteInhalt.astro';
+import TerminListe from '../components/TerminListe.astro';
+import Basis from '../layouts/Basis.astro';
+import { getAngebote, getKommendeTermine, getSeite } from '../lib/data';
+import { islands } from '../lib/islands';
+
+const slug = 'startseite';
+const seite = (await getSeite(slug)).data.seite;
+const angebote = await getAngebote();
+const termine = (await getKommendeTermine()).slice(0, 3);
+---
+
+<Basis titel={seite.titel} beschreibung={seite.beschreibung}>
+  <TinaIsland name="seite" wrapper={islands.seite.wrapper} params={{ slug }} primary>
+    <SeiteInhalt data={seite} />
+  </TinaIsland>
+
+  <section class="mt-12" aria-labelledby="angebote-titel">
+    <h2 id="angebote-titel" class="mb-4 text-2xl font-bold text-hof-900">
+      Unsere Angebote
+    </h2>
+    <ul class="grid gap-4 sm:grid-cols-2">
+      {angebote.map((a) => (
+        <li class="rounded-xl bg-white p-5 shadow-sm">
+          <a
+            href={`/angebote/${a._sys.filename}`}
+            class="text-lg font-bold text-hof-700 hover:underline"
+          >
+            {a.titel}
+          </a>
+          <p class="mt-1">{a.kurztext}</p>
+          {a.status === 'hinweis' && a.hinweis && (
+            <p class="mt-2 text-sm font-semibold text-amber-800">{a.hinweis}</p>
+          )}
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  {termine.length > 0 && (
+    <section class="mt-12" aria-labelledby="termine-titel">
+      <h2 id="termine-titel" class="mb-4 text-2xl font-bold text-hof-900">
+        Nächste Termine
+      </h2>
+      <TerminListe termine={termine} />
+      <p class="mt-4">
+        <a href="/termine" class="font-semibold text-hof-700 hover:underline">
+          Alle Termine
+        </a>
+      </p>
+    </section>
+  )}
+</Basis>

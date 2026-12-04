@@ -1,0 +1,351 @@
+# Erlebnisbauernhof Schwarz – Neubau hoferlebnis.at
+
+Umsetzungsplan für den kompletten Neubau von **www.hoferlebnis.at** (Erlebnisbauernhof in Münzkirchen) inkl. einfacher Admin-Oberfläche.
+
+- **Arbeitsverzeichnis:** `C:\git\HoferlebnisWebsite`
+- **IDE:** Visual Studio Code
+- **Projekt-Board:** https://github.com/users/gabrielkothi/projects/1
+- **Stand:** 04.12.2026, v4 (Phase 0 erledigt, Hosting auf Cloudflare Workers umgestellt)
+
+---
+
+## Aktueller Stand
+
+- **Phase 0 erledigt:** Astro 7 + Tailwind 4 + TinaCMS-Gerüst liegt im Repo `gabrielkothi/hoferlebnis-website` (Branch `main`). Build, Typprüfung, Lint und visuelles Bearbeiten im Admin (Local Mode) getestet.
+- Alte Bilder sind gesichert (`alt/bilder/`, nicht im Repo). Das alte Logo liegt unter `public/uploads/logo.png`.
+- **Änderung:** Hosting auf **Cloudflare Workers** statt Pages (siehe 3.2).
+- Arbeitsweise: Claude baut und testet in der Cloud und pusht ins Repo, Gabriel macht `git pull`.
+- **Nächster Schritt:** Design-Entwürfe A/B/C (Phase 2).
+
+## 0. Startreife – was zum Programmieren nötig ist (und was nicht)
+
+**Nötig, um mit dem Programmieren zu starten:**
+
+- [x] `setup.ps1` ausgeführt (VS Code, Git, Node.js LTS, pnpm, GitHub CLI, Erweiterungen)
+- [ ] Git-Identität gesetzt (`git config --global user.name / user.email`)
+- [ ] `gh auth login` mit dem GitHub-Account `gabrielkothi`
+- [ ] GitHub-Repo `gabrielkothi/hoferlebnis-website` angelegt und nach `C:\git\HoferlebnisWebsite` geklont
+
+**Erst später nötig, blockiert den Start NICHT:**
+
+| Was                                | Spätestens bei                                                                         |
+| ---------------------------------- | -------------------------------------------------------------------------------------- |
+| Endgültiges Design                 | Phase 3 (Styling). Das Gerüst, das Inhaltsmodell und der Admin können vorher entstehen |
+| Cloudflare-Account (Hosting)       | Phase 3, wenn der erste Vorschau-Link gebraucht wird                                   |
+| Tina-Cloud-Account                 | Phase 4. Lokal läuft Tina ohne Cloud (Local Mode)                                      |
+| Neue Fotos, Impressumsdaten        | Phase 5. Bis dahin alte Fotos und Platzhalter                                          |
+| Formular-Dienst / Empfängeradresse | Phase 3 (Test mit privater Adresse möglich)                                            |
+| Google-Analytics-Property          | Phase 5                                                                                |
+| **Domain + E-Mail (Tech-Media)**   | **Erst beim Livegang (Phase 6).** Bis dahin läuft alles unter `*.workers.dev`          |
+
+---
+
+## 1. Ziele
+
+1. **Moderne Website**: schnell, mobil zuerst, barrierearm, gut bei Google auffindbar.
+2. **Admin-Ansicht für Nicht-Techniker**: Mama ändert Texte, Bilder und Termine selbst und kann das Layout dabei nicht kaputt machen.
+3. **Rechtlich sauber**: neues Impressum und neue Datenschutzerklärung nach österreichischem Recht. Alte Texte werden **nicht** übernommen.
+4. **Design wird vorher abgestimmt**: mehrere Optionen zur Auswahl, gestylt wird erst nach Freigabe.
+5. **So günstig wie möglich**: kein eigener Server, Gratis-Stufen wo möglich.
+6. **Unabhängigkeit**: Website, Domain und E-Mail liegen künftig in **eigenen Accounts** der Familie, nicht mehr bei Tech-Media.
+7. **So schnell wie möglich live**, ohne bei Recht und Qualität zu sparen.
+
+## 2. Abgestimmte Entscheidungen
+
+| Thema           | Entscheidung                                                                                                          |
+| --------------- | --------------------------------------------------------------------------------------------------------------------- |
+| Auftritt / Name | **Erlebnisbauernhof Schwarz** (Domain bleibt hoferlebnis.at)                                                          |
+| Logo            | Vorerst das **alte Logo**. Ein neues kommt eventuell später, deshalb ist es im Admin austauschbar.                    |
+| Preise          | **Wie derzeit**: Preise und Angaben der alten Unterseiten werden übernommen, im Admin änderbar                        |
+| Anrede          | Durchgehend **du / ihr**                                                                                              |
+| Admin / CMS     | **TinaCMS** mit Tina Cloud, Gratis-Plan (2 Benutzer: Gabriel + Mama)                                                  |
+| Hosting         | **Cloudflare Workers**, Gratis-Plan, eigener Account (**geändert** von Netlify und dann von Pages, Begründung in 3.2) |
+| Domain          | Bleibt **hoferlebnis.at**, Umzug weg von Tech-Media in eigenen Account (**TODO**, erst zum Livegang)                  |
+| E-Mail          | Gemeinsame Hof-Adresse `info@hoferlebnis.at`, künftig selbst verwaltet (**TODO**)                                     |
+| Kontaktformular | Anfragen gehen an die **gemeinsame Hof-Adresse**                                                                      |
+| Aktuelles       | **Termine / Veranstaltungen** (vergangene Termine werden automatisch ausgeblendet)                                    |
+| Social Media    | **Facebook** (facebook.com/hoferlebnis)                                                                               |
+| Fotos           | **Alte Website-Fotos + neue eigene Fotos**                                                                            |
+| Testen          | **Vorschau-Link** für jede Änderung, live erst nach Freigabe                                                          |
+| Statistik       | **Google Analytics 4** (gratis), dafür ist ein Cookie-Banner nötig (siehe 3.5)                                        |
+| Zeitplan        | **So schnell wie möglich**                                                                                            |
+
+## 3. Technik
+
+### 3.1 Stack
+
+| Baustein  | Wahl                                                                                          | Hinweis                                                                                                                                                         |
+| --------- | --------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Framework | **Astro** (TypeScript), `output: 'static'`                                                    | Erzeugt statische, sehr schnelle Seiten                                                                                                                         |
+| Styling   | **Tailwind CSS**                                                                              |                                                                                                                                                                 |
+| CMS       | **TinaCMS** + `@tinacms/astro`                                                                | Visuelles Bearbeiten ohne React. Bei statischer Ausgabe werden die bearbeitbaren Bereiche in `<TinaIsland>` gekapselt. Klick-zum-Bearbeiten über `tinaField()`. |
+| Code      | GitHub-Repo `gabrielkothi/hoferlebnis-website`                                                | Jede Inhaltsänderung ist ein Commit und lässt sich rückgängig machen                                                                                            |
+| Hosting   | **Cloudflare Workers** (Free) mit statischen Dateien                                          | Vorschau-Link pro Branch/PR, HTTPS, eigene Domain später. Statische Seiten kosten keine Worker-Anfragen, nur die Admin-Route `/tina-island/*` läuft als Worker  |
+| Formular  | Externer Formular-Dienst mit Gratis-Stufe (z. B. Web3Forms, Formspree, splitforms) + Honeypot | Auswahl in Phase 3. Funktioniert auch ohne eigene Domain                                                                                                        |
+| Bilder    | Astro-Bildoptimierung (AVIF/WebP)                                                             | Große Handyfotos werden beim Build verkleinert                                                                                                                  |
+| Schriften | Lokal eingebunden (`@fontsource`)                                                             | Kein Google-Fonts-CDN (DSGVO)                                                                                                                                   |
+| Node      | Aktuelle **LTS**-Version, in `.nvmrc` und `package.json` (`engines`) festgehalten             | Gleiche Version lokal und beim Hoster                                                                                                                           |
+
+### 3.2 Warum Cloudflare Workers (statt Netlify bzw. Pages)
+
+Jedes Speichern im Admin erzeugt einen Commit und damit einen neuen Live-Deploy.
+
+- **Netlify Free:** 300 Credits pro Monat, ein Live-Deploy kostet 15 Credits. Das sind **höchstens ca. 20 Live-Deploys im Monat**, und Traffic geht zusätzlich von den Credits ab. Sind die Credits aufgebraucht, wird die Seite pausiert. Zu knapp.
+- **Cloudflare Pages:** Der aktuelle Astro-Adapter (`@astrojs/cloudflare` v14) unterstützt Pages **nicht mehr**, nur noch Workers. TinaCMS braucht bei statischen Seiten einen Adapter für die Bearbeiten-Route. Pages fällt damit weg.
+- **Cloudflare Workers Free (gewählt):** 3.000 Build-Minuten pro Monat (ein Build dauert ca. 1–2 Minuten, das reicht für weit über 500 Builds), statische Dateien unbegrenzt und gratis, 100.000 Worker-Anfragen pro Tag (braucht nur der Admin), Vorschau-Link pro Branch inklusive (als Kommentar im Pull Request).
+- Nachteil wie bei Pages: Es gibt kein eingebautes Formular. Deshalb nutzen wir einen externen Formular-Dienst (siehe 3.1).
+- Hinweis: Der Adapter legt automatisch einen KV-Speicher für Sitzungen an. Wir nutzen ihn nicht, er ist im Gratis-Plan enthalten.
+
+### 3.3 Kosten (Stand: Recherche 04.12.2026, vor Abschluss erneut prüfen)
+
+| Posten                | Erwartete Kosten                         |
+| --------------------- | ---------------------------------------- |
+| Tina Cloud            | Gratis-Plan mit **2 Benutzern**          |
+| Cloudflare Workers    | Gratis (3.000 Build-Minuten/Monat)       |
+| Formular-Dienst       | Gratis-Stufe                             |
+| Google Analytics 4    | Gratis                                   |
+| Domain hoferlebnis.at | Jahresgebühr beim neuen Registrar (TODO) |
+| E-Mail                | Je nach Anbieter (TODO, siehe 3.6)       |
+
+### 3.4 Git-Workflow & Deployment
+
+```
+Gabriel (VS Code) ─► feature/xyz ─► Pull Request ─► Cloudflare-Vorschau-Link ─► prüfen ─► Merge auf main ─► live
+Mama (Tina-Admin) ─────────────────────────────► Commit direkt auf main ─────────────────────────────────► live
+```
+
+- `main` ist geschützt: Gabriel merged nur per Pull Request, Tina darf direkt committen.
+- Branch-Namen: `feature/...`, `fix/...`, `content/...`
+- Commit-Nachrichten auf Deutsch, kurz und beschreibend
+- **Vor dem Livegang:** Die Seite läuft unter `hoferlebnis.<account>.workers.dev` mit `noindex`, damit Google sie noch nicht aufnimmt.
+- **Rückgängig machen:** Jede Änderung ist ein Commit, jeder Stand lässt sich wiederherstellen. Cloudflare kann außerdem auf frühere Deployments zurückrollen.
+
+### 3.5 Google Analytics & Cookie-Banner
+
+- GA4 setzt Cookies, deshalb ist nach DSGVO eine **Einwilligung vorher** nötig. Wir brauchen also einen Cookie-Banner mit „Akzeptieren“ und „Ablehnen“ gleichwertig.
+- Umsetzung: _vanilla-cookieconsent_ + **Google Consent Mode v2**. GA lädt erst nach Zustimmung.
+- **Hinweis:** Cloudflare bietet eine kostenlose, cookie-freie Web-Analyse an, die ohne Banner auskommt. Sie ist weniger detailliert als GA, wäre aber die einfachere Variante. Entscheidung bleibt GA4, außer der Banner stört.
+
+### 3.6 Domain & E-Mail – TODO (parallel, Pflicht erst zum Livegang)
+
+- [ ] **Bei Tech-Media klären:** Läuft `@hoferlebnis.at`-E-Mail über sie? Welche Postfächer und Weiterleitungen gibt es? Wer ist eingetragener Domain-Inhaber?
+- [ ] **Auth-Code** (Transfer-Code) für hoferlebnis.at anfordern
+- [ ] **Export der alten Seite** und **Original-Logo** (SVG/hochauflösend) bei Tech-Media anfragen
+- [ ] Anbieter für Domain + E-Mail vergleichen. Kandidaten: österreichische Hoster mit Domain+Mail-Paket (z. B. World4You, easyname) oder reine Mail-Dienste (z. B. Zoho Mail, Proton, Microsoft 365, Google Workspace). Kriterien: Preis, EU-Serverstandort, Webmail + Handy-App für Mama.
+- [ ] DNS-Verwaltung: beim neuen Registrar oder kostenlos bei Cloudflare
+- [ ] Neues Postfach `info@hoferlebnis.at` anlegen, **bevor** die Domain umzieht
+- [ ] Alte E-Mails per IMAP ins neue Postfach umziehen
+- [ ] Domain-Transfer, DNS setzen: MX, SPF, DKIM, DMARC, Website-Einträge für Cloudflare Workers
+- [ ] Senden und Empfangen testen, Handy und PC von Mama umstellen
+- [ ] Erst danach Vertrag bei Tech-Media kündigen
+
+> **Wichtig:** Die Domain zieht erst um, wenn das neue Postfach bereit ist, sonst gehen E-Mails verloren. Die Anfrage an Tech-Media sollte **sofort** rausgehen, weil die Antwort dauern kann.
+
+## 4. Seitenstruktur
+
+```
+/                       Startseite
+/ueber-uns              Über uns (Familie, Hof, Tiere)
+/angebote               Übersicht
+  /angebote/erlebnisnachmittage
+  /angebote/schule-am-bauernhof
+  /angebote/kindergeburtstag
+  /angebote/ausfluege
+  /angebote/vermietung
+/termine                Termine & Veranstaltungen (ersetzt "Aktuelles")
+/fotos                  Galerie (Alben)
+/anfahrt                Karte, Wegbeschreibung, Parken
+/kontakt                Formular + Kontaktdaten
+/impressum              NEU
+/datenschutz            NEU
+/admin                  Tina-Admin (nicht verlinkt, noindex)
+```
+
+- **301-Weiterleitungen** über die Cloudflare-Datei `_redirects`, für alle alten `index.php/...`-URLs (inkl. `/index.php/aktuelles` → `/termine`).
+- Die Karte bei „Anfahrt“ lädt erst nach einem Klick (Datenschutz), alternativ OpenStreetMap.
+- Eine eigene 404-Seite.
+
+### 4.1 Projektstruktur (geplant)
+
+```
+C:\git\HoferlebnisWebsite
+├─ tina/                  Tina-Schema (config.ts, collections/)
+├─ content/
+│  ├─ seiten/             Startseite, Über uns, Anfahrt, Kontakt, Impressum, Datenschutz (.md/.json)
+│  ├─ angebote/           je Angebot eine Datei
+│  ├─ termine/            je Termin eine Datei
+│  ├─ fotos/              Alben
+│  └─ einstellungen.json  Kontakt, Facebook, Logo
+├─ public/
+│  ├─ uploads/            von Mama hochgeladene Bilder (Tina Media)
+│  └─ _redirects          301-Weiterleitungen
+├─ src/
+│  ├─ components/         Header, Footer, Hero, Karten, Galerie, Termine, Formular, CookieBanner
+│  ├─ layouts/
+│  ├─ pages/
+│  └─ styles/
+├─ .vscode/extensions.json
+├─ .nvmrc
+├─ PLAN.md
+└─ setup.ps1
+```
+
+## 5. Admin-Ansicht – Anforderungen „Mama-tauglich“
+
+- [ ] Login über `/admin` mit E-Mail + Passwort (Tina Cloud)
+- [ ] **Visuelles Bearbeiten**: Der Admin sieht aus wie die Website, Text anklicken und ändern
+- [ ] Nur sinnvolle Felder bearbeitbar (Überschrift, Text, Bild, Preis), **Layout ist geschützt**
+- [ ] Bilder hochladen per Drag & Drop oder vom Handy. Bildbeschreibung ist Pflicht, Hinweis auf maximale Dateigröße (sehr große Fotos vorher verkleinern, Repo-Größe im Auge behalten)
+- [ ] **Termine**: Vorlage mit Titel, Datum, Uhrzeit, Ort/Treffpunkt, Text, Bild, „ausgebucht“-Haken
+- [ ] **Fotos**: Alben anlegen, Bilder sortieren
+- [ ] **Einstellungen** an einer Stelle: Telefon, E-Mail, Adresse, Facebook-Link, **Logo**
+- [ ] Feldbeschriftungen und Hilfetexte auf Deutsch (im Tina-Schema)
+- [ ] Hinweis im Admin: „Nach dem Speichern ist die Änderung in ca. 1–2 Minuten online“
+- [ ] Kurzanleitung für Mama (Doc mit Screenshots): „Text ändern“, „Bild tauschen“, „Termin eintragen“
+
+## 6. Design-Abstimmung
+
+**3 Design-Richtungen** als klickbare Entwürfe (Startseite + eine Angebotsseite, Desktop + Handy). Ich erstelle sie als Design-Entwürfe, die du direkt ansehen und kommentieren kannst:
+
+| Option                     | Stil                                                            | Wirkung                                          |
+| -------------------------- | --------------------------------------------------------------- | ------------------------------------------------ |
+| A – „Warm & Natürlich“     | Erdtöne (Grün, Holz, Creme), große Hof-Fotos, runde Formen      | Gemütlich, bodenständig                          |
+| B – „Modern & Klar“        | Viel Weißraum, kräftiges Grün als Akzent, Kartenlayout          | Professionell, auch für Vermietung/Fortbildungen |
+| C – „Fröhlich & Verspielt“ | Hellere Farben, Illustrationen (Tiere, Traktor), Wellen-Trenner | Kinder- und Elternfokus                          |
+
+Alle Entwürfe verwenden das **alte Logo** und die vorhandenen Fotos.
+
+Ablauf: Entwürfe zeigen → Feedback → gewählte Richtung verfeinern → **Freigabe** → Design-Tokens (Farben, Schriften, Abstände) in Tailwind übernehmen.
+
+## 7. Impressum & Datenschutz (neu)
+
+Inhalt nach § 5 ECG und § 25 MedienG (Offenlegung), ggf. § 14 UGB. **Von der Familie zu liefern:**
+
+- [ ] Betreiber: Name der Person bzw. des Betriebs hinter „Erlebnisbauernhof Schwarz“, Rechtsform
+- [ ] Anschrift, Telefon, E-Mail (`info@hoferlebnis.at`)
+- [ ] UID-Nummer und Firmenbuchnummer (falls vorhanden)
+- [ ] Unternehmensgegenstand, Kammerzugehörigkeit (z. B. Landwirtschaftskammer OÖ), Gewerbe/Behörde (falls zutreffend)
+- [ ] Grundlegende Richtung der Website (Offenlegung MedienG)
+- [ ] Bildnachweise
+
+Die Datenschutzerklärung beschreibt die tatsächlich genutzten Dienste: Cloudflare (Hosting), Tina Cloud (Admin), Formular-Dienst, Google Analytics 4 (mit Einwilligung), Karte, Facebook-Link.
+
+> Keine Rechtsberatung. Texte vor dem Livegang mit dem WKO/LK-Muster abgleichen oder prüfen lassen. **Fotos mit Kindern** nur mit schriftlichem Einverständnis der Eltern.
+
+## 8. Entwicklungsumgebung
+
+**Software** (per `setup.ps1`): Visual Studio Code, Git, Node.js (LTS), pnpm, GitHub CLI.
+
+**VS-Code-Erweiterungen:**
+
+| Erweiterung               | ID                                                                                      |
+| ------------------------- | --------------------------------------------------------------------------------------- |
+| Astro                     | `astro-build.astro-vscode`                                                              |
+| Tailwind CSS IntelliSense | `bradlc.vscode-tailwindcss`                                                             |
+| Prettier                  | `esbenp.prettier-vscode`                                                                |
+| ESLint                    | `dbaeumer.vscode-eslint`                                                                |
+| GitLens                   | `eamodio.gitlens`                                                                       |
+| GitHub Pull Requests      | `github.vscode-pull-request-github`                                                     |
+| Error Lens                | `usernamehw.errorlens`                                                                  |
+| EditorConfig              | `editorconfig.editorconfig`                                                             |
+| Rechtschreibung + Deutsch | `streetsidesoftware.code-spell-checker`, `streetsidesoftware.code-spell-checker-german` |
+| MDX                       | `unifiedjs.vscode-mdx`                                                                  |
+| Markdown All in One       | `yzhang.markdown-all-in-one`                                                            |
+
+Ausführen (PowerShell im Projektordner):
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\setup.ps1
+```
+
+## 9. Umsetzung in Phasen
+
+Weil es schnell gehen soll, laufen die Phasen teilweise **parallel**. Grobe Schätzung: **3–5 Wochen** bis live. Engpässe sind Tech-Media (nur für den Livegang), Fotos/Impressumsdaten und das Design-Feedback.
+
+| Phase               | Läuft parallel zu    | Blockiert durch                   |
+| ------------------- | -------------------- | --------------------------------- |
+| 0 Setup             | 1, 2                 | –                                 |
+| 1 Inhalte           | 0, 2                 | –                                 |
+| 2 Design            | 0, 1                 | Feedback/Freigabe                 |
+| 3 Website           | 4, 3.6               | Styling erst nach Design-Freigabe |
+| 4 Admin             | 3                    | –                                 |
+| 3.6 Domain & E-Mail | **alles, ab sofort** | Tech-Media                        |
+| 5 Recht & Qualität  | –                    | Impressumsdaten                   |
+| 6 Livegang          | –                    | Domain & E-Mail fertig            |
+
+### Phase 0 – Setup ✅ (04.12.2026)
+
+- [x] Astro-Projekt (TypeScript strict) + Tailwind + Prettier/ESLint + `.editorconfig` + `.nvmrc`
+- [x] TinaCMS mit `@tinacms/astro` im **Local Mode**: Seiten, Angebote, Termine, Fotoalben, Einstellungen mit deutschen Labels, visuelles Bearbeiten über `<TinaIsland>`
+- [x] Cloudflare-Adapter, `wrangler.jsonc`, `noindex` bis zum Livegang
+- [x] `.gitignore`, `.vscode/extensions.json`, `README.md`, erster Commit
+- [ ] Repo nach `C:\git\HoferlebnisWebsite` klonen
+- [ ] `main`-Branch schützen (GitHub → Settings → Branches)
+- [ ] Issues fürs Project-Board anlegen (`tools/issues-anlegen.ps1`, Liste in `docs/issues.json`)
+- [ ] **Anfrage an Tech-Media senden** (Abschnitt 3.6)
+
+### Phase 1 – Inhalte sammeln
+
+- [x] Inhalte der alten Seite erfasst → `docs/inhalte-alte-website.md`, Entwürfe in `content/`
+- [x] Alte Bilder gesichert (`tools/alte-bilder-sichern.ps1` → `alt/bilder/`)
+- [ ] Neue eigene Fotos sammeln
+- [ ] Texte auf „du/ihr“ umschreiben, kürzer, klare Aufrufe („Jetzt anfragen“)
+- [ ] Impressumsdaten liefern (Abschnitt 7)
+
+### Phase 2 – Design
+
+- [ ] 3 Entwürfe (A/B/C) erstellen und zeigen
+- [ ] Gewählte Richtung verfeinern → **Freigabe**
+- [ ] Design-Tokens in `tailwind`-Konfiguration übernehmen
+
+### Phase 3 – Website bauen
+
+- [ ] Cloudflare-Account anlegen, Worker mit dem Repo verbinden (Workers Builds), Vorschau-Builds für andere Branches aktivieren, `noindex` bis zum Livegang
+- [ ] Layout: Header mit Navigation (mobiles Menü), Footer mit Facebook-Link, 404-Seite
+- [ ] Komponenten: Hero, Angebots-Karten, Text+Bild, Galerie, Termin-Liste, Preisbox, FAQ, Anfrage-Button
+- [ ] Alle Seiten aus Abschnitt 4
+- [ ] Kontaktformular mit Anfrage-Typ (Geburtstag / Schule / Vermietung / Ausflug / Sonstiges) + Wunschdatum. Zum Testen an eine private Adresse, später an `info@hoferlebnis.at`
+- [ ] SEO: Titel/Beschreibungen, Open Graph, `sitemap.xml`, strukturierte Daten (LocalBusiness + Events), `_redirects`
+- [ ] Cookie-Banner + GA4 mit Consent Mode
+- [ ] Barrierefreiheit: Kontraste, Alt-Texte, Tastaturbedienung
+
+### Phase 4 – Admin (TinaCMS)
+
+- [ ] Inhaltsmodelle: Seiten, Angebote, Termine, Fotoalben, Einstellungen (deutsche Labels)
+- [ ] Visuelles Bearbeiten (`tinaField`, `TinaIsland`) auf allen Seiten
+- [ ] Tina-Cloud-Account, Projekt mit Repo verbinden, `TINA_CLIENT_ID` / `TINA_TOKEN` als Build-Variablen bei Cloudflare. Bis dahin baut Cloudflare mit `pnpm build:local`
+- [ ] Benutzer für Mama anlegen
+- [ ] **Test mit Mama**: 3 Aufgaben selbstständig lösen lassen, danach Probleme verbessern
+- [ ] Kurzanleitung schreiben
+
+### Phase 5 – Recht & Qualität
+
+- [ ] Impressum + Datenschutz mit echten Daten
+- [ ] GA4-Property anlegen, Mess-ID eintragen
+- [ ] Lighthouse-Check (Ziel 90+), Test auf Handy/Tablet
+- [ ] Formular-Test, Cookie-Banner-Test (lädt GA erst nach Zustimmung?), Links + Weiterleitungen prüfen
+
+### Phase 6 – Livegang
+
+- [ ] Voraussetzung: Domain im eigenen Account, E-Mail läuft beim neuen Anbieter
+- [ ] Domain im Cloudflare Worker verbinden, HTTPS, Weiterleitung `hoferlebnis.at` → `www.hoferlebnis.at`
+- [ ] `noindex` entfernen, Formular-Empfänger auf `info@hoferlebnis.at`
+- [ ] Alte Joomla-Seite sichern, danach abschalten
+- [ ] Google Search Console einrichten, Sitemap einreichen
+
+### Danach
+
+- Mama pflegt Inhalte selbst, Gabriel macht Technik-Updates (ca. vierteljährlich, `pnpm update`)
+- Neues Logo: einfach im Admin unter „Einstellungen“ tauschen
+- Optional später: Online-Terminanfrage/Kalender, Instagram, Gutscheine
+
+## 10. Noch offen
+
+| #   | Frage / TODO                                                               | Wer                  | Blockiert               |
+| --- | -------------------------------------------------------------------------- | -------------------- | ----------------------- |
+| 1   | E-Mail bei Tech-Media? Postfächer, Domain-Inhaber, Auth-Code, Export, Logo | Familie / Tech-Media | Livegang                |
+| 2   | Anbieter für Domain + E-Mail auswählen                                     | Gabriel              | Livegang                |
+| 3   | Impressumsdaten                                                            | Familie              | Phase 5                 |
+| 4   | Neue Fotos + Einverständnis bei Kinderfotos                                | Familie              | – (Platzhalter möglich) |
+| 5   | Design-Wahl A/B/C                                                          | Gabriel + Familie    | Styling in Phase 3      |
+| 6   | Formular-Dienst auswählen                                                  | Gabriel              | Phase 3                 |

@@ -1,0 +1,11 @@
+dist/
+.astro/
+.wrangler/
+node_modules/
+pnpm-lock.yaml
+public/admin/
+tina/__generated__/
+tina/tina-lock.json
+content/
+alt/
+*.ps1

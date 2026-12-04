@@ -1,0 +1,58 @@
+---
+import { tinaField } from '@tinacms/astro/tina-field';
+
+import type { Angebot } from '../lib/data';
+import RichText from './RichText.astro';
+
+interface Props {
+  data: Angebot;
+}
+
+const { data } = Astro.props;
+---
+
+<header class="mb-6">
+  <p class="text-sm font-semibold text-hof-600">
+    <a href="/angebote">Angebote</a>
+  </p>
+  <h1
+    class="text-3xl font-bold text-hof-900 sm:text-4xl"
+    data-tina-field={tinaField(data, 'titel')}
+  >
+    {data.titel}
+  </h1>
+  <p class="mt-2 text-lg" data-tina-field={tinaField(data, 'kurztext')}>
+    {data.kurztext}
+  </p>
+</header>
+{data.status === 'hinweis' && data.hinweis && (
+  <p
+    class="mb-6 rounded-lg border border-amber-300 bg-amber-50 p-4 font-semibold text-amber-900"
+    role="note"
+    data-tina-field={tinaField(data, 'hinweis')}
+  >
+    {data.hinweis}
+  </p>
+)}
+{data.bild?.src && (
+  <img
+    src={data.bild.src}
+    alt={data.bild.alt ?? ''}
+    class="mb-8 w-full rounded-xl object-cover"
+    data-tina-field={tinaField(data, 'bild')}
+  />
+)}
+<RichText content={data.body} field={tinaField(data, 'body')} />
+<div class="mt-8 flex flex-wrap items-center gap-4">
+  {data.preis && (
+    <p class="text-lg font-bold" data-tina-field={tinaField(data, 'preis')}>
+      {data.preis}
+    </p>
+  )}
+  <a
+    href={`/kontakt?anfrage=${encodeURIComponent(data._sys.filename)}`}
+    class="rounded-full bg-hof-600 px-6 py-3 font-bold text-white hover:bg-hof-700"
+  >
+    Jetzt anfragen
+  </a>
+</div>

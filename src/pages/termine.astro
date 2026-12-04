@@ -1,0 +1,16 @@
+---
+import TerminListe from '../components/TerminListe.astro';
+import Basis from '../layouts/Basis.astro';
+import { getKommendeTermine } from '../lib/data';
+
+const termine = await getKommendeTermine();
+---
+
+<Basis titel="Termine" beschreibung="Kommende Veranstaltungen am Erlebnisbauernhof Schwarz.">
+  <h1 class="mb-8 text-3xl font-bold text-hof-900 sm:text-4xl">Termine</h1>
+  {termine.length > 0 ? (
+    <TerminListe termine={termine} />
+  ) : (
+    <p>Derzeit sind keine Termine geplant. Schau bald wieder vorbei oder folge uns auf Facebook.</p>
+  )}
+</Basis>

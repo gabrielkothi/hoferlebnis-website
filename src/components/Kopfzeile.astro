@@ -1,0 +1,40 @@
+---
+import { tinaField } from '@tinacms/astro/tina-field';
+
+import type { Einstellungen } from '../lib/data';
+import { navigation } from '../lib/site';
+
+interface Props {
+  data: Einstellungen;
+  pfad: string;
+}
+
+const { data, pfad } = Astro.props;
+const aktiv = (href: string) => (href === '/' ? pfad === '/' : pfad.startsWith(href));
+---
+
+<div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-4">
+  <a href="/" class="flex items-center gap-3 font-bold text-hof-900">
+    {data.logo && (
+      <img src={data.logo} alt="" class="h-14 w-auto" data-tina-field={tinaField(data, 'logo')} />
+    )}
+    <span class="text-xl" data-tina-field={tinaField(data, 'name')}>
+      {data.name}
+    </span>
+  </a>
+  <nav aria-label="Hauptnavigation">
+    <ul class="flex flex-wrap gap-x-4 gap-y-1 text-sm font-semibold">
+      {navigation.map((item) => (
+        <li>
+          <a
+            href={item.href}
+            class:list={['hover:text-hof-600', aktiv(item.href) && 'text-hof-600 underline']}
+            aria-current={aktiv(item.href) ? 'page' : undefined}
+          >
+            {item.label}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+</div>

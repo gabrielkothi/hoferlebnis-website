@@ -1,0 +1,34 @@
+---
+import type { Termin } from '../lib/data';
+import { datumLang, uhrzeit } from '../lib/format';
+import RichText from './RichText.astro';
+
+interface Props {
+  termine: Termin[];
+}
+
+const { termine } = Astro.props;
+---
+
+<ul class="space-y-4">
+  {termine.map((t) => (
+    <li class="rounded-xl bg-white p-5 shadow-sm">
+      <p class="text-sm font-semibold text-hof-600">
+        <time datetime={t.datum}>
+          {datumLang(t.datum)}, {uhrzeit(t.datum)}
+          {t.ende && ` bis ${t.ende}`} Uhr
+        </time>
+        {t.ort && ` · ${t.ort}`}
+      </p>
+      <h3 class="text-xl font-bold text-hof-900">
+        {t.titel}
+        {t.ausgebucht && (
+          <span class="ml-2 rounded-full bg-red-100 px-2 py-0.5 align-middle text-sm text-red-800">
+            ausgebucht
+          </span>
+        )}
+      </h3>
+      <RichText content={t.body} class="mt-2" />
+    </li>
+  ))}
+</ul>

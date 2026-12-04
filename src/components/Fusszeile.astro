@@ -1,0 +1,60 @@
+---
+import { tinaField } from '@tinacms/astro/tina-field';
+
+import type { Einstellungen } from '../lib/data';
+import { telLink } from '../lib/format';
+
+interface Props {
+  data: Einstellungen;
+}
+
+const { data } = Astro.props;
+const k = data.kontakt;
+---
+
+<div class="mx-auto grid max-w-6xl gap-6 px-4 py-10 text-sm sm:grid-cols-3">
+  <div>
+    <p class="font-bold" data-tina-field={tinaField(data, 'name')}>
+      {data.name}
+    </p>
+    {k && (
+      <address class="not-italic" data-tina-field={tinaField(data, 'kontakt')}>
+        {k.strasse}
+        <br />
+        {k.plz} {k.ort}
+      </address>
+    )}
+  </div>
+  <div data-tina-field={k ? tinaField(data, 'kontakt') : undefined}>
+    {k?.telefon && (
+      <p>
+        Tel. <a href={telLink(k.telefon)}>{k.telefon}</a>
+      </p>
+    )}
+    {k?.mobil && (
+      <p>
+        Mobil <a href={telLink(k.mobil)}>{k.mobil}</a>
+      </p>
+    )}
+    {k?.email && (
+      <p>
+        <a href={`mailto:${k.email}`}>{k.email}</a>
+      </p>
+    )}
+  </div>
+  <div class="space-y-1">
+    {data.facebook && (
+      <p data-tina-field={tinaField(data, 'facebook')}>
+        <a href={data.facebook} rel="noopener" target="_blank">
+          Facebook
+        </a>
+      </p>
+    )}
+    <p>
+      <a href="/impressum">Impressum</a>
+    </p>
+    <p>
+      <a href="/datenschutz">Datenschutz</a>
+    </p>
+  </div>
+</div>

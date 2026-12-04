@@ -1,0 +1,18 @@
+---
+import TinaMarkdown from '@tinacms/astro/TinaMarkdown.astro';
+import type { TinaRichTextContent } from '@tinacms/astro/types';
+
+interface Props {
+  content: unknown;
+  field?: string;
+  class?: string;
+}
+
+const { content, field, class: klasse } = Astro.props;
+---
+
+{content ? (
+  <div class:list={['prose max-w-none', klasse]} data-tina-field={field}>
+    <TinaMarkdown content={content as TinaRichTextContent} />
+  </div>
+) : null}

@@ -1,0 +1,35 @@
+---
+import { tinaField } from '@tinacms/astro/tina-field';
+
+import type { Seite } from '../lib/data';
+import RichText from './RichText.astro';
+
+interface Props {
+  data: Seite;
+}
+
+const { data } = Astro.props;
+---
+
+<header class="mb-8">
+  <h1
+    class="text-3xl font-bold text-hof-900 sm:text-4xl"
+    data-tina-field={tinaField(data, 'titel')}
+  >
+    {data.titel}
+  </h1>
+  {data.untertitel && (
+    <p class="mt-2 text-lg text-hof-700" data-tina-field={tinaField(data, 'untertitel')}>
+      {data.untertitel}
+    </p>
+  )}
+</header>
+{data.titelbild?.src && (
+  <img
+    src={data.titelbild.src}
+    alt={data.titelbild.alt ?? ''}
+    class="mb-8 w-full rounded-xl object-cover"
+    data-tina-field={tinaField(data, 'titelbild')}
+  />
+)}
+<RichText content={data.body} field={tinaField(data, 'body')} />

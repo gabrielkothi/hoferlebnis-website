@@ -1,0 +1,132 @@
+[
+  {
+    "titel": "main-Branch schützen",
+    "phase": "Phase 0",
+    "text": "GitHub → Settings → Branches: Pull Request für Änderungen am Code verlangen. Tina darf weiter direkt auf main committen (bei Tina Cloud die GitHub-App als Ausnahme erlauben)."
+  },
+  {
+    "titel": "Anfrage an Tech-Media senden",
+    "phase": "Domain & E-Mail",
+    "text": "E-Mail-Hosting (Postfächer, Weiterleitungen), eingetragener Domain-Inhaber, Auth-Code für hoferlebnis.at, Export der alten Seite, Original-Logo (SVG/hochauflösend). Siehe PLAN.md 3.6."
+  },
+  {
+    "titel": "Anbieter für Domain + E-Mail auswählen",
+    "phase": "Domain & E-Mail",
+    "text": "Kandidaten und Kriterien in PLAN.md 3.6 (Preis, EU-Server, Webmail + Handy-App für Mama)."
+  },
+  {
+    "titel": "Neues Postfach info@hoferlebnis.at einrichten und alte Mails umziehen",
+    "phase": "Domain & E-Mail",
+    "text": "Postfach anlegen, BEVOR die Domain umzieht. Alte Mails per IMAP übernehmen."
+  },
+  {
+    "titel": "Domain-Transfer und DNS (MX, SPF, DKIM, DMARC)",
+    "phase": "Domain & E-Mail",
+    "text": "Erst nach fertigem Postfach. Danach Senden/Empfangen testen, Handy und PC von Mama umstellen, dann Tech-Media kündigen."
+  },
+  {
+    "titel": "Neue eigene Fotos sammeln",
+    "phase": "Phase 1",
+    "text": "Fotos mit Kindern nur mit schriftlichem Einverständnis der Eltern."
+  },
+  {
+    "titel": "Texte auf du/ihr überarbeiten",
+    "phase": "Phase 1",
+    "text": "Entwürfe liegen in content/. Kürzer, klare Aufrufe („Jetzt anfragen“)."
+  },
+  {
+    "titel": "Impressumsdaten liefern",
+    "phase": "Phase 1",
+    "text": "Betreiber, Rechtsform, UID, Firmenbuchnummer, Kammer, Behörde. Siehe PLAN.md 7."
+  },
+  {
+    "titel": "Design-Entwürfe A/B/C erstellen",
+    "phase": "Phase 2",
+    "text": "Startseite + eine Angebotsseite, Desktop + Handy, mit altem Logo und alten Fotos."
+  },
+  {
+    "titel": "Design-Richtung wählen und freigeben",
+    "phase": "Phase 2",
+    "text": "Feedback der Familie, gewählte Richtung verfeinern, Freigabe."
+  },
+  {
+    "titel": "Design-Tokens in Tailwind übernehmen",
+    "phase": "Phase 2",
+    "text": "Farben, Schriften, Abstände in src/styles/global.css (@theme)."
+  },
+  {
+    "titel": "Cloudflare-Account und Worker mit Repo verbinden",
+    "phase": "Phase 3",
+    "text": "Workers Builds mit GitHub verbinden, Build-Befehl pnpm build:local (bis Tina Cloud steht), Vorschau-Builds für andere Branches aktivieren."
+  },
+  { "titel": "Layout: Kopfzeile mit mobilem Menü, Fußzeile, 404", "phase": "Phase 3", "text": "" },
+  {
+    "titel": "Komponenten: Hero, Angebotskarten, Text+Bild, Galerie, Terminliste, FAQ, Anfrage-Button",
+    "phase": "Phase 3",
+    "text": ""
+  },
+  { "titel": "Alle Seiten nach PLAN.md 4 fertigstellen", "phase": "Phase 3", "text": "" },
+  {
+    "titel": "Formular-Dienst auswählen und Kontaktformular bauen",
+    "phase": "Phase 3",
+    "text": "Anfrage-Typ (Geburtstag / Schule / Vermietung / Ausflug / Sonstiges) + Wunschdatum, Honeypot. Test mit privater Adresse."
+  },
+  {
+    "titel": "Bildoptimierung für hochgeladene Fotos",
+    "phase": "Phase 3",
+    "text": "Bilder aus public/uploads beim Build verkleinern (AVIF/WebP)."
+  },
+  {
+    "titel": "SEO: Titel, Open Graph, Sitemap, strukturierte Daten, Weiterleitungen",
+    "phase": "Phase 3",
+    "text": "LocalBusiness + Events, public/_redirects für alle alten index.php-Adressen."
+  },
+  {
+    "titel": "Cookie-Banner + GA4 mit Consent Mode v2",
+    "phase": "Phase 3",
+    "text": "vanilla-cookieconsent, GA lädt erst nach Zustimmung."
+  },
+  {
+    "titel": "Barrierefreiheit prüfen",
+    "phase": "Phase 3",
+    "text": "Kontraste, Alt-Texte, Tastaturbedienung."
+  },
+  {
+    "titel": "Termine automatisch aktualisieren (täglicher Build)",
+    "phase": "Phase 3",
+    "text": "Vergangene Termine fallen beim Build weg. Täglicher Neu-Build per Cloudflare Deploy Hook + Cron, damit sie auch ohne Änderung verschwinden."
+  },
+  {
+    "titel": "Tina Cloud einrichten",
+    "phase": "Phase 4",
+    "text": "Account, Projekt mit Repo verbinden, TINA_CLIENT_ID / TINA_TOKEN bei Cloudflare, Build auf pnpm build umstellen."
+  },
+  { "titel": "Benutzer für Mama anlegen", "phase": "Phase 4", "text": "" },
+  {
+    "titel": "Visuelles Bearbeiten für Termine und Fotoalben",
+    "phase": "Phase 4",
+    "text": "Inseln für Listen-Seiten ergänzen."
+  },
+  {
+    "titel": "Test mit Mama (3 Aufgaben)",
+    "phase": "Phase 4",
+    "text": "Text ändern, Bild tauschen, Termin eintragen. Probleme danach verbessern."
+  },
+  { "titel": "Kurzanleitung für Mama schreiben", "phase": "Phase 4", "text": "Mit Screenshots." },
+  {
+    "titel": "Impressum und Datenschutz mit echten Daten",
+    "phase": "Phase 5",
+    "text": "Keine Rechtsberatung, mit WKO/LK-Muster abgleichen."
+  },
+  { "titel": "GA4-Property anlegen, Mess-ID eintragen", "phase": "Phase 5", "text": "" },
+  {
+    "titel": "Qualitäts-Check: Lighthouse 90+, Handy/Tablet, Formular, Cookie-Banner, Links",
+    "phase": "Phase 5",
+    "text": ""
+  },
+  {
+    "titel": "Livegang",
+    "phase": "Phase 6",
+    "text": "Domain im Worker verbinden, Weiterleitung hoferlebnis.at → www, PUBLIC_LIVE=true, robots.txt freigeben, Formular auf info@hoferlebnis.at, alte Seite sichern und abschalten, Search Console + Sitemap."
+  }
+]

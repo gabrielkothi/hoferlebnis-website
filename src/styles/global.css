@@ -1,0 +1,21 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/nunito';
+@plugin '@tailwindcss/typography';
+
+/*
+ * Vorläufige Design-Tokens. Die endgültigen Farben und Schriften kommen
+ * nach der Design-Freigabe (Phase 2).
+ */
+@theme {
+  --font-sans: 'Nunito Variable', ui-sans-serif, system-ui, sans-serif;
+  --color-hof-50: #f3f7ef;
+  --color-hof-100: #e2ecd8;
+  --color-hof-600: #4d7a2e;
+  --color-hof-700: #3c6123;
+  --color-hof-900: #233a15;
+}
+
+/* Klick-zum-Bearbeiten im Admin sichtbar machen */
+[data-tina-field] {
+  outline-offset: 2px;
+}

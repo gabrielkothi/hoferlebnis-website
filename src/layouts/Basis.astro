@@ -1,0 +1,52 @@
+---
+import '../styles/global.css';
+
+import TinaIsland from '@tinacms/astro/TinaIsland.astro';
+
+import Fusszeile from '../components/Fusszeile.astro';
+import Kopfzeile from '../components/Kopfzeile.astro';
+import { getEinstellungen } from '../lib/data';
+import { islands } from '../lib/islands';
+import { istLive } from '../lib/site';
+
+interface Props {
+  titel: string;
+  beschreibung?: string | null;
+}
+
+const { titel, beschreibung } = Astro.props;
+const einstellungen = await getEinstellungen();
+const e = einstellungen.data.einstellungen;
+const seitenTitel = titel === e.name ? e.name : `${titel} | ${e.name}`;
+const pfad = Astro.url.pathname;
+---
+
+<!doctype html>
+<html lang="de-AT">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{seitenTitel}</title>
+    {beschreibung && <meta name="description" content={beschreibung} />}
+    {!istLive && <meta name="robots" content="noindex, nofollow" />}
+    <link rel="canonical" href={new URL(pfad, Astro.site)} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:title" content={seitenTitel} />
+    {beschreibung && <meta property="og:description" content={beschreibung} />}
+    <meta property="og:locale" content="de_AT" />
+  </head>
+  <body class="flex min-h-screen flex-col bg-hof-50 font-sans text-stone-800">
+    <a href="#inhalt" class="sr-only focus:not-sr-only focus:absolute focus:p-2">
+      Zum Inhalt springen
+    </a>
+    <TinaIsland name="kopfzeile" wrapper={islands.kopfzeile.wrapper} params={{ pfad }}>
+      <Kopfzeile data={e} pfad={pfad} />
+    </TinaIsland>
+    <main id="inhalt" class="mx-auto w-full max-w-4xl flex-1 px-4 py-10">
+      <slot />
+    </main>
+    <TinaIsland name="fusszeile" wrapper={islands.fusszeile.wrapper}>
+      <Fusszeile data={e} />
+    </TinaIsland>
+  </body>
+</html>
