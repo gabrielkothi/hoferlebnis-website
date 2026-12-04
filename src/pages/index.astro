@@ -1,80 +1,89 @@
 ---
 import TinaIsland from '@tinacms/astro/TinaIsland.astro';
 
-import AngebotKarte from '../components/AngebotKarte.astro';
-import SeiteInhalt from '../components/SeiteInhalt.astro';
-import TerminListe from '../components/TerminListe.astro';
-import Basis from '../layouts/Basis.astro';
-import { getAngebote, getKommendeTermine, getSeite } from '../lib/data';
+import EventList from '../components/EventList.astro';
+import OfferCard from '../components/OfferCard.astro';
+import PageContent from '../components/PageContent.astro';
+import Picture from '../components/Picture.astro';
+import StructuredData from '../components/StructuredData.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getOffers, getPage, getSettings, getUpcomingEvents } from '../lib/content';
 import { islands } from '../lib/islands';
+import { localBusiness } from '../lib/structured-data';
 
 const slug = 'startseite';
-const seite = (await getSeite(slug)).data.seite;
-const ueberUns = (await getSeite('ueber-uns')).data.seite;
-const angebote = await getAngebote();
-const oben = angebote.slice(0, 3);
-const unten = angebote.slice(3);
-const termine = (await getKommendeTermine()).slice(0, 2);
+const page = (await getPage(slug)).data.page;
+const about = (await getPage('ueber-uns')).data.page;
+const offers = await getOffers();
+const topOffers = offers.slice(0, 3);
+const moreOffers = offers.slice(3);
+const events = (await getUpcomingEvents()).slice(0, 2);
+const settings = (await getSettings()).data.settings;
+const site = Astro.site ?? new URL(Astro.url.origin);
 ---
 
-<Basis titel={seite.titel} beschreibung={seite.beschreibung} bild={seite.titelbild?.src}>
-  <TinaIsland name="seite" wrapper={islands.seite.wrapper} params={{ slug }} primary>
-    <SeiteInhalt data={seite} />
+<BaseLayout title={page.title} description={page.description} image={page.heroImage?.src}>
+  <StructuredData slot="head" data={localBusiness(settings, site, page.heroImage?.src)} />
+  <TinaIsland name="page" wrapper={islands.page.wrapper} params={{ slug }} primary>
+    <PageContent data={page} />
   </TinaIsland>
 
   <section
     class="mx-auto flex max-w-6xl flex-col gap-8 px-4 pt-6 pb-16 sm:px-8 sm:pt-10 sm:pb-20"
-    aria-labelledby="angebote-titel"
+    aria-labelledby="offers-heading"
   >
-    <h2 id="angebote-titel" class="text-center text-4xl sm:text-[46px]">
+    <h2 id="offers-heading" class="text-center text-4xl sm:text-section">
       Was möchtest du erleben?
     </h2>
     <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-7">
-      {oben.map((a, i) => (
-        <AngebotKarte angebot={a} index={i} sofort />
+      {topOffers.map((offer, index) => (
+        <OfferCard offer={offer} index={index} eager />
       ))}
     </div>
-    {unten.length > 0 && (
+    {moreOffers.length > 0 && (
       <div class="grid gap-6 lg:grid-cols-2 lg:gap-7">
-        {unten.map((a, i) => (
-          <AngebotKarte angebot={a} index={i + 3} quer />
+        {moreOffers.map((offer, index) => (
+          <OfferCard offer={offer} index={index + 3} wide />
         ))}
       </div>
     )}
   </section>
 
-  <section class="bg-gras py-14 text-white sm:py-16">
+  <section class="bg-grass py-14 text-white sm:py-16" aria-labelledby="events-heading">
     <div class="mx-auto grid max-w-6xl items-center gap-10 px-4 sm:px-8 lg:grid-cols-2 lg:gap-12">
       <div class="flex flex-col gap-4">
-        <h2 class="text-4xl sm:text-[44px]">Bald am Hof</h2>
-        {termine.length > 0 ? (
-          <TerminListe termine={termine} kurz />
+        <h2 id="events-heading" class="text-4xl sm:text-section">
+          Bald am Hof
+        </h2>
+        {events.length > 0 ? (
+          <EventList events={events} compact headingLevel="h3" />
         ) : (
-          <p class="text-lg">
+          <p>
             Gerade sind keine Termine geplant. Schau bald wieder vorbei oder folge uns auf Facebook.
           </p>
         )}
-        <a href="/termine" class="font-extrabold text-sonne-hell hover:text-white">
-          Alle Termine →
+        <a href="/termine" class="font-extrabold text-sun-light hover:text-white">
+          Alle Termine <span aria-hidden="true">→</span>
         </a>
       </div>
       <div class="flex flex-col gap-4">
-        {ueberUns.titelbild?.src && (
-          <img
-            src={ueberUns.titelbild.src}
-            alt={ueberUns.titelbild.alt ?? ''}
+        {about.heroImage?.src && (
+          <Picture
+            src={about.heroImage.src}
+            alt={about.heroImage.alt ?? ''}
+            sizes="(min-width: 1024px) 540px, 100vw"
             loading="lazy"
-            class="h-60 w-full rounded-[var(--radius-karte)] object-cover"
+            class="h-60 w-full rounded-card object-cover"
           />
         )}
-        <p class="text-lg">
-          <b>{ueberUns.untertitel}</b> Sandra, Josef, Simon, Lara und Gabriel freuen sich auf euren
+        <p>
+          <b>{about.subtitle}</b> Sandra, Josef, Simon, Lara und Gabriel freuen sich auf euren
           Besuch.
         </p>
-        <a href="/ueber-uns" class="font-extrabold text-sonne-hell hover:text-white">
-          Mehr über uns →
+        <a href="/ueber-uns" class="font-extrabold text-sun-light hover:text-white">
+          Mehr über uns <span aria-hidden="true">→</span>
         </a>
       </div>
     </div>
   </section>
-</Basis>
+</BaseLayout>

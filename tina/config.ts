@@ -1,18 +1,18 @@
 import { defineConfig } from 'tinacms';
 
-import { Angebote } from './collections/angebote';
-import { Einstellungen } from './collections/einstellungen';
-import { Fotoalben } from './collections/fotoalben';
-import { Seiten } from './collections/seiten';
-import { Termine } from './collections/termine';
+import { albums } from './collections/albums';
+import { events } from './collections/events';
+import { offers } from './collections/offers';
+import { pages } from './collections/pages';
+import { settings } from './collections/settings';
 
-// Branch, auf den der Admin speichert. Lokal und auf Cloudflare normalerweise "main".
+// Branch the admin saves to. On Cloudflare Workers Builds the branch is WORKERS_CI_BRANCH.
 const branch =
   process.env.TINA_BRANCH || process.env.WORKERS_CI_BRANCH || process.env.GITHUB_BRANCH || 'main';
 
 export default defineConfig({
   branch,
-  // Kommen erst mit Tina Cloud (Phase 4). Lokal läuft Tina ohne diese Werte.
+  // Only needed with Tina Cloud (phase 4). Local mode works without them.
   clientId: process.env.TINA_CLIENT_ID || null,
   token: process.env.TINA_TOKEN || null,
   build: {
@@ -24,8 +24,10 @@ export default defineConfig({
       mediaRoot: 'uploads',
       publicFolder: 'public',
     },
+    // Only photos; no SVG (can contain scripts) and no other file types.
+    accept: ['jpg', 'jpeg', 'png', 'webp', 'avif'],
   },
   schema: {
-    collections: [Seiten, Angebote, Termine, Fotoalben, Einstellungen],
+    collections: [pages, offers, events, albums, settings],
   },
 });

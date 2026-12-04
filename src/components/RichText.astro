@@ -1,18 +1,23 @@
 ---
+/**
+ * Renders rich text from Tina. Content comes from trusted editors (the family)
+ * via the admin, so raw HTML nodes in it are rendered as-is by TinaMarkdown.
+ */
 import TinaMarkdown from '@tinacms/astro/TinaMarkdown.astro';
 import type { TinaRichTextContent } from '@tinacms/astro/types';
 
 interface Props {
   content: unknown;
+  /** Value from `tinaField()` for click-to-edit in the admin */
   field?: string;
   class?: string;
 }
 
-const { content, field, class: klasse } = Astro.props;
+const { content, field, class: className } = Astro.props;
 ---
 
 {content ? (
-  <div class:list={['prose max-w-none', klasse]} data-tina-field={field}>
+  <div class:list={['prose max-w-none', className]} data-tina-field={field}>
     <TinaMarkdown content={content as TinaRichTextContent} />
   </div>
 ) : null}

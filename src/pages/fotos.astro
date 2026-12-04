@@ -1,26 +1,31 @@
 ---
-import Seitenkopf from '../components/Seitenkopf.astro';
-import Basis from '../layouts/Basis.astro';
-import { getFotoalben } from '../lib/data';
+import PageHero from '../components/PageHero.astro';
+import Picture from '../components/Picture.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getAlbums } from '../lib/content';
 
-const alben = await getFotoalben();
+const albums = await getAlbums();
 ---
 
-<Basis titel="Fotos" beschreibung="Fotos vom Erlebnisbauernhof Schwarz.">
-  <Seitenkopf titel="Fotos" text="Ein paar Eindrücke von unseren Veranstaltungen am Hof." />
+<BaseLayout
+  title="Fotos"
+  description="Fotos von Erlebnisnachmittagen und Veranstaltungen am Erlebnisbauernhof Schwarz."
+>
+  <PageHero title="Fotos" lead="Ein paar Eindrücke von unseren Veranstaltungen am Hof." />
   <div class="mx-auto flex max-w-6xl flex-col gap-12 px-4 pt-6 pb-16 sm:px-8">
-    {alben.map((album) => (
+    {albums.map((album) => (
       <section>
-        <h2 class="mb-5 text-3xl sm:text-4xl">{album.titel}</h2>
-        {album.bilder && album.bilder.length > 0 ? (
+        <h2 class="mb-5 text-3xl sm:text-4xl">{album.title}</h2>
+        {album.images && album.images.length > 0 ? (
           <ul class="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4">
-            {album.bilder.map(
-              (b) =>
-                b?.src && (
+            {album.images.map(
+              (image) =>
+                image?.src && (
                   <li>
-                    <img
-                      src={b.src}
-                      alt={b.alt ?? ''}
+                    <Picture
+                      src={image.src}
+                      alt={image.alt ?? ''}
+                      sizes="(min-width: 640px) 33vw, 50vw"
                       loading="lazy"
                       class="aspect-square w-full rounded-3xl object-cover"
                     />
@@ -34,4 +39,4 @@ const alben = await getFotoalben();
       </section>
     ))}
   </div>
-</Basis>
+</BaseLayout>

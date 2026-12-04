@@ -1,0 +1,134 @@
+---
+import { tinaField } from '@tinacms/astro/tina-field';
+
+import type { Settings } from '../lib/content';
+import { navigation } from '../lib/site';
+
+interface Props {
+  data: Settings;
+  /** Current path, to highlight the active menu item */
+  path: string;
+}
+
+const { data, path } = Astro.props;
+const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
+// Desktop shows "Start" via the logo and "Kontakt" via the button.
+const desktopItems = navigation.filter((item) => item.href !== '/' && item.href !== '/kontakt');
+// The design shows the farm name on two lines with the last word in red.
+const [firstLine, ...rest] = data.name.split(' ');
+const secondLine = rest.join(' ');
+---
+
+<div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-8 sm:py-4">
+  <a href="/" class="flex items-center gap-3 text-ink no-underline hover:text-ink">
+    {data.logo && (
+      <img
+        src={data.logo}
+        alt=""
+        width="273"
+        height="228"
+        class="h-12 w-auto sm:h-16"
+        data-tina-field={tinaField(data, 'logo')}
+      />
+    )}
+    <span
+      class="font-display text-lg leading-none font-extrabold sm:text-2xl"
+      data-tina-field={tinaField(data, 'name')}
+    >
+      {firstLine}
+      <br />
+      <span class="text-tomato">{secondLine}</span>
+    </span>
+  </a>
+
+  <nav aria-label="Hauptnavigation" class="hidden lg:block">
+    <ul class="flex gap-1 text-base font-extrabold">
+      {desktopItems.map((item) => (
+        <li>
+          <a
+            href={item.href}
+            class:list={[
+              'block rounded-full px-4 py-2.5 text-ink no-underline hover:bg-white/70 hover:text-ink',
+              isActive(item.href) && 'bg-white',
+            ]}
+            aria-current={isActive(item.href) ? 'page' : undefined}
+          >
+            {item.label}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+
+  <div class="flex items-center gap-3">
+    <a href="/kontakt" class="btn-accent hidden px-6 py-2.5 sm:inline-flex">
+      Anfragen
+    </a>
+    <button
+      type="button"
+      class="flex size-12 items-center justify-center rounded-full bg-sun text-ink shadow-[0_4px_0_var(--color-sun-dark)] lg:hidden"
+      aria-label="Menü öffnen"
+      aria-expanded="false"
+      aria-controls="mobile-menu"
+      data-menu-toggle
+    >
+      <svg
+        width="24"
+        height="24"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.4"
+        stroke-linecap="round"
+        aria-hidden="true"
+      >
+        <path d="M4 7h16M4 12h16M4 17h16"></path>
+      </svg>
+    </button>
+  </div>
+</div>
+
+<nav id="mobile-menu" aria-label="Menü" class="px-4 pb-4 lg:hidden" hidden data-menu>
+  <ul class="flex flex-col gap-1 rounded-3xl bg-white p-3 text-lg font-extrabold shadow-sm">
+    {navigation.map((item) => (
+      <li>
+        <a
+          href={item.href}
+          class:list={[
+            'block rounded-2xl px-4 py-3 text-ink no-underline hover:bg-sky hover:text-ink',
+            isActive(item.href) && 'bg-sky',
+          ]}
+          aria-current={isActive(item.href) ? 'page' : undefined}
+        >
+          {item.label}
+        </a>
+      </li>
+    ))}
+  </ul>
+</nav>
+
+<script>
+  // Listeners live on the document so they survive re-renders in the admin's visual editor.
+  function setMenuOpen(open: boolean) {
+    const toggle = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
+    const menu = document.querySelector<HTMLElement>('[data-menu]');
+    if (!toggle || !menu) return;
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute('aria-label', open ? 'Menü schließen' : 'Menü öffnen');
+    menu.hidden = !open;
+  }
+
+  document.addEventListener('click', (event) => {
+    const toggle = (event.target as Element).closest('[data-menu-toggle]');
+    if (!toggle) return;
+    setMenuOpen(toggle.getAttribute('aria-expanded') !== 'true');
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape') return;
+    const toggle = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
+    if (toggle?.getAttribute('aria-expanded') !== 'true') return;
+    setMenuOpen(false);
+    toggle.focus();
+  });
+</script>

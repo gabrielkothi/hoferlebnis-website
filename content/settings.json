@@ -1,0 +1,18 @@
+{
+  "name": "Erlebnisbauernhof Schwarz",
+  "tagline": "Der Kindertreff im Bezirk Schärding",
+  "logo": "/uploads/logo.png",
+  "contact": {
+    "street": "Wilhelming 2",
+    "postalCode": "4792",
+    "city": "Münzkirchen",
+    "phone": "+43 7716 74 19",
+    "mobile": "+43 676 701 61 59",
+    "email": "info@hoferlebnis.at"
+  },
+  "location": {
+    "latitude": 48.4652,
+    "longitude": 13.614
+  },
+  "facebook": "https://www.facebook.com/hoferlebnis/"
+}

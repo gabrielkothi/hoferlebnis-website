@@ -1,0 +1,77 @@
+---
+import { tinaField } from '@tinacms/astro/tina-field';
+
+import type { Settings } from '../lib/content';
+import { phoneHref } from '../lib/format';
+
+interface Props {
+  data: Settings;
+}
+
+const { data } = Astro.props;
+const contact = data.contact;
+const linkClass = 'text-sun-light underline-offset-4 hover:text-white';
+---
+
+<div class="mx-auto flex max-w-6xl flex-col justify-between gap-8 px-4 py-10 text-base sm:flex-row sm:px-8 sm:py-12">
+  <div data-tina-field={contact ? tinaField(data, 'contact') : undefined}>
+    <p
+      class="font-display text-xl font-extrabold text-white"
+      data-tina-field={tinaField(data, 'name')}
+    >
+      {data.name}
+    </p>
+    {contact && (
+      <address class="not-italic">
+        {contact.street} · {contact.postalCode} {contact.city}
+        <br />
+        {contact.phone && (
+          <>
+            Tel.{' '}
+            <a class={linkClass} href={phoneHref(contact.phone)}>
+              {contact.phone}
+            </a>
+          </>
+        )}
+        {contact.mobile && (
+          <>
+            {' '}
+            · Mobil{' '}
+            <a class={linkClass} href={phoneHref(contact.mobile)}>
+              {contact.mobile}
+            </a>
+          </>
+        )}
+        {contact.email && (
+          <>
+            <br />
+            <a class={linkClass} href={`mailto:${contact.email}`}>
+              {contact.email}
+            </a>
+          </>
+        )}
+      </address>
+    )}
+  </div>
+  <nav aria-label="Rechtliches und Social Media">
+    <ul class="flex flex-wrap gap-x-6 gap-y-2 font-bold">
+      {data.facebook && (
+        <li data-tina-field={tinaField(data, 'facebook')}>
+          <a class={linkClass} href={data.facebook} target="_blank" rel="noopener noreferrer">
+            Facebook<span class="sr-only"> (öffnet in neuem Tab)</span>
+          </a>
+        </li>
+      )}
+      <li>
+        <a class={linkClass} href="/impressum">
+          Impressum
+        </a>
+      </li>
+      <li>
+        <a class={linkClass} href="/datenschutz">
+          Datenschutz
+        </a>
+      </li>
+    </ul>
+  </nav>
+</div>

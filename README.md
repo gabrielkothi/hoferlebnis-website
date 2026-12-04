@@ -43,23 +43,33 @@ Lokal läuft der Admin im **Local Mode**: Speichern schreibt direkt in die Datei
 ## Ordner
 
 ```
-content/            Inhalte (das bearbeitet der Admin)
-  seiten/           Startseite, Über uns, Anfahrt, Kontakt, Impressum, Datenschutz
-  angebote/         je Angebot eine Datei
-  termine/          je Termin eine Datei (vergangene werden automatisch ausgeblendet)
-  fotoalben/        je Album eine Datei
-  einstellungen.json  Name, Logo, Kontaktdaten, Facebook
-public/uploads/     Bilder, die im Admin hochgeladen werden
+content/              Inhalte (das bearbeitet der Admin)
+  pages/              Startseite, Über uns, Anfahrt, Kontakt, Impressum, Datenschutz
+  offers/             je Angebot eine Datei (Dateiname = Adresse, z. B. /angebote/kindergeburtstag)
+  events/             je Termin eine Datei (vergangene werden automatisch ausgeblendet)
+  albums/             je Fotoalbum eine Datei
+  settings.json       Name, Logo, Kontaktdaten, Facebook
+public/
+  uploads/            Bilder, die im Admin hochgeladen werden
+  _headers            Sicherheits-Header für Cloudflare
 src/
-  components/       Bausteine (Kopfzeile, Fußzeile, Seiteninhalt …)
-  layouts/          Grundgerüst jeder Seite
-  lib/              Datenlader, bearbeitbare Bereiche („Inseln“), Hilfsfunktionen
-  pages/            Seiten und Adressen
-  styles/           Tailwind und Design-Tokens
-tina/               Admin-Schema (welche Felder es gibt, deutsche Beschriftungen)
-docs/               Bestandsaufnahme der alten Seite, Übergabe-Notizen
-tools/              Hilfsskripte
+  components/         Bausteine (Header, Footer, PageContent, OfferCard …)
+  layouts/            BaseLayout: Grundgerüst jeder Seite
+  lib/                Datenlader (content.ts), bearbeitbare Bereiche (islands.ts), Hilfsfunktionen
+  pages/              Seiten; Dateinamen = deutsche Adressen (/angebote, /termine …)
+  styles/global.css   Design-Tokens (Farben, Schriften) und Knopf-Stile
+tina/                 Admin-Schema (Felder und deutsche Beschriftungen)
+docs/                 Bestandsaufnahme der alten Seite, Issue-Liste
+tools/                Hilfsskripte (PowerShell)
 ```
+
+## Konventionen
+
+- **Code auf Englisch:** Variablen, Funktionen, Komponenten, Dateinamen, Inhaltsfelder und Kommentare.
+- **Deutsch, wo Menschen es sehen:** Texte auf der Website, Adressen (URLs), Beschriftungen im Admin, Commit-Nachrichten, Doku.
+- **Design-Tokens statt Einzelwerte:** Farben, Schriftgrößen und Radien kommen aus `@theme` in `src/styles/global.css` (z. B. `bg-sky`, `text-tomato`, `text-section`, `rounded-card`). Knöpfe: `btn-primary`, `btn-accent`, `btn-light`.
+- **Barrierefreiheit:** WCAG 2.2 AA. Alle Farbpaare erreichen mindestens 4,5:1. Bilder brauchen eine Bildbeschreibung (Pflichtfeld im Admin).
+- **Neue Dienste** (Formular, Statistik, Karte): Content-Security-Policy in `public/_headers` und die Datenschutzerklärung mit anpassen.
 
 ## So funktioniert das Bearbeiten
 
@@ -75,9 +85,23 @@ tools/              Hilfsskripte
 - Tina (Admin) speichert direkt auf `main`.
 - Commit-Nachrichten auf Deutsch, kurz und beschreibend.
 
+## Umgebungsvariablen
+
+Vorlage: `.env.example`. Lokal in `.env` eintragen, bei Cloudflare als Build-Variablen.
+
+| Variable                       | Wofür                      | Ohne Wert                                    |
+| ------------------------------ | -------------------------- | -------------------------------------------- |
+| `PUBLIC_FORMINIT_FORM_ID`      | Kontaktformular (Forminit) | Formular zeigt stattdessen die Telefonnummer |
+| `PUBLIC_LIVE`                  | `true` erst zum Livegang   | `noindex` und gesperrte `robots.txt`         |
+| `TINA_CLIENT_ID`, `TINA_TOKEN` | Tina Cloud (Phase 4)       | Admin läuft nur lokal                        |
+
+## Bilder
+
+Fotos aus `public/uploads` werden beim Build automatisch in AVIF und WebP in mehreren Breiten umgerechnet (`src/integrations/upload-images.ts`, Ausgabe nach `/_img/`). Im Code immer `<Picture>` statt `<img>` verwenden. Im Entwicklungsmodus wird das Original angezeigt.
+
 ## Bis zum Livegang
 
 Die Seite ist mit `noindex` und einer sperrenden `robots.txt` versteckt. Zum Livegang:
 
-1. Bei Cloudflare die Variable `PUBLIC_LIVE=true` setzen.
-2. `public/robots.txt` auf „alles erlaubt“ plus Sitemap umstellen.
+1. Bei Cloudflare die Variable `PUBLIC_LIVE=true` setzen. Damit verschwindet `noindex`, und `robots.txt` erlaubt Suchmaschinen und nennt die Sitemap.
+2. In Forminit die Weiterleitung nach dem Absenden auf `https://www.hoferlebnis.at/kontakt/danke` stellen.

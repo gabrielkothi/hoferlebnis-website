@@ -1,29 +1,34 @@
 ---
-import Seitenkopf from '../components/Seitenkopf.astro';
-import TerminListe from '../components/TerminListe.astro';
-import Basis from '../layouts/Basis.astro';
-import { getKommendeTermine } from '../lib/data';
+import EventList from '../components/EventList.astro';
+import PageHero from '../components/PageHero.astro';
+import StructuredData from '../components/StructuredData.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getSettings, getUpcomingEvents } from '../lib/content';
+import { events as eventSchema } from '../lib/structured-data';
 
-const termine = await getKommendeTermine();
+const events = await getUpcomingEvents();
+const settings = (await getSettings()).data.settings;
+const site = Astro.site ?? new URL(Astro.url.origin);
 ---
 
-<Basis
-  titel="Termine"
-  beschreibung="Kommende Veranstaltungen am Erlebnisbauernhof Schwarz."
-  band="gras-hell"
+<BaseLayout
+  title="Termine"
+  description="Die nächsten Erlebnisnachmittage und Veranstaltungen am Erlebnisbauernhof Schwarz in Münzkirchen."
+  tone="grass-light"
 >
-  <Seitenkopf
-    titel="Bald am Hof"
-    text="Unsere nächsten Erlebnisnachmittage und Veranstaltungen."
-    band="gras-hell"
+  {events.length > 0 && <StructuredData slot="head" data={eventSchema(events, settings, site)} />}
+  <PageHero
+    title="Bald am Hof"
+    lead="Unsere nächsten Erlebnisnachmittage und Veranstaltungen."
+    tone="grass-light"
   />
   <div class="mx-auto max-w-3xl px-4 pt-6 pb-16 sm:px-8">
-    {termine.length > 0 ? (
-      <TerminListe termine={termine} />
+    {events.length > 0 ? (
+      <EventList events={events} />
     ) : (
-      <p class="rounded-[var(--radius-karte)] bg-white p-6">
+      <p class="rounded-card bg-white p-6">
         Gerade sind keine Termine geplant. Schau bald wieder vorbei oder folge uns auf Facebook.
       </p>
     )}
   </div>
-</Basis>
+</BaseLayout>

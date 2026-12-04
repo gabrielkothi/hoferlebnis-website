@@ -1,0 +1,83 @@
+---
+/** Content of a fixed page. The home page uses a larger hero with buttons. */
+import { tinaField } from '@tinacms/astro/tina-field';
+
+import type { Page } from '../lib/content';
+import Picture from './Picture.astro';
+import RichText from './RichText.astro';
+import Sun from './Sun.astro';
+import Wave from './Wave.astro';
+
+interface Props {
+  data: Page;
+}
+
+const { data } = Astro.props;
+const isHome = data._sys.filename === 'startseite';
+---
+
+<div class="bg-sky">
+  <div
+    class:list={[
+      'mx-auto grid max-w-6xl items-center gap-8 px-4 pt-4 pb-2 sm:px-8 lg:gap-12',
+      data.heroImage?.src && 'lg:grid-cols-2',
+    ]}
+  >
+    <div class="flex flex-col gap-5">
+      {data.subtitle && (
+        <p
+          class:list={
+            isHome
+              ? 'self-start rounded-full bg-white px-4 py-1.5 text-base font-extrabold text-tomato'
+              : 'text-xl font-bold'
+          }
+          data-tina-field={tinaField(data, 'subtitle')}
+        >
+          {data.subtitle}
+        </p>
+      )}
+      <h1
+        class:list={['text-5xl leading-none sm:text-6xl', isHome && 'lg:text-hero']}
+        data-tina-field={tinaField(data, 'title')}
+      >
+        {data.title}
+      </h1>
+      {isHome && (
+        <>
+          <RichText
+            content={data.body}
+            field={tinaField(data, 'body')}
+            class="prose-xl [&_p]:my-0"
+          />
+          <div class="flex flex-wrap gap-4 pt-1">
+            <a href="/angebote" class="btn-primary">
+              Was gibt’s bei euch?
+            </a>
+            <a href="/termine" class="btn-light">
+              Termine
+            </a>
+          </div>
+        </>
+      )}
+    </div>
+    {data.heroImage?.src && (
+      <div class="relative p-3 sm:p-5" data-tina-field={tinaField(data, 'heroImage')}>
+        {isHome && <Sun class="absolute -top-2 -right-1 size-20 sm:size-30" />}
+        <Picture
+          src={data.heroImage.src}
+          alt={data.heroImage.alt ?? ''}
+          sizes="(min-width: 1024px) 540px, 100vw"
+          loading="eager"
+          fetchpriority="high"
+          class="blob block aspect-[1/0.85] h-auto w-full"
+        />
+      </div>
+    )}
+  </div>
+</div>
+<Wave />
+{!isHome && data.body && (
+  <div class="mx-auto max-w-3xl px-4 pt-6 pb-16 sm:px-8">
+    <RichText content={data.body} field={tinaField(data, 'body')} class="prose-lg" />
+  </div>
+)}

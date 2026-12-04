@@ -1,0 +1,199 @@
+---
+/**
+ * Contact form. Works without JavaScript (native POST to Forminit, which then
+ * redirects to /kontakt/danke). With JavaScript it submits in place and shows
+ * the result without leaving the page.
+ *
+ * Field names follow Forminit's `fi-{type}-{name}` convention. The names after
+ * the prefix are German because they appear as labels in the notification e-mail.
+ */
+import type { Offer } from '../lib/content';
+import { phoneHref } from '../lib/format';
+import { contactFormAction, honeypotField } from '../lib/forms';
+
+interface Props {
+  offers: Offer[];
+  phone?: string | null;
+}
+
+const { offers, phone } = Astro.props;
+const today = new Date().toISOString().slice(0, 10);
+const inputClass =
+  'w-full rounded-2xl border-2 border-sky-dark bg-white px-4 py-3 text-base text-ink placeholder:text-ink/60 focus:border-grass focus:outline-none';
+const labelClass = 'mb-1.5 block font-extrabold';
+---
+
+{contactFormAction ? (
+  <form
+    action={contactFormAction}
+    method="post"
+    class="flex flex-col gap-5 rounded-card bg-white p-6 shadow-sm sm:p-8"
+    data-contact-form
+    novalidate
+  >
+    <h2 class="text-3xl">Schreib uns</h2>
+    <p class="-mt-3 text-base">
+      Felder mit <span aria-hidden="true">*</span>
+      <span class="sr-only">Stern</span> sind Pflichtfelder.
+    </p>
+
+    <div>
+      <label for="anliegen" class={labelClass}>
+        Worum geht es? <span aria-hidden="true">*</span>
+      </label>
+      <select id="anliegen" name="fi-select-anliegen" required class={inputClass} data-subject>
+        <option value="">Bitte auswählen</option>
+        {offers.map((offer) => (
+          <option value={offer.title} data-slug={offer._sys.filename}>
+            {offer.title}
+          </option>
+        ))}
+        <option value="Sonstiges">Etwas anderes</option>
+      </select>
+    </div>
+
+    <div class="grid gap-5 sm:grid-cols-2">
+      <div>
+        <label for="vorname" class={labelClass}>
+          Vorname <span aria-hidden="true">*</span>
+        </label>
+        <input
+          id="vorname"
+          name="fi-sender-firstName"
+          type="text"
+          autocomplete="given-name"
+          required
+          maxlength="120"
+          class={inputClass}
+        />
+      </div>
+      <div>
+        <label for="nachname" class={labelClass}>
+          Nachname <span aria-hidden="true">*</span>
+        </label>
+        <input
+          id="nachname"
+          name="fi-sender-lastName"
+          type="text"
+          autocomplete="family-name"
+          required
+          maxlength="120"
+          class={inputClass}
+        />
+      </div>
+    </div>
+
+    <div class="grid gap-5 sm:grid-cols-2">
+      <div>
+        <label for="email" class={labelClass}>
+          E-Mail <span aria-hidden="true">*</span>
+        </label>
+        <input
+          id="email"
+          name="fi-sender-email"
+          type="email"
+          autocomplete="email"
+          inputmode="email"
+          required
+          maxlength="200"
+          class={inputClass}
+        />
+      </div>
+      <div>
+        <label for="telefon" class={labelClass}>
+          Telefon <span class="font-normal">(optional)</span>
+        </label>
+        <input
+          id="telefon"
+          name="fi-text-telefon"
+          type="tel"
+          autocomplete="tel"
+          inputmode="tel"
+          maxlength="40"
+          class={inputClass}
+        />
+      </div>
+    </div>
+
+    <div class="grid gap-5 sm:grid-cols-2">
+      <div>
+        <label for="wunschtermin" class={labelClass}>
+          Wunschtermin <span class="font-normal">(optional)</span>
+        </label>
+        <input
+          id="wunschtermin"
+          name="fi-date-wunschtermin"
+          type="date"
+          min={today}
+          class={inputClass}
+        />
+      </div>
+      <div>
+        <label for="personen" class={labelClass}>
+          Anzahl Personen <span class="font-normal">(optional)</span>
+        </label>
+        <input
+          id="personen"
+          name="fi-number-personen"
+          type="number"
+          min="1"
+          max="500"
+          inputmode="numeric"
+          class={inputClass}
+        />
+      </div>
+    </div>
+
+    <div>
+      <label for="nachricht" class={labelClass}>
+        Deine Nachricht <span aria-hidden="true">*</span>
+      </label>
+      <textarea
+        id="nachricht"
+        name="fi-text-nachricht"
+        rows="6"
+        required
+        maxlength="5000"
+        class={inputClass}
+      />
+    </div>
+
+    {/* Spam trap: hidden from people and screen readers, bots fill it in. */}
+    <div class="hidden" aria-hidden="true">
+      <label for={honeypotField}>Bitte leer lassen</label>
+      <input id={honeypotField} name={honeypotField} type="text" tabindex="-1" autocomplete="off" />
+    </div>
+
+    <p class="text-base">
+      Wir verwenden deine Angaben nur, um deine Anfrage zu beantworten. Mehr dazu in der{' '}
+      <a href="/datenschutz">Datenschutzerklärung</a>.
+    </p>
+
+    <div class="flex flex-wrap items-center gap-4">
+      <button type="submit" class="btn-primary cursor-pointer disabled:opacity-60" data-submit>
+        Anfrage senden
+      </button>
+      <p role="status" aria-live="polite" class="font-bold" data-status />
+    </div>
+  </form>
+) : (
+  <div class="rounded-card bg-white p-6 sm:p-8">
+    <h2 class="text-3xl">Schreib uns</h2>
+    <p class="mt-2">
+      Das Formular ist gerade nicht verfügbar. Ruf uns gerne an
+      {phone && (
+        <>
+          {' '}
+          unter <a href={phoneHref(phone)}>{phone}</a>
+        </>
+      )}{' '}
+      oder schreib eine E-Mail.
+    </p>
+  </div>
+)}
+
+<script>
+  import { initContactForm } from '../scripts/contact-form';
+
+  initContactForm();
+</script>

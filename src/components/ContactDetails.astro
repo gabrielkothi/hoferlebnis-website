@@ -1,0 +1,52 @@
+---
+import type { Settings } from '../lib/content';
+import { phoneHref } from '../lib/format';
+
+interface Props {
+  settings: Settings;
+}
+
+const { settings } = Astro.props;
+const contact = settings.contact;
+---
+
+<div class="flex flex-col gap-4 self-start rounded-card bg-sun-light p-6 sm:p-8">
+  <h2 class="text-3xl">Ruf uns an</h2>
+  {contact && (
+    <ul class="flex flex-col gap-2">
+      {contact.phone && (
+        <li>
+          Telefon:{' '}
+          <a href={phoneHref(contact.phone)} class="font-extrabold">
+            {contact.phone}
+          </a>
+        </li>
+      )}
+      {contact.mobile && (
+        <li>
+          Mobil:{' '}
+          <a href={phoneHref(contact.mobile)} class="font-extrabold">
+            {contact.mobile}
+          </a>
+        </li>
+      )}
+      {contact.email && (
+        <li>
+          E-Mail:{' '}
+          <a href={`mailto:${contact.email}`} class="font-extrabold">
+            {contact.email}
+          </a>
+        </li>
+      )}
+    </ul>
+  )}
+  {contact && (
+    <address class="not-italic">
+      <b>{settings.name}</b>
+      <br />
+      {contact.street}
+      <br />
+      {contact.postalCode} {contact.city}
+    </address>
+  )}
+</div>

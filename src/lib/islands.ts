@@ -1,46 +1,45 @@
 /**
- * Bearbeitbare Bereiche („Inseln“) für das visuelle Bearbeiten im Admin.
+ * Editable regions ("islands") for visual editing in the admin.
  *
- * Jeder Eintrag verbindet einen Namen unter /tina-island/<name> mit
- * Datenlader, Komponente und äußerem HTML-Element. Die Seite muss denselben
- * Bereich in <TinaIsland name="…" wrapper={islands.<name>.wrapper}> einpacken.
+ * Each entry maps /tina-island/<name> to a loader, component and outer element.
+ * A page must wrap the same region in <TinaIsland name="…" wrapper={islands.<name>.wrapper}>.
  */
 import type { IslandRegistry } from '@tinacms/astro/experimental';
 
-import AngebotInhalt from '../components/AngebotInhalt.astro';
-import Fusszeile from '../components/Fusszeile.astro';
-import Kopfzeile from '../components/Kopfzeile.astro';
-import SeiteInhalt from '../components/SeiteInhalt.astro';
-import { getAngebot, getEinstellungen, getSeite } from './data';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import OfferContent from '../components/OfferContent.astro';
+import PageContent from '../components/PageContent.astro';
+import { getOffer, getPage, getSettings } from './content';
 
-type Daten<K extends string> = { data?: Record<K, unknown> };
+type QueryData<K extends string> = { data?: Record<K, unknown> };
 
 export const islands = {
-  seite: {
-    fetch: (_request, params) => getSeite(params.get('slug') ?? 'startseite'),
-    component: SeiteInhalt,
+  page: {
+    fetch: (_request, params) => getPage(params.get('slug') ?? 'startseite'),
+    component: PageContent,
     wrapper: { tag: 'div' },
-    propsFromData: (data) => ({ data: (data as Daten<'seite'>).data?.seite }),
+    propsFromData: (data) => ({ data: (data as QueryData<'page'>).data?.page }),
   },
-  angebot: {
-    fetch: (_request, params) => getAngebot(params.get('slug') ?? ''),
-    component: AngebotInhalt,
+  offer: {
+    fetch: (_request, params) => getOffer(params.get('slug') ?? ''),
+    component: OfferContent,
     wrapper: { tag: 'article' },
-    propsFromData: (data) => ({ data: (data as Daten<'angebot'>).data?.angebot }),
+    propsFromData: (data) => ({ data: (data as QueryData<'offer'>).data?.offer }),
   },
-  kopfzeile: {
-    fetch: () => getEinstellungen(),
-    component: Kopfzeile,
+  header: {
+    fetch: () => getSettings(),
+    component: Header,
     wrapper: { tag: 'header' },
     propsFromData: (data, params) => ({
-      data: (data as Daten<'einstellungen'>).data?.einstellungen,
-      pfad: params.get('pfad') ?? '/',
+      data: (data as QueryData<'settings'>).data?.settings,
+      path: params.get('path') ?? '/',
     }),
   },
-  fusszeile: {
-    fetch: () => getEinstellungen(),
-    component: Fusszeile,
-    wrapper: { tag: 'footer', className: 'bg-tinte text-[#dce6ee]' },
-    propsFromData: (data) => ({ data: (data as Daten<'einstellungen'>).data?.einstellungen }),
+  footer: {
+    fetch: () => getSettings(),
+    component: Footer,
+    wrapper: { tag: 'footer', className: 'bg-ink text-mist' },
+    propsFromData: (data) => ({ data: (data as QueryData<'settings'>).data?.settings }),
   },
 } satisfies IslandRegistry;

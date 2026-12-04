@@ -1,0 +1,43 @@
+---
+import TinaIsland from '@tinacms/astro/TinaIsland.astro';
+import type { GetStaticPaths } from 'astro';
+
+import ContactDetails from '../components/ContactDetails.astro';
+import ContactForm from '../components/ContactForm.astro';
+import MapEmbed from '../components/MapEmbed.astro';
+import PageContent from '../components/PageContent.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getOffers, getPage, getSettings } from '../lib/content';
+import { islands } from '../lib/islands';
+
+// Fixed pages from content/pages (the home page has its own index.astro).
+export const getStaticPaths = (() =>
+  ['ueber-uns', 'anfahrt', 'kontakt', 'impressum', 'datenschutz'].map((page) => ({
+    params: { page },
+  }))) satisfies GetStaticPaths;
+
+const slug = Astro.params.page;
+const page = (await getPage(slug)).data.page;
+const needsSettings = slug === 'kontakt' || slug === 'anfahrt';
+const settings = needsSettings ? (await getSettings()).data.settings : undefined;
+const offers = slug === 'kontakt' ? await getOffers() : [];
+---
+
+<BaseLayout title={page.title} description={page.description} image={page.heroImage?.src}>
+  <TinaIsland name="page" wrapper={islands.page.wrapper} params={{ slug }} primary>
+    <PageContent data={page} />
+  </TinaIsland>
+
+  {slug === 'kontakt' && settings && (
+    <div class="mx-auto grid max-w-6xl gap-8 px-4 pb-16 sm:px-8 lg:grid-cols-[2fr_1fr]">
+      <ContactForm offers={offers} phone={settings.contact?.mobile ?? settings.contact?.phone} />
+      <ContactDetails settings={settings} />
+    </div>
+  )}
+
+  {slug === 'anfahrt' && settings && (
+    <div class="mx-auto max-w-4xl px-4 pb-16 sm:px-8">
+      <MapEmbed settings={settings} />
+    </div>
+  )}
+</BaseLayout>
