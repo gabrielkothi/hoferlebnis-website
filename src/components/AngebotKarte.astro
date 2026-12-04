@@ -7,9 +7,12 @@ interface Props {
   index: number;
   /** Breite Karte mit Bild links (für die zweite Reihe) */
   quer?: boolean;
+  /** Bild sofort laden (Karten, die beim Öffnen der Seite schon sichtbar sind) */
+  sofort?: boolean;
 }
 
-const { angebot: a, index, quer = false } = Astro.props;
+const { angebot: a, index, quer = false, sofort = false } = Astro.props;
+const laden = sofort ? 'eager' : 'lazy';
 const farben = ['bg-sonne-hell', 'bg-gras-hell', 'bg-rosa', 'bg-himmel', 'bg-sand'];
 const neigung = ['sm:-rotate-[1.5deg]', 'sm:rotate-1', 'sm:-rotate-[0.8deg]', '', ''];
 const farbe = farben[index % farben.length];
@@ -29,7 +32,7 @@ const href = `/angebote/${a._sys.filename}`;
       <img
         src={a.bild.src}
         alt=""
-        loading="lazy"
+        loading={laden}
         class="h-24 w-28 shrink-0 rounded-2xl object-cover sm:h-36 sm:w-44 sm:rounded-3xl"
       />
     )}
@@ -57,7 +60,7 @@ const href = `/angebote/${a._sys.filename}`;
       <img
         src={a.bild.src}
         alt=""
-        loading="lazy"
+        loading={laden}
         class="h-44 w-full rounded-3xl object-cover sm:h-52"
       />
     )}

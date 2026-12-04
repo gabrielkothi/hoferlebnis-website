@@ -53,6 +53,8 @@ const anfrageLink = `/kontakt?anfrage=${encodeURIComponent(data._sys.filename)}`
           src={data.bild.src}
           alt={data.bild.alt ?? ''}
           class="klecks block aspect-[4/3] w-full"
+          loading="eager"
+          fetchpriority="high"
         />
       </div>
     )}
