@@ -30,15 +30,15 @@ Lokal läuft der Admin im **Local Mode**: Speichern schreibt direkt in die Datei
 
 ## Befehle
 
-| Befehl             | Zweck                                                                                        |
-| ------------------ | -------------------------------------------------------------------------------------------- |
-| `pnpm dev`         | Entwicklungsserver mit Admin                                                                 |
-| `pnpm build:local` | Website bauen, ohne Tina Cloud (zum Testen)                                                  |
-| `pnpm build`       | Website bauen mit Tina Cloud (so baut Cloudflare, braucht `TINA_CLIENT_ID` und `TINA_TOKEN`) |
-| `pnpm preview`     | Fertigen Build lokal wie bei Cloudflare ansehen (vorher `pnpm build:local`)                  |
-| `pnpm check`       | TypeScript- und Astro-Prüfung                                                                |
-| `pnpm lint`        | ESLint                                                                                       |
-| `pnpm format`      | Code mit Prettier formatieren                                                                |
+| Befehl             | Zweck                                                                                                                      |
+| ------------------ | -------------------------------------------------------------------------------------------------------------------------- |
+| `pnpm dev`         | Entwicklungsserver mit Admin                                                                                               |
+| `pnpm build:local` | Immer lokal bauen, auch wenn Tina-Cloud-Zugangsdaten gesetzt sind                                                          |
+| `pnpm build`       | Website bauen. Mit `TINA_CLIENT_ID`/`TINA_TOKEN` gegen Tina Cloud, ohne sie lokal aus `content/` (so baut auch Cloudflare) |
+| `pnpm preview`     | Fertigen Build lokal wie bei Cloudflare ansehen (vorher `pnpm build:local`)                                                |
+| `pnpm check`       | TypeScript- und Astro-Prüfung                                                                                              |
+| `pnpm lint`        | ESLint                                                                                                                     |
+| `pnpm format`      | Code mit Prettier formatieren                                                                                              |
 
 ## Ordner
 
