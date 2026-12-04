@@ -3,10 +3,11 @@
 #
 # script-src needs 'unsafe-inline' for the small bootstrap script that <TinaIsland>
 # inlines for the visual editor. External scripts are still blocked.
-# When adding a service (form, analytics, map), extend the policy and the privacy page.
+# Services in the policy: Forminit (contact form), OpenStreetMap (map after click).
+# When adding a service, extend the policy and the privacy page.
 
 /*
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://assets.tina.io; font-src 'self'; connect-src 'self'; frame-src 'self'; frame-ancestors 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://assets.tina.io; font-src 'self'; connect-src 'self' https://forminit.com; frame-src 'self' https://www.openstreetmap.org; frame-ancestors 'self'; form-action 'self' https://forminit.com; base-uri 'self'; object-src 'none'; upgrade-insecure-requests
   Strict-Transport-Security: max-age=31536000
   X-Content-Type-Options: nosniff
   X-Frame-Options: SAMEORIGIN
@@ -18,3 +19,7 @@
 /admin/*
   ! Content-Security-Policy
   X-Robots-Tag: noindex, nofollow
+
+# Responsive image variants have a content hash in their name and never change.
+/_img/*
+  Cache-Control: public, max-age=31536000, immutable

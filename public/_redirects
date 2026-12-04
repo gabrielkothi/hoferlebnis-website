@@ -1,0 +1,19 @@
+# 301 redirects from the old Joomla site (www.hoferlebnis.at/index.php/…).
+# Docs: https://developers.cloudflare.com/workers/static-assets/redirects/
+# Specific rules first, the catch-all last.
+
+/index.php                                         /                                  301
+/index.php/ueber-uns                               /ueber-uns                         301
+/index.php/angebot                                 /angebote                          301
+/index.php/angebot/erlebnisnachmittage             /angebote/erlebnisnachmittage      301
+/index.php/angebot/schule-am-bauernhof             /angebote/schule-am-bauernhof      301
+/index.php/angebot/vermietung                      /angebote/vermietung               301
+/index.php/angebot/ausfluege                       /angebote/ausfluege                301
+/index.php/angebot/kindergeburtstag                /angebote/kindergeburtstag         301
+/index.php/aktuelles                               /termine                           301
+/index.php/fotos                                   /fotos                             301
+/index.php/anfahrt                                 /anfahrt                           301
+/index.php/kontakt                                 /kontakt                           301
+/index.php/impressum                               /impressum                         301
+/index.php/datenschutz                             /datenschutz                       301
+/index.php/*                                       /                                  301

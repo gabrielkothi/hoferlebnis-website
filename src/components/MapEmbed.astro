@@ -1,0 +1,84 @@
+---
+/**
+ * OpenStreetMap that only loads after the visitor clicks (two-click solution).
+ * Until then no data is sent to OpenStreetMap. Route links use the address,
+ * so they are accurate even if the map coordinates are only approximate.
+ */
+import type { Settings } from '../lib/content';
+
+interface Props {
+  settings: Settings;
+}
+
+const { settings } = Astro.props;
+const contact = settings.contact;
+const latitude = settings.location?.latitude;
+const longitude = settings.location?.longitude;
+const address = contact
+  ? `${contact.street}, ${contact.postalCode} ${contact.city}, Österreich`
+  : '';
+const destination = encodeURIComponent(address);
+const googleRoute = `https://www.google.com/maps/dir/?api=1&destination=${destination}`;
+const osmSearch = `https://www.openstreetmap.org/search?query=${destination}`;
+
+let mapSrc: string | undefined;
+if (typeof latitude === 'number' && typeof longitude === 'number') {
+  const delta = 0.012;
+  const bbox = [longitude - delta, latitude - delta / 2, longitude + delta, latitude + delta / 2]
+    .map((value) => value.toFixed(5))
+    .join(',');
+  mapSrc = `https://www.openstreetmap.org/export/embed.html?bbox=${bbox}&layer=mapnik&marker=${latitude},${longitude}`;
+}
+---
+
+<section class="flex flex-col gap-4" aria-labelledby="map-heading">
+  <h2 id="map-heading" class="text-3xl">
+    Karte und Route
+  </h2>
+  {mapSrc && (
+    <div
+      class="relative aspect-[4/3] overflow-hidden rounded-card bg-sky sm:aspect-[16/9]"
+      data-map
+    >
+      <div
+        class="absolute inset-0 flex flex-col items-center justify-center gap-4 p-6 text-center"
+        data-map-placeholder
+      >
+        <p class="max-w-md text-base">
+          Die Karte wird von OpenStreetMap geladen. Dabei wird deine IP-Adresse an OpenStreetMap
+          übertragen. Mehr dazu in der <a href="/datenschutz">Datenschutzerklärung</a>.
+        </p>
+        <button type="button" class="btn-primary cursor-pointer" data-map-load data-src={mapSrc}>
+          Karte anzeigen
+        </button>
+      </div>
+    </div>
+  )}
+  <div class="flex flex-wrap gap-4">
+    <a href={googleRoute} class="btn-accent" target="_blank" rel="noopener noreferrer">
+      Route mit Google Maps<span class="sr-only"> (öffnet in neuem Tab)</span>
+    </a>
+    <a href={osmSearch} class="btn-light" target="_blank" rel="noopener noreferrer">
+      In OpenStreetMap öffnen<span class="sr-only"> (öffnet in neuem Tab)</span>
+    </a>
+  </div>
+</section>
+
+<script>
+  document.addEventListener('click', (event) => {
+    const button = (event.target as Element).closest<HTMLButtonElement>('[data-map-load]');
+    const container = button?.closest<HTMLElement>('[data-map]');
+    const src = button?.dataset.src;
+    if (!button || !container || !src) return;
+
+    const iframe = document.createElement('iframe');
+    iframe.src = src;
+    iframe.title = 'Karte: Lage des Erlebnisbauernhofs';
+    iframe.className = 'absolute inset-0 h-full w-full border-0';
+    iframe.loading = 'lazy';
+    iframe.referrerPolicy = 'no-referrer';
+    container.querySelector('[data-map-placeholder]')?.remove();
+    container.append(iframe);
+    iframe.focus();
+  });
+</script>

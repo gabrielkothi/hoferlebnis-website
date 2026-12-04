@@ -33,3 +33,6 @@ desktop.ini
 !.vscode/extensions.json
 !.vscode/settings.json
 .idea/
+
+# Generated before each build by src/integrations/upload-images.ts
+src/generated/

@@ -17,7 +17,8 @@ Umsetzungsplan für den kompletten Neubau von **www.hoferlebnis.at** (Erlebnisba
 - Arbeitsweise: Claude baut und testet in der Cloud und pusht ins Repo, Gabriel macht `git pull`.
 - **Design C „Fröhlich & Verspielt“ gewählt** (04.12.2026) und in den Code übernommen (Branch `feature/design-c`). Entwürfe: Design-Leinwand „Hoferlebnis – Design-Entwürfe A/B/C“.
 - **Code-Standards nachgezogen** (Branch `refactor/standards`): englische Bezeichner, Sicherheits-Header, Barrierefreiheit (axe ohne Befund), Abhängigkeiten geprüft.
-- **Nächster Schritt:** Phase 3 (Cloudflare verbinden, Kontaktformular, SEO, Cookie-Banner).
+- **Phase 3 (Teil 1)** auf Branch `feature/phase-3-basis`: Kontaktformular (Forminit), Bildoptimierung, Sitemap, robots.txt, JSON-LD, Weiterleitungen, Karte nach Klick.
+- **Nächster Schritt:** Cloudflare verbinden (Gabriel legt Account an), Forminit-Formular anlegen, Cookie-Banner + GA4.
 
 ## 0. Startreife – was zum Programmieren nötig ist (und was nicht)
 
@@ -76,17 +77,17 @@ Umsetzungsplan für den kompletten Neubau von **www.hoferlebnis.at** (Erlebnisba
 
 ### 3.1 Stack
 
-| Baustein  | Wahl                                                                                          | Hinweis                                                                                                                                                         |
-| --------- | --------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Framework | **Astro** (TypeScript), `output: 'static'`                                                    | Erzeugt statische, sehr schnelle Seiten                                                                                                                         |
-| Styling   | **Tailwind CSS**                                                                              |                                                                                                                                                                 |
-| CMS       | **TinaCMS** + `@tinacms/astro`                                                                | Visuelles Bearbeiten ohne React. Bei statischer Ausgabe werden die bearbeitbaren Bereiche in `<TinaIsland>` gekapselt. Klick-zum-Bearbeiten über `tinaField()`. |
-| Code      | GitHub-Repo `gabrielkothi/hoferlebnis-website`                                                | Jede Inhaltsänderung ist ein Commit und lässt sich rückgängig machen                                                                                            |
-| Hosting   | **Cloudflare Workers** (Free) mit statischen Dateien                                          | Vorschau-Link pro Branch/PR, HTTPS, eigene Domain später. Statische Seiten kosten keine Worker-Anfragen, nur die Admin-Route `/tina-island/*` läuft als Worker  |
-| Formular  | Externer Formular-Dienst mit Gratis-Stufe (z. B. Web3Forms, Formspree, splitforms) + Honeypot | Auswahl in Phase 3. Funktioniert auch ohne eigene Domain                                                                                                        |
-| Bilder    | Astro-Bildoptimierung (AVIF/WebP)                                                             | Große Handyfotos werden beim Build verkleinert                                                                                                                  |
-| Schriften | Lokal eingebunden (`@fontsource`)                                                             | Kein Google-Fonts-CDN (DSGVO)                                                                                                                                   |
-| Node      | Aktuelle **LTS**-Version, in `.nvmrc` und `package.json` (`engines`) festgehalten             | Gleiche Version lokal und beim Hoster                                                                                                                           |
+| Baustein  | Wahl                                                                                         | Hinweis                                                                                                                                                         |
+| --------- | -------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Framework | **Astro** (TypeScript), `output: 'static'`                                                   | Erzeugt statische, sehr schnelle Seiten                                                                                                                         |
+| Styling   | **Tailwind CSS**                                                                             |                                                                                                                                                                 |
+| CMS       | **TinaCMS** + `@tinacms/astro`                                                               | Visuelles Bearbeiten ohne React. Bei statischer Ausgabe werden die bearbeitbaren Bereiche in `<TinaIsland>` gekapselt. Klick-zum-Bearbeiten über `tinaField()`. |
+| Code      | GitHub-Repo `gabrielkothi/hoferlebnis-website`                                               | Jede Inhaltsänderung ist ein Commit und lässt sich rückgängig machen                                                                                            |
+| Hosting   | **Cloudflare Workers** (Free) mit statischen Dateien                                         | Vorschau-Link pro Branch/PR, HTTPS, eigene Domain später. Statische Seiten kosten keine Worker-Anfragen, nur die Admin-Route `/tina-island/*` läuft als Worker  |
+| Formular  | **Forminit** (gewählt 04.12.2026), Gratis 100 Anfragen/Monat, Daten in Irland (EU), Honeypot | Funktioniert auch ohne eigene Domain                                                                                                                            |
+| Bilder    | Astro-Bildoptimierung (AVIF/WebP)                                                            | Große Handyfotos werden beim Build verkleinert                                                                                                                  |
+| Schriften | Lokal eingebunden (`@fontsource`)                                                            | Kein Google-Fonts-CDN (DSGVO)                                                                                                                                   |
+| Node      | Aktuelle **LTS**-Version, in `.nvmrc` und `package.json` (`engines`) festgehalten            | Gleiche Version lokal und beim Hoster                                                                                                                           |
 
 ### 3.2 Warum Cloudflare Workers (statt Netlify bzw. Pages)
 
@@ -209,7 +210,7 @@ Inhalt nach § 5 ECG und § 25 MedienG (Offenlegung), ggf. § 14 UGB. **Von der 
 - [ ] Grundlegende Richtung der Website (Offenlegung MedienG)
 - [ ] Bildnachweise
 
-Die Datenschutzerklärung beschreibt die tatsächlich genutzten Dienste: Cloudflare (Hosting), Tina Cloud (Admin), Formular-Dienst, Google Analytics 4 (mit Einwilligung), Karte, Facebook-Link.
+Die Datenschutzerklärung beschreibt die tatsächlich genutzten Dienste: Cloudflare (Hosting), Tina Cloud (Admin), Forminit (Kontaktformular, Daten in Irland), Google Analytics 4 (mit Einwilligung), OpenStreetMap (Karte erst nach Klick), Google Maps (nur Link), Facebook-Link.
 
 > Keine Rechtsberatung. Texte vor dem Livegang mit dem WKO/LK-Muster abgleichen oder prüfen lassen. **Fotos mit Kindern** nur mit schriftlichem Einverständnis der Eltern.
 
@@ -285,8 +286,8 @@ Weil es schnell gehen soll, laufen die Phasen teilweise **parallel**. Grobe Sch�
 - [x] Layout: Header mit Navigation (mobiles Menü), Footer mit Facebook-Link, 404-Seite
 - [ ] Komponenten: Hero, Angebots-Karten, Text+Bild, Galerie, Termin-Liste, Preisbox, FAQ, Anfrage-Button
 - [ ] Alle Seiten aus Abschnitt 4
-- [ ] Kontaktformular mit Anfrage-Typ (Geburtstag / Schule / Vermietung / Ausflug / Sonstiges) + Wunschdatum. Zum Testen an eine private Adresse, später an `info@hoferlebnis.at`
-- [ ] SEO: Titel/Beschreibungen, Open Graph, `sitemap.xml`, strukturierte Daten (LocalBusiness + Events), `_redirects`
+- [x] Kontaktformular mit Anfrage-Typ (Geburtstag / Schule / Vermietung / Ausflug / Sonstiges) + Wunschdatum. Zum Testen an eine private Adresse, später an `info@hoferlebnis.at`
+- [x] SEO: Titel/Beschreibungen, Open Graph, `sitemap.xml`, strukturierte Daten (LocalBusiness + Events), `_redirects`
 - [ ] Cookie-Banner + GA4 mit Consent Mode
 - [ ] Barrierefreiheit: Kontraste, Alt-Texte, Tastaturbedienung
 
@@ -328,5 +329,5 @@ Weil es schnell gehen soll, laufen die Phasen teilweise **parallel**. Grobe Sch�
 | 2   | Anbieter für Domain + E-Mail auswählen                                                             | Gabriel              | Livegang                |
 | 3   | Impressumsdaten                                                                                    | Familie              | Phase 5                 |
 | 4   | Neue Fotos + Einverständnis bei Kinderfotos                                                        | Familie              | – (Platzhalter möglich) |
-| 6   | Formular-Dienst auswählen                                                                          | Gabriel              | Phase 3                 |
+| 6   | ~~Formular-Dienst auswählen~~ → Forminit                                                           | Gabriel              | Phase 3                 |
 | 7   | Kindergeburtstag: aktiv, mit Hinweis oder gar nicht? (derzeit „mit Hinweis“, im Admin umschaltbar) | Familie              | –                       |

@@ -1,0 +1,53 @@
+---
+/**
+ * Responsive image for uploads (public/uploads): AVIF/WebP in several widths,
+ * width/height always set to avoid layout shifts. In development, or for files
+ * the build does not know yet, it falls back to the original image.
+ */
+import type { HTMLAttributes } from 'astro/types';
+
+import { getUploadImageInfo, variantFormats, variantUrl, widthsFor } from '../lib/images';
+
+interface Props extends Omit<HTMLAttributes<'img'>, 'src' | 'alt' | 'width' | 'height'> {
+  src: string;
+  alt: string;
+  /** Rendered width hint for the browser, e.g. "(min-width: 1024px) 50vw, 100vw" */
+  sizes: string;
+}
+
+const { src, alt, sizes, ...attributes } = Astro.props;
+const info = getUploadImageInfo(src);
+// Variants only exist after `astro build`. MODE instead of DEV, because the Cloudflare
+// adapter's Node prerender environment reports DEV=true during builds.
+const useVariants = Boolean(info) && import.meta.env.MODE === 'production';
+const widths = info ? widthsFor(info.width) : [];
+const srcset = (format: string) =>
+  info ? widths.map((width) => `${variantUrl(src, info, width, format)} ${width}w`).join(', ') : '';
+const fallbackSrc =
+  info && useVariants ? variantUrl(src, info, widths[widths.length - 1], info.fallbackFormat) : src;
+---
+
+{useVariants ? (
+  <picture>
+    {variantFormats.map((format) => (
+      <source type={`image/${format}`} srcset={srcset(format)} sizes={sizes} />
+    ))}
+    <img
+      src={fallbackSrc}
+      alt={alt}
+      width={info?.width}
+      height={info?.height}
+      decoding="async"
+      {...attributes}
+    />
+  </picture>
+) : (
+  <img
+    src={src}
+    alt={alt}
+    width={info?.width}
+    height={info?.height}
+    decoding="async"
+    {...attributes}
+  />
+)}

@@ -85,9 +85,23 @@ tools/                Hilfsskripte (PowerShell)
 - Tina (Admin) speichert direkt auf `main`.
 - Commit-Nachrichten auf Deutsch, kurz und beschreibend.
 
+## Umgebungsvariablen
+
+Vorlage: `.env.example`. Lokal in `.env` eintragen, bei Cloudflare als Build-Variablen.
+
+| Variable                       | Wofür                      | Ohne Wert                                    |
+| ------------------------------ | -------------------------- | -------------------------------------------- |
+| `PUBLIC_FORMINIT_FORM_ID`      | Kontaktformular (Forminit) | Formular zeigt stattdessen die Telefonnummer |
+| `PUBLIC_LIVE`                  | `true` erst zum Livegang   | `noindex` und gesperrte `robots.txt`         |
+| `TINA_CLIENT_ID`, `TINA_TOKEN` | Tina Cloud (Phase 4)       | Admin läuft nur lokal                        |
+
+## Bilder
+
+Fotos aus `public/uploads` werden beim Build automatisch in AVIF und WebP in mehreren Breiten umgerechnet (`src/integrations/upload-images.ts`, Ausgabe nach `/_img/`). Im Code immer `<Picture>` statt `<img>` verwenden. Im Entwicklungsmodus wird das Original angezeigt.
+
 ## Bis zum Livegang
 
 Die Seite ist mit `noindex` und einer sperrenden `robots.txt` versteckt. Zum Livegang:
 
-1. Bei Cloudflare die Variable `PUBLIC_LIVE=true` setzen.
-2. `public/robots.txt` auf „alles erlaubt“ plus Sitemap umstellen.
+1. Bei Cloudflare die Variable `PUBLIC_LIVE=true` setzen. Damit verschwindet `noindex`, und `robots.txt` erlaubt Suchmaschinen und nennt die Sitemap.
+2. In Forminit die Weiterleitung nach dem Absenden auf `https://www.hoferlebnis.at/kontakt/danke` stellen.

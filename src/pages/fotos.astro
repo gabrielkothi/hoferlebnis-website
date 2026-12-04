@@ -1,5 +1,6 @@
 ---
 import PageHero from '../components/PageHero.astro';
+import Picture from '../components/Picture.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { getAlbums } from '../lib/content';
 
@@ -21,9 +22,10 @@ const albums = await getAlbums();
               (image) =>
                 image?.src && (
                   <li>
-                    <img
+                    <Picture
                       src={image.src}
                       alt={image.alt ?? ''}
+                      sizes="(min-width: 640px) 33vw, 50vw"
                       loading="lazy"
                       class="aspect-square w-full rounded-3xl object-cover"
                     />

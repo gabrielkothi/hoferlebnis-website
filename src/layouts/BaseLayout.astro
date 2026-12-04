@@ -16,9 +16,11 @@ interface Props {
   tone?: Tone;
   /** Image for social media previews (path under /uploads) */
   image?: string | null;
+  /** Keep this page out of search engines even after launch (e.g. thank-you page) */
+  noindex?: boolean;
 }
 
-const { title, description, tone = 'sky', image } = Astro.props;
+const { title, description, tone = 'sky', image, noindex = false } = Astro.props;
 const settings = (await getSettings()).data.settings;
 const pageTitle = title === settings.name ? settings.name : `${title} | ${settings.name}`;
 const path = Astro.url.pathname;
@@ -33,7 +35,7 @@ const imageUrl = image ? new URL(image, Astro.site) : undefined;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{pageTitle}</title>
     {description && <meta name="description" content={description} />}
-    {!isLive && <meta name="robots" content="noindex, nofollow" />}
+    {(!isLive || noindex) && <meta name="robots" content="noindex, nofollow" />}
     <link rel="canonical" href={canonicalUrl} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <meta name="theme-color" content="#ddf1fb" />
@@ -46,6 +48,8 @@ const imageUrl = image ? new URL(image, Astro.site) : undefined;
     {description && <meta property="og:description" content={description} />}
     {imageUrl && <meta property="og:image" content={imageUrl} />}
     <meta name="twitter:card" content={imageUrl ? 'summary_large_image' : 'summary'} />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <slot name="head" />
   </head>
   <body class="flex min-h-screen flex-col">
     <a

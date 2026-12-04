@@ -1,0 +1,18 @@
+---
+/** Thank-you page after a form submission without JavaScript (Forminit redirects here). */
+import PageHero from '../../components/PageHero.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Danke für deine Anfrage" tone="grass-light" noindex>
+  <PageHero
+    title="Danke!"
+    lead="Deine Anfrage ist bei uns angekommen. Wir melden uns so bald wie möglich bei dir."
+    tone="grass-light"
+  />
+  <div class="mx-auto max-w-6xl px-4 pt-6 pb-20 sm:px-8">
+    <a href="/" class="btn-primary">
+      Zur Startseite
+    </a>
+  </div>
+</BaseLayout>

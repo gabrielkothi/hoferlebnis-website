@@ -49,8 +49,9 @@
   h3 {
     @apply font-display leading-tight font-extrabold;
   }
+  /* Links are underlined so they are recognisable without colour (WCAG 1.4.1) */
   a {
-    @apply text-grass hover:text-grass-dark;
+    @apply text-grass hover:text-grass-dark underline decoration-2 underline-offset-2;
   }
   :focus-visible {
     @apply outline-tomato outline-3 outline-offset-2;

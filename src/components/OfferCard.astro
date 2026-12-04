@@ -1,5 +1,6 @@
 ---
 import type { Offer } from '../lib/content';
+import Picture from './Picture.astro';
 
 interface Props {
   offer: Offer;
@@ -32,9 +33,10 @@ const hover = 'transition-transform motion-safe:hover:-translate-y-1';
     ]}
   >
     {offer.image?.src && (
-      <img
+      <Picture
         src={offer.image.src}
         alt=""
+        sizes="(min-width: 640px) 176px, 112px"
         loading={loading}
         class="h-24 w-28 shrink-0 rounded-2xl object-cover sm:h-36 sm:w-44 sm:rounded-3xl"
       />
@@ -61,9 +63,10 @@ const hover = 'transition-transform motion-safe:hover:-translate-y-1';
     ]}
   >
     {offer.image?.src && (
-      <img
+      <Picture
         src={offer.image.src}
         alt=""
+        sizes="(min-width: 1024px) 360px, (min-width: 640px) 50vw, 100vw"
         loading={loading}
         class="h-44 w-full rounded-3xl object-cover sm:h-52"
       />

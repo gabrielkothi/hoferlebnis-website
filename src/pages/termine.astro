@@ -1,10 +1,14 @@
 ---
 import EventList from '../components/EventList.astro';
 import PageHero from '../components/PageHero.astro';
+import StructuredData from '../components/StructuredData.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { getUpcomingEvents } from '../lib/content';
+import { getSettings, getUpcomingEvents } from '../lib/content';
+import { events as eventSchema } from '../lib/structured-data';
 
 const events = await getUpcomingEvents();
+const settings = (await getSettings()).data.settings;
+const site = Astro.site ?? new URL(Astro.url.origin);
 ---
 
 <BaseLayout
@@ -12,6 +16,7 @@ const events = await getUpcomingEvents();
   description="Die nächsten Erlebnisnachmittage und Veranstaltungen am Erlebnisbauernhof Schwarz in Münzkirchen."
   tone="grass-light"
 >
+  {events.length > 0 && <StructuredData slot="head" data={eventSchema(events, settings, site)} />}
   <PageHero
     title="Bald am Hof"
     lead="Unsere nächsten Erlebnisnachmittage und Veranstaltungen."

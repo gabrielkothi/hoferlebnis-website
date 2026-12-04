@@ -3,6 +3,7 @@
 import { tinaField } from '@tinacms/astro/tina-field';
 
 import type { Page } from '../lib/content';
+import Picture from './Picture.astro';
 import RichText from './RichText.astro';
 import Sun from './Sun.astro';
 import Wave from './Wave.astro';
@@ -62,12 +63,13 @@ const isHome = data._sys.filename === 'startseite';
     {data.heroImage?.src && (
       <div class="relative p-3 sm:p-5" data-tina-field={tinaField(data, 'heroImage')}>
         {isHome && <Sun class="absolute -top-2 -right-1 size-20 sm:size-30" />}
-        <img
+        <Picture
           src={data.heroImage.src}
           alt={data.heroImage.alt ?? ''}
+          sizes="(min-width: 1024px) 540px, 100vw"
           loading="eager"
           fetchpriority="high"
-          class="blob block aspect-[1/0.85] w-full"
+          class="blob block aspect-[1/0.85] h-auto w-full"
         />
       </div>
     )}

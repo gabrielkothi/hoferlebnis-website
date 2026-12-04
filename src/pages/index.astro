@@ -4,9 +4,12 @@ import TinaIsland from '@tinacms/astro/TinaIsland.astro';
 import EventList from '../components/EventList.astro';
 import OfferCard from '../components/OfferCard.astro';
 import PageContent from '../components/PageContent.astro';
+import Picture from '../components/Picture.astro';
+import StructuredData from '../components/StructuredData.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { getOffers, getPage, getUpcomingEvents } from '../lib/content';
+import { getOffers, getPage, getSettings, getUpcomingEvents } from '../lib/content';
 import { islands } from '../lib/islands';
+import { localBusiness } from '../lib/structured-data';
 
 const slug = 'startseite';
 const page = (await getPage(slug)).data.page;
@@ -15,9 +18,12 @@ const offers = await getOffers();
 const topOffers = offers.slice(0, 3);
 const moreOffers = offers.slice(3);
 const events = (await getUpcomingEvents()).slice(0, 2);
+const settings = (await getSettings()).data.settings;
+const site = Astro.site ?? new URL(Astro.url.origin);
 ---
 
 <BaseLayout title={page.title} description={page.description} image={page.heroImage?.src}>
+  <StructuredData slot="head" data={localBusiness(settings, site, page.heroImage?.src)} />
   <TinaIsland name="page" wrapper={islands.page.wrapper} params={{ slug }} primary>
     <PageContent data={page} />
   </TinaIsland>
@@ -62,9 +68,10 @@ const events = (await getUpcomingEvents()).slice(0, 2);
       </div>
       <div class="flex flex-col gap-4">
         {about.heroImage?.src && (
-          <img
+          <Picture
             src={about.heroImage.src}
             alt={about.heroImage.alt ?? ''}
+            sizes="(min-width: 1024px) 540px, 100vw"
             loading="lazy"
             class="h-60 w-full rounded-card object-cover"
           />

@@ -46,6 +46,17 @@ export const settings: Collection = {
       ],
     },
     {
+      type: 'object',
+      name: 'location',
+      label: 'Lage auf der Karte',
+      description:
+        'Koordinaten für die Karte bei „Anfahrt“. Ermitteln: Adresse in openstreetmap.org suchen, Rechtsklick auf den Hof → „Adresse anzeigen“.',
+      fields: [
+        { type: 'number', name: 'latitude', label: 'Breitengrad (z. B. 48.4652)' },
+        { type: 'number', name: 'longitude', label: 'Längengrad (z. B. 13.6140)' },
+      ],
+    },
+    {
       type: 'string',
       name: 'facebook',
       label: 'Facebook-Link',
