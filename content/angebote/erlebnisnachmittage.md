@@ -3,6 +3,10 @@ titel: "Erlebnisnachmittage"
 kurztext: "Dreimal im Jahr: Ostertreff, Kürbisfest und „So duftet Weihnachten“."
 status: aktiv
 reihenfolge: 1
+bild:
+  src: /uploads/erlebnisnachmittage.jpg
+  alt: "Kinder backen gemeinsam am Tisch"
+anmeldung: "Ruf uns spätestens eine Woche vorher an. Für Kinder von [ALTER] bis [ALTER] Jahren, Dauer ca. [DAUER] Stunden."
 ---
 
 Dreimal im Jahr laden wir Kinder zu einem besonderen Nachmittag auf den Hof ein:

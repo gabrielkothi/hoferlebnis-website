@@ -11,24 +11,43 @@ interface Props {
 
 const { data, pfad } = Astro.props;
 const aktiv = (href: string) => (href === '/' ? pfad === '/' : pfad.startsWith(href));
+const menue = navigation.filter((n) => n.href !== '/' && n.href !== '/kontakt');
+const [vorname, ...rest] = data.name.split(' ');
+const nachname = rest.join(' ');
 ---
 
-<div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-4">
-  <a href="/" class="flex items-center gap-3 font-bold text-hof-900">
+<div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-8 sm:py-4">
+  <a href="/" class="flex items-center gap-3 text-tinte no-underline hover:text-tinte">
     {data.logo && (
-      <img src={data.logo} alt="" class="h-14 w-auto" data-tina-field={tinaField(data, 'logo')} />
+      <img
+        src={data.logo}
+        alt=""
+        width="273"
+        height="228"
+        class="h-12 w-auto sm:h-16"
+        data-tina-field={tinaField(data, 'logo')}
+      />
     )}
-    <span class="text-xl" data-tina-field={tinaField(data, 'name')}>
-      {data.name}
+    <span
+      class="font-display text-lg leading-none font-extrabold sm:text-2xl"
+      data-tina-field={tinaField(data, 'name')}
+    >
+      {vorname}
+      <br />
+      <span class="text-tomate">{nachname}</span>
     </span>
   </a>
-  <nav aria-label="Hauptnavigation">
-    <ul class="flex flex-wrap gap-x-4 gap-y-1 text-sm font-semibold">
-      {navigation.map((item) => (
+
+  <nav aria-label="Hauptnavigation" class="hidden lg:block">
+    <ul class="flex gap-1 text-base font-extrabold">
+      {menue.map((item) => (
         <li>
           <a
             href={item.href}
-            class:list={['hover:text-hof-600', aktiv(item.href) && 'text-hof-600 underline']}
+            class:list={[
+              'rounded-full px-4 py-2 text-tinte no-underline hover:bg-white/70 hover:text-tinte',
+              aktiv(item.href) && 'bg-white',
+            ]}
             aria-current={aktiv(item.href) ? 'page' : undefined}
           >
             {item.label}
@@ -37,4 +56,64 @@ const aktiv = (href: string) => (href === '/' ? pfad === '/' : pfad.startsWith(h
       ))}
     </ul>
   </nav>
+
+  <div class="flex items-center gap-3">
+    <a href="/kontakt" class="knopf-gelb hidden !px-6 !py-2.5 sm:inline-flex">
+      Anfragen
+    </a>
+    <button
+      type="button"
+      class="flex size-12 items-center justify-center rounded-full bg-sonne shadow-[0_4px_0_var(--color-sonne-dunkel)] lg:hidden"
+      aria-label="Menü öffnen"
+      aria-expanded="false"
+      aria-controls="handy-menue"
+      data-menue-knopf
+    >
+      <svg
+        width="24"
+        height="24"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.4"
+        stroke-linecap="round"
+        aria-hidden="true"
+      >
+        <path d="M4 7h16M4 12h16M4 17h16"></path>
+      </svg>
+    </button>
+  </div>
 </div>
+
+<nav id="handy-menue" aria-label="Menü" class="hidden px-4 pb-4 lg:hidden" data-menue>
+  <ul class="flex flex-col gap-1 rounded-3xl bg-white p-3 text-lg font-extrabold shadow-sm">
+    {navigation.map((item) => (
+      <li>
+        <a
+          href={item.href}
+          class:list={[
+            'block rounded-2xl px-4 py-3 text-tinte no-underline hover:bg-himmel hover:text-tinte',
+            aktiv(item.href) && 'bg-himmel',
+          ]}
+          aria-current={aktiv(item.href) ? 'page' : undefined}
+        >
+          {item.label}
+        </a>
+      </li>
+    ))}
+  </ul>
+</nav>
+
+<script>
+  // Ereignis am Dokument, damit es auch nach dem Neuzeichnen im Admin funktioniert
+  document.addEventListener('click', (e) => {
+    const knopf = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-menue-knopf]');
+    if (!knopf) return;
+    const menue = document.querySelector<HTMLElement>('[data-menue]');
+    if (!menue) return;
+    const offen = knopf.getAttribute('aria-expanded') === 'true';
+    knopf.setAttribute('aria-expanded', String(!offen));
+    knopf.setAttribute('aria-label', offen ? 'Menü öffnen' : 'Menü schließen');
+    menue.classList.toggle('hidden', offen);
+  });
+</script>

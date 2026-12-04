@@ -1,8 +1,11 @@
 ---
 titel: "Schule am Bauernhof"
-kurztext: "Sechs Themen rund um Milch, Getreide, Äpfel, Erdäpfel und Gesundheit für Schulklassen und Kindergärten."
 status: aktiv
 reihenfolge: 2
+bild:
+  src: /uploads/schule-am-bauernhof.jpg
+  alt: "Kinder im Kuhstall bei den Kühen"
+kurztext: "Von der Milch bis zum Erdapfel: Lernen mit allen Sinnen, für Schulklassen und Kindergärten."
 ---
 
 * **Milch macht Schule**: Der Weg der Milch von der Wiese bis zur Verarbeitung, ihr macht euer eigenes Joghurt

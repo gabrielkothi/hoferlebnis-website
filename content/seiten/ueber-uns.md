@@ -1,7 +1,10 @@
 ---
 titel: "Über uns"
-untertitel: "Familie Kothbauer stellt sich vor"
 beschreibung: "Lerne die Familie hinter dem Erlebnisbauernhof Schwarz kennen."
+untertitel: "Hallo, wir sind Familie Kothbauer!"
+titelbild:
+  src: /uploads/familie.jpg
+  alt: "Sandra Kothbauer in der Stube"
 ---
 
 Wir sind Sandra und Josef Kothbauer mit Simon, Lara und Gabriel. Auf unserem Familienbetrieb in Münzkirchen leben Kühe, Kälber, Ziegen, Katzen und Hasen.

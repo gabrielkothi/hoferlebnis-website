@@ -16,7 +16,12 @@ const slug = Astro.params.angebot;
 const angebot = (await getAngebot(slug)).data.angebot;
 ---
 
-<Basis titel={angebot.titel} beschreibung={angebot.beschreibung ?? angebot.kurztext}>
+<Basis
+  titel={angebot.titel}
+  beschreibung={angebot.beschreibung ?? angebot.kurztext}
+  band="sonne-hell"
+  bild={angebot.bild?.src}
+>
   <TinaIsland name="angebot" wrapper={islands.angebot.wrapper} params={{ slug }} primary>
     <AngebotInhalt data={angebot} />
   </TinaIsland>

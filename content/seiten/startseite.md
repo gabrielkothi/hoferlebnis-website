@@ -1,9 +1,10 @@
 ---
-titel: "Erlebnisbauernhof Schwarz in Münzkirchen"
-untertitel: "Der Kindertreff im Bezirk Schärding"
 beschreibung: "Erlebnisbauernhof in Münzkirchen: Erlebnisnachmittage, Schule am Bauernhof und Räume für Feiern und Seminare."
+titel: "Ab auf den Hof! Hier wird gestreichelt, gebacken und getobt."
+untertitel: "Der Kindertreff im Bezirk Schärding"
+titelbild:
+  src: /uploads/hasen.jpg
+  alt: "Zwei Buben halten vorsichtig einen Hasen"
 ---
 
-Schön, dass du da bist! Wir sind Familie Kothbauer und laden euch zu uns auf den Hof ein.
-
-Bei uns erleben Kinder das Landleben hautnah: Tiere füttern, backen, basteln und draußen spielen. Und wenn ihr selbst feiern oder euch fortbilden wollt, mietet ihr einfach unsere Räume in bäuerlicher Umgebung.
+Kühe, Kälber, Ziegen und Hasen warten schon. Komm mit deiner Familie, deiner Klasse oder deinen Freunden zu uns nach Münzkirchen.

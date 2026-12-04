@@ -1,27 +1,25 @@
 ---
+import AngebotKarte from '../../components/AngebotKarte.astro';
+import Seitenkopf from '../../components/Seitenkopf.astro';
 import Basis from '../../layouts/Basis.astro';
 import { getAngebote } from '../../lib/data';
 
 const angebote = await getAngebote();
 ---
 
-<Basis titel="Angebote" beschreibung="Alle Angebote am Erlebnisbauernhof Schwarz in Münzkirchen.">
-  <h1 class="mb-8 text-3xl font-bold text-hof-900 sm:text-4xl">Unsere Angebote</h1>
-  <ul class="grid gap-4 sm:grid-cols-2">
-    {angebote.map((a) => (
-      <li class="rounded-xl bg-white p-5 shadow-sm">
-        {a.bild?.src && <img src={a.bild.src} alt={a.bild.alt ?? ''} class="mb-3 rounded-lg" />}
-        <a
-          href={`/angebote/${a._sys.filename}`}
-          class="text-lg font-bold text-hof-700 hover:underline"
-        >
-          {a.titel}
-        </a>
-        <p class="mt-1">{a.kurztext}</p>
-        {a.status === 'hinweis' && a.hinweis && (
-          <p class="mt-2 text-sm font-semibold text-amber-800">{a.hinweis}</p>
-        )}
-      </li>
+<Basis
+  titel="Angebote"
+  beschreibung="Alle Angebote am Erlebnisbauernhof Schwarz in Münzkirchen."
+  band="sonne-hell"
+>
+  <Seitenkopf
+    titel="Was möchtest du erleben?"
+    text="Für Kinder, Familien, Schulklassen, Vereine und Firmen."
+    band="sonne-hell"
+  />
+  <div class="mx-auto grid max-w-6xl gap-6 px-4 pt-6 pb-16 sm:grid-cols-2 sm:px-8 lg:grid-cols-3 lg:gap-7">
+    {angebote.map((a, i) => (
+      <AngebotKarte angebot={a} index={i} />
     ))}
-  </ul>
+  </div>
 </Basis>

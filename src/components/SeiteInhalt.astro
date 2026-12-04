@@ -3,33 +3,91 @@ import { tinaField } from '@tinacms/astro/tina-field';
 
 import type { Seite } from '../lib/data';
 import RichText from './RichText.astro';
+import Welle from './Welle.astro';
 
 interface Props {
   data: Seite;
 }
 
 const { data } = Astro.props;
+const istStart = data._sys.filename === 'startseite';
 ---
 
-<header class="mb-8">
-  <h1
-    class="text-3xl font-bold text-hof-900 sm:text-4xl"
-    data-tina-field={tinaField(data, 'titel')}
+<div class="bg-himmel">
+  <div
+    class:list={[
+      'mx-auto grid max-w-6xl items-center gap-8 px-4 pt-4 pb-2 sm:px-8 lg:gap-12',
+      data.titelbild?.src && 'lg:grid-cols-2',
+    ]}
   >
-    {data.titel}
-  </h1>
-  {data.untertitel && (
-    <p class="mt-2 text-lg text-hof-700" data-tina-field={tinaField(data, 'untertitel')}>
-      {data.untertitel}
-    </p>
-  )}
-</header>
-{data.titelbild?.src && (
-  <img
-    src={data.titelbild.src}
-    alt={data.titelbild.alt ?? ''}
-    class="mb-8 w-full rounded-xl object-cover"
-    data-tina-field={tinaField(data, 'titelbild')}
-  />
+    <div class="flex flex-col gap-5">
+      {data.untertitel && (
+        <p
+          class:list={[
+            istStart
+              ? 'self-start rounded-full bg-white px-4 py-1.5 text-base font-extrabold text-tomate'
+              : 'text-xl font-bold',
+          ]}
+          data-tina-field={tinaField(data, 'untertitel')}
+        >
+          {data.untertitel}
+        </p>
+      )}
+      <h1
+        class:list={[istStart ? 'text-5xl sm:text-6xl lg:text-[66px]' : 'text-5xl sm:text-6xl']}
+        style="line-height: 1"
+        data-tina-field={tinaField(data, 'titel')}
+      >
+        {data.titel}
+      </h1>
+      {istStart && (
+        <>
+          <RichText
+            content={data.body}
+            field={tinaField(data, 'body')}
+            class="prose-xl [&_p]:my-0"
+          />
+          <div class="flex flex-wrap gap-4 pt-1">
+            <a href="/angebote" class="knopf-rot">
+              Was gibt’s bei euch?
+            </a>
+            <a href="/termine" class="knopf-weiss">
+              Termine
+            </a>
+          </div>
+        </>
+      )}
+    </div>
+    {data.titelbild?.src && (
+      <div class="relative p-3 sm:p-5" data-tina-field={tinaField(data, 'titelbild')}>
+        {istStart && (
+          <svg
+            width="120"
+            height="120"
+            viewBox="0 0 120 120"
+            aria-hidden="true"
+            class="absolute -top-2 -right-1 size-20 sm:size-[120px]"
+          >
+            <circle cx="60" cy="60" r="30" fill="var(--color-sonne)" />
+            <g stroke="var(--color-sonne)" stroke-width="7" stroke-linecap="round">
+              <path d="M60 8v14M60 98v14M8 60h14M98 60h14M23 23l10 10M87 87l10 10M23 97l10-10M87 33l10-10" />
+            </g>
+          </svg>
+        )}
+        <img
+          src={data.titelbild.src}
+          alt={data.titelbild.alt ?? ''}
+          class="klecks block aspect-[1/0.85] w-full"
+          loading="eager"
+          fetchpriority="high"
+        />
+      </div>
+    )}
+  </div>
+</div>
+<Welle />
+{!istStart && data.body && (
+  <div class="mx-auto max-w-3xl px-4 pt-6 pb-16 sm:px-8">
+    <RichText content={data.body} field={tinaField(data, 'body')} class="prose-lg" />
+  </div>
 )}
-<RichText content={data.body} field={tinaField(data, 'body')} />

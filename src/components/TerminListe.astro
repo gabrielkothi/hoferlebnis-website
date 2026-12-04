@@ -5,30 +5,50 @@ import RichText from './RichText.astro';
 
 interface Props {
   termine: Termin[];
+  /** Kurzform ohne Beschreibung (Startseite) */
+  kurz?: boolean;
 }
 
-const { termine } = Astro.props;
+const { termine, kurz = false } = Astro.props;
+const tag = (iso: string) =>
+  new Intl.DateTimeFormat('de-AT', { day: 'numeric', timeZone: 'Europe/Vienna' }).format(
+    new Date(iso),
+  );
+const monat = (iso: string) =>
+  new Intl.DateTimeFormat('de-AT', { month: 'short', timeZone: 'Europe/Vienna' })
+    .format(new Date(iso))
+    .replace('.', '')
+    .toUpperCase();
 ---
 
-<ul class="space-y-4">
+<ul class="flex flex-col gap-4">
   {termine.map((t) => (
-    <li class="rounded-xl bg-white p-5 shadow-sm">
-      <p class="text-sm font-semibold text-hof-600">
-        <time datetime={t.datum}>
-          {datumLang(t.datum)}, {uhrzeit(t.datum)}
-          {t.ende && ` bis ${t.ende}`} Uhr
-        </time>
-        {t.ort && ` · ${t.ort}`}
-      </p>
-      <h3 class="text-xl font-bold text-hof-900">
-        {t.titel}
-        {t.ausgebucht && (
-          <span class="ml-2 rounded-full bg-red-100 px-2 py-0.5 align-middle text-sm text-red-800">
-            ausgebucht
-          </span>
-        )}
-      </h3>
-      <RichText content={t.body} class="mt-2" />
+    <li class="flex items-start gap-4 rounded-[1.75rem] bg-white p-4 text-tinte sm:gap-5 sm:p-5">
+      <div
+        class="flex size-16 shrink-0 flex-col items-center justify-center rounded-full bg-sonne leading-none sm:size-20"
+        aria-hidden="true"
+      >
+        <span class="font-display text-2xl font-extrabold sm:text-3xl">{tag(t.datum)}</span>
+        <span class="text-xs font-extrabold sm:text-sm">{monat(t.datum)}</span>
+      </div>
+      <div class="flex flex-col">
+        <h3 class="text-2xl sm:text-[26px]">
+          {t.titel}
+          {t.ausgebucht && (
+            <span class="ml-2 rounded-full bg-rosa px-3 py-0.5 align-middle font-sans text-sm font-extrabold text-tomate-dunkel">
+              ausgebucht
+            </span>
+          )}
+        </h3>
+        <p class="text-base">
+          <time datetime={t.datum}>
+            {datumLang(t.datum)}, {uhrzeit(t.datum)}
+            {t.ende && ` bis ${t.ende}`} Uhr
+          </time>
+          {t.ort && ` · ${t.ort}`}
+        </p>
+        {!kurz && <RichText content={t.body} class="mt-2 text-base" />}
+      </div>
     </li>
   ))}
 </ul>

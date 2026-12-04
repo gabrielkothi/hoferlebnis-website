@@ -10,51 +10,68 @@ interface Props {
 
 const { data } = Astro.props;
 const k = data.kontakt;
+const link = 'text-sonne-hell underline-offset-4 hover:text-white';
 ---
 
-<div class="mx-auto grid max-w-6xl gap-6 px-4 py-10 text-sm sm:grid-cols-3">
-  <div>
-    <p class="font-bold" data-tina-field={tinaField(data, 'name')}>
+<div class="mx-auto flex max-w-6xl flex-col justify-between gap-8 px-4 py-10 text-base sm:flex-row sm:px-8 sm:py-12">
+  <div data-tina-field={k ? tinaField(data, 'kontakt') : undefined}>
+    <p
+      class="font-display text-xl font-extrabold text-white"
+      data-tina-field={tinaField(data, 'name')}
+    >
       {data.name}
     </p>
     {k && (
-      <address class="not-italic" data-tina-field={tinaField(data, 'kontakt')}>
-        {k.strasse}
+      <address class="not-italic">
+        {k.strasse} · {k.plz} {k.ort}
         <br />
-        {k.plz} {k.ort}
+        {k.telefon && (
+          <>
+            Tel.{' '}
+            <a class={link} href={telLink(k.telefon)}>
+              {k.telefon}
+            </a>
+          </>
+        )}
+        {k.mobil && (
+          <>
+            {' '}
+            · Mobil{' '}
+            <a class={link} href={telLink(k.mobil)}>
+              {k.mobil}
+            </a>
+          </>
+        )}
+        {k.email && (
+          <>
+            <br />
+            <a class={link} href={`mailto:${k.email}`}>
+              {k.email}
+            </a>
+          </>
+        )}
       </address>
     )}
   </div>
-  <div data-tina-field={k ? tinaField(data, 'kontakt') : undefined}>
-    {k?.telefon && (
-      <p>
-        Tel. <a href={telLink(k.telefon)}>{k.telefon}</a>
-      </p>
-    )}
-    {k?.mobil && (
-      <p>
-        Mobil <a href={telLink(k.mobil)}>{k.mobil}</a>
-      </p>
-    )}
-    {k?.email && (
-      <p>
-        <a href={`mailto:${k.email}`}>{k.email}</a>
-      </p>
-    )}
-  </div>
-  <div class="space-y-1">
-    {data.facebook && (
-      <p data-tina-field={tinaField(data, 'facebook')}>
-        <a href={data.facebook} rel="noopener" target="_blank">
-          Facebook
+  <nav aria-label="Rechtliches und Social Media">
+    <ul class="flex flex-wrap gap-x-6 gap-y-2 font-bold">
+      {data.facebook && (
+        <li data-tina-field={tinaField(data, 'facebook')}>
+          <a class={link} href={data.facebook} rel="noopener" target="_blank">
+            Facebook
+          </a>
+        </li>
+      )}
+      <li>
+        <a class={link} href="/impressum">
+          Impressum
         </a>
-      </p>
-    )}
-    <p>
-      <a href="/impressum">Impressum</a>
-    </p>
-    <p>
-      <a href="/datenschutz">Datenschutz</a>
-    </p>
-  </div>
+      </li>
+      <li>
+        <a class={link} href="/datenschutz">
+          Datenschutz
+        </a>
+      </li>
+    </ul>
+  </nav>
 </div>
