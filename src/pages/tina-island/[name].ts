@@ -1,7 +1,7 @@
 /**
- * Einzige Route, die nicht statisch gebaut wird: Der Admin holt hier beim
- * Bearbeiten die aktualisierten Bereiche ab. Für normale Besucher antwortet
- * sie mit 404/405.
+ * The only route that is not prerendered: the admin's visual editor fetches
+ * updated regions from here. Ordinary visitors get 404/405 responses
+ * (see `rejectIfUnsafe` in @tinacms/astro).
  */
 import { experimental_createIslandRoute } from '@tinacms/astro/experimental';
 import type { APIRoute } from 'astro';

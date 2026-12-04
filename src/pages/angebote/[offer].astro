@@ -1,0 +1,28 @@
+---
+import TinaIsland from '@tinacms/astro/TinaIsland.astro';
+import type { GetStaticPaths } from 'astro';
+
+import OfferContent from '../../components/OfferContent.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getOffer, getOffers } from '../../lib/content';
+import { islands } from '../../lib/islands';
+
+export const getStaticPaths = (async () => {
+  const offers = await getOffers();
+  return offers.map((offer) => ({ params: { offer: offer._sys.filename } }));
+}) satisfies GetStaticPaths;
+
+const slug = Astro.params.offer;
+const offer = (await getOffer(slug)).data.offer;
+---
+
+<BaseLayout
+  title={offer.title}
+  description={offer.description ?? offer.teaser}
+  tone="sun-light"
+  image={offer.image?.src}
+>
+  <TinaIsland name="offer" wrapper={islands.offer.wrapper} params={{ slug }} primary>
+    <OfferContent data={offer} />
+  </TinaIsland>
+</BaseLayout>

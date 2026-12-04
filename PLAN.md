@@ -16,6 +16,7 @@ Umsetzungsplan für den kompletten Neubau von **www.hoferlebnis.at** (Erlebnisba
 - **Änderung:** Hosting auf **Cloudflare Workers** statt Pages (siehe 3.2).
 - Arbeitsweise: Claude baut und testet in der Cloud und pusht ins Repo, Gabriel macht `git pull`.
 - **Design C „Fröhlich & Verspielt“ gewählt** (04.12.2026) und in den Code übernommen (Branch `feature/design-c`). Entwürfe: Design-Leinwand „Hoferlebnis – Design-Entwürfe A/B/C“.
+- **Code-Standards nachgezogen** (Branch `refactor/standards`): englische Bezeichner, Sicherheits-Header, Barrierefreiheit (axe ohne Befund), Abhängigkeiten geprüft.
 - **Nächster Schritt:** Phase 3 (Cloudflare verbinden, Kontaktformular, SEO, Cookie-Banner).
 
 ## 0. Startreife – was zum Programmieren nötig ist (und was nicht)
@@ -168,28 +169,7 @@ Mama (Tina-Admin) ────────────────────�
 
 ### 4.1 Projektstruktur
 
-```
-C:\git\HoferlebnisWebsite
-├─ tina/                  Tina-Schema (config.ts, collections/)
-├─ content/
-│  ├─ seiten/             Startseite, Über uns, Anfahrt, Kontakt, Impressum, Datenschutz (.md/.json)
-│  ├─ angebote/           je Angebot eine Datei
-│  ├─ termine/            je Termin eine Datei
-│  ├─ fotoalben/          Alben
-│  └─ einstellungen.json  Kontakt, Facebook, Logo
-├─ public/
-│  ├─ uploads/            von Mama hochgeladene Bilder (Tina Media)
-│  └─ _redirects          301-Weiterleitungen
-├─ src/
-│  ├─ components/         Header, Footer, Hero, Karten, Galerie, Termine, Formular, CookieBanner
-│  ├─ layouts/
-│  ├─ pages/
-│  └─ styles/
-├─ .vscode/extensions.json
-├─ .nvmrc
-├─ PLAN.md
-└─ setup.ps1
-```
+Siehe `README.md` (Abschnitte „Ordner“ und „Konventionen“). Code ist auf Englisch, alles Sichtbare auf Deutsch.
 
 ## 5. Admin-Ansicht – Anforderungen „Mama-tauglich“
 
