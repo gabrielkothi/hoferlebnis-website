@@ -12,6 +12,9 @@ import uploadImages from './src/integrations/upload-images.ts';
 export default defineConfig({
   site: 'https://www.hoferlebnis.at',
   output: 'static',
+  // The site uses no sessions. Without this, the Cloudflare adapter adds a KV binding
+  // that preview builds cannot provision ("must have a namespace_id").
+  session: false,
   adapter: cloudflare({
     // Prerendered pages load their content through the Tina client at build time,
     // which is more reliable in Node than in workerd.

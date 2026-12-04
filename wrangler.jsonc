@@ -2,7 +2,7 @@
   // Cloudflare Worker: liefert die statischen Seiten aus und die eine Bearbeiten-Route für Tina.
   // Astro ergänzt beim Build die restlichen Einstellungen (Einstiegspunkt, statische Dateien).
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "hoferlebnis",
+  "name": "hoferlebnis-website",
   "compatibility_date": "2026-12-01",
   "compatibility_flags": ["nodejs_compat"],
   "observability": {
