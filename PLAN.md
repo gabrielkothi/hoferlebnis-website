@@ -311,7 +311,8 @@ Weil es schnell gehen soll, laufen die Phasen teilweise **parallel**. Grobe Sch�
 
 - [ ] Voraussetzung: Domain im eigenen Account, E-Mail läuft beim neuen Anbieter
 - [ ] Domain im Cloudflare Worker verbinden, HTTPS, Weiterleitung `hoferlebnis.at` → `www.hoferlebnis.at`
-- [ ] `noindex` entfernen, Formular-Empfänger auf `info@hoferlebnis.at`
+- [ ] `PUBLIC_LIVE=true` setzen (entfernt `noindex`, gibt `robots.txt` frei)
+- [ ] Forminit: Konto-E-Mail auf `info@hoferlebnis.at` ändern (Gratis-Plan schickt nur an die Konto-Adresse) oder Konto neu mit `info@` anlegen und Formular-ID bei Cloudflare tauschen; Redirect und Authorized domain auf `www.hoferlebnis.at`
 - [ ] Alte Joomla-Seite sichern, danach abschalten
 - [ ] Google Search Console einrichten, Sitemap einreichen
 
