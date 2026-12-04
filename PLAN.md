@@ -24,7 +24,7 @@ Umsetzungsplan für den kompletten Neubau von **www.hoferlebnis.at** (Erlebnisba
 - [x] `setup.ps1` ausgeführt (VS Code, Git, Node.js LTS, pnpm, GitHub CLI, Erweiterungen)
 - [ ] Git-Identität gesetzt (`git config --global user.name / user.email`)
 - [ ] `gh auth login` mit dem GitHub-Account `gabrielkothi`
-- [ ] GitHub-Repo `gabrielkothi/hoferlebnis-website` angelegt und nach `C:\git\HoferlebnisWebsite` geklont
+- [ ] GitHub-Repo `gabrielkothi/hoferlebnis-website` angelegt (✅) und nach `C:\git\HoferlebnisWebsite` geklont
 
 **Erst später nötig, blockiert den Start NICHT:**
 
@@ -56,7 +56,7 @@ Umsetzungsplan für den kompletten Neubau von **www.hoferlebnis.at** (Erlebnisba
 | --------------- | --------------------------------------------------------------------------------------------------------------------- |
 | Auftritt / Name | **Erlebnisbauernhof Schwarz** (Domain bleibt hoferlebnis.at)                                                          |
 | Logo            | Vorerst das **alte Logo**. Ein neues kommt eventuell später, deshalb ist es im Admin austauschbar.                    |
-| Preise          | **Wie derzeit**: Preise und Angaben der alten Unterseiten werden übernommen, im Admin änderbar                        |
+| Preise          | **Wie derzeit**: Die alte Seite zeigt **keine Preise**, stattdessen „Anfragen“-Button. Preisfeld im Admin optional    |
 | Anrede          | Durchgehend **du / ihr**                                                                                              |
 | Admin / CMS     | **TinaCMS** mit Tina Cloud, Gratis-Plan (2 Benutzer: Gabriel + Mama)                                                  |
 | Hosting         | **Cloudflare Workers**, Gratis-Plan, eigener Account (**geändert** von Netlify und dann von Pages, Begründung in 3.2) |
@@ -165,7 +165,7 @@ Mama (Tina-Admin) ────────────────────�
 - Die Karte bei „Anfahrt“ lädt erst nach einem Klick (Datenschutz), alternativ OpenStreetMap.
 - Eine eigene 404-Seite.
 
-### 4.1 Projektstruktur (geplant)
+### 4.1 Projektstruktur
 
 ```
 C:\git\HoferlebnisWebsite
@@ -174,7 +174,7 @@ C:\git\HoferlebnisWebsite
 │  ├─ seiten/             Startseite, Über uns, Anfahrt, Kontakt, Impressum, Datenschutz (.md/.json)
 │  ├─ angebote/           je Angebot eine Datei
 │  ├─ termine/            je Termin eine Datei
-│  ├─ fotos/              Alben
+│  ├─ fotoalben/          Alben
 │  └─ einstellungen.json  Kontakt, Facebook, Logo
 ├─ public/
 │  ├─ uploads/            von Mama hochgeladene Bilder (Tina Media)
@@ -311,8 +311,8 @@ Weil es schnell gehen soll, laufen die Phasen teilweise **parallel**. Grobe Sch�
 
 ### Phase 4 – Admin (TinaCMS)
 
-- [ ] Inhaltsmodelle: Seiten, Angebote, Termine, Fotoalben, Einstellungen (deutsche Labels)
-- [ ] Visuelles Bearbeiten (`tinaField`, `TinaIsland`) auf allen Seiten
+- [x] Inhaltsmodelle: Seiten, Angebote, Termine, Fotoalben, Einstellungen (deutsche Labels)
+- [ ] Visuelles Bearbeiten (`tinaField`, `TinaIsland`) auf allen Seiten (✅ Seiten, Angebote, Kopf-/Fußzeile; offen: Termine, Fotos)
 - [ ] Tina-Cloud-Account, Projekt mit Repo verbinden, `TINA_CLIENT_ID` / `TINA_TOKEN` als Build-Variablen bei Cloudflare. Bis dahin baut Cloudflare mit `pnpm build:local`
 - [ ] Benutzer für Mama anlegen
 - [ ] **Test mit Mama**: 3 Aufgaben selbstständig lösen lassen, danach Probleme verbessern
@@ -341,11 +341,12 @@ Weil es schnell gehen soll, laufen die Phasen teilweise **parallel**. Grobe Sch�
 
 ## 10. Noch offen
 
-| #   | Frage / TODO                                                               | Wer                  | Blockiert               |
-| --- | -------------------------------------------------------------------------- | -------------------- | ----------------------- |
-| 1   | E-Mail bei Tech-Media? Postfächer, Domain-Inhaber, Auth-Code, Export, Logo | Familie / Tech-Media | Livegang                |
-| 2   | Anbieter für Domain + E-Mail auswählen                                     | Gabriel              | Livegang                |
-| 3   | Impressumsdaten                                                            | Familie              | Phase 5                 |
-| 4   | Neue Fotos + Einverständnis bei Kinderfotos                                | Familie              | – (Platzhalter möglich) |
-| 5   | Design-Wahl A/B/C                                                          | Gabriel + Familie    | Styling in Phase 3      |
-| 6   | Formular-Dienst auswählen                                                  | Gabriel              | Phase 3                 |
+| #   | Frage / TODO                                                                                       | Wer                  | Blockiert               |
+| --- | -------------------------------------------------------------------------------------------------- | -------------------- | ----------------------- |
+| 1   | E-Mail bei Tech-Media? Postfächer, Domain-Inhaber, Auth-Code, Export, Logo                         | Familie / Tech-Media | Livegang                |
+| 2   | Anbieter für Domain + E-Mail auswählen                                                             | Gabriel              | Livegang                |
+| 3   | Impressumsdaten                                                                                    | Familie              | Phase 5                 |
+| 4   | Neue Fotos + Einverständnis bei Kinderfotos                                                        | Familie              | – (Platzhalter möglich) |
+| 5   | Design-Wahl A/B/C                                                                                  | Gabriel + Familie    | Styling in Phase 3      |
+| 6   | Formular-Dienst auswählen                                                                          | Gabriel              | Phase 3                 |
+| 7   | Kindergeburtstag: aktiv, mit Hinweis oder gar nicht? (derzeit „mit Hinweis“, im Admin umschaltbar) | Familie              | –                       |
