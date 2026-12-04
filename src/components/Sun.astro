@@ -1,0 +1,14 @@
+---
+/** Decorative sun from the design. */
+interface Props {
+  class?: string;
+}
+const { class: className } = Astro.props;
+---
+
+<svg viewBox="0 0 120 120" aria-hidden="true" class={className}>
+  <circle cx="60" cy="60" r="30" fill="var(--color-sun)"></circle>
+  <g stroke="var(--color-sun)" stroke-width="7" stroke-linecap="round">
+    <path d="M60 8v14M60 98v14M8 60h14M98 60h14M23 23l10 10M87 87l10 10M23 97l10-10M87 33l10-10"></path>
+  </g>
+</svg>

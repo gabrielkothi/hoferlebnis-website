@@ -1,17 +1,17 @@
 ---
-import Seitenkopf from '../components/Seitenkopf.astro';
-import Basis from '../layouts/Basis.astro';
+import PageHero from '../components/PageHero.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
-<Basis titel="Seite nicht gefunden" band="sonne-hell">
-  <Seitenkopf
-    titel="Hoppla, hier ist niemand!"
-    text="Diese Seite gibt es nicht (mehr). Vielleicht hat sich die Adresse geändert."
-    band="sonne-hell"
+<BaseLayout title="Seite nicht gefunden" tone="sun-light">
+  <PageHero
+    title="Hoppla, hier ist niemand!"
+    lead="Diese Seite gibt es nicht (mehr). Vielleicht hat sich die Adresse geändert."
+    tone="sun-light"
   />
   <div class="mx-auto max-w-6xl px-4 pt-6 pb-20 sm:px-8">
-    <a href="/" class="knopf-rot">
+    <a href="/" class="btn-primary">
       Zur Startseite
     </a>
   </div>
-</Basis>
+</BaseLayout>

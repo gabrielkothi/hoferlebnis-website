@@ -1,0 +1,86 @@
+---
+import { tinaField } from '@tinacms/astro/tina-field';
+
+import type { Offer } from '../lib/content';
+import Breadcrumbs from './Breadcrumbs.astro';
+import RichText from './RichText.astro';
+import Wave from './Wave.astro';
+
+interface Props {
+  data: Offer;
+}
+
+const { data } = Astro.props;
+const isBookable = data.status === 'active';
+const inquiryHref = `/kontakt?anfrage=${encodeURIComponent(data._sys.filename)}`;
+---
+
+<div class="bg-sun-light">
+  <div class="mx-auto grid max-w-6xl items-center gap-8 px-4 pt-4 pb-2 sm:px-8 lg:grid-cols-2 lg:gap-12">
+    <div class="flex flex-col gap-4">
+      <Breadcrumbs items={[{ href: '/angebote', label: 'Angebote' }, { label: data.title }]} />
+      <h1
+        class="text-5xl leading-none hyphens-auto sm:text-6xl"
+        data-tina-field={tinaField(data, 'title')}
+      >
+        {data.title}
+      </h1>
+      <p class="text-xl" data-tina-field={tinaField(data, 'teaser')}>
+        {data.teaser}
+      </p>
+      {data.status === 'notice' && data.notice && (
+        <p
+          class="self-start rounded-2xl bg-white px-5 py-3 font-extrabold text-tomato-dark"
+          role="note"
+          data-tina-field={tinaField(data, 'notice')}
+        >
+          {data.notice}
+        </p>
+      )}
+      {isBookable && (
+        <a href={inquiryHref} class="btn-primary self-start">
+          Jetzt anfragen
+        </a>
+      )}
+    </div>
+    {data.image?.src && (
+      <div class="p-3 sm:p-5" data-tina-field={tinaField(data, 'image')}>
+        <img
+          src={data.image.src}
+          alt={data.image.alt ?? ''}
+          loading="eager"
+          fetchpriority="high"
+          class="blob block aspect-[4/3] w-full"
+        />
+      </div>
+    )}
+  </div>
+</div>
+<Wave tone="sun-light" />
+
+<div class="mx-auto max-w-3xl px-4 pt-6 pb-16 sm:px-8">
+  <RichText content={data.body} field={tinaField(data, 'body')} class="prose-lg" />
+
+  {isBookable && (data.signup || data.price) && (
+    <div class="mt-10 flex flex-col gap-4 rounded-card border-3 border-dashed border-sun bg-white p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
+      <div>
+        {data.signup && (
+          <>
+            <h2 class="text-2xl sm:text-3xl">So meldest du dich an</h2>
+            <p class="mt-1" data-tina-field={tinaField(data, 'signup')}>
+              {data.signup}
+            </p>
+          </>
+        )}
+        {data.price && (
+          <p class="mt-2 text-xl font-extrabold" data-tina-field={tinaField(data, 'price')}>
+            {data.price}
+          </p>
+        )}
+      </div>
+      <a href={inquiryHref} class="btn-accent shrink-0">
+        Anfragen
+      </a>
+    </div>
+  )}
+</div>

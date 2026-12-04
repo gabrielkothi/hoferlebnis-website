@@ -1,0 +1,27 @@
+---
+/** Wavy divider below a coloured band. `tone` is the colour of the band above it. */
+import type { Tone } from '../lib/site';
+
+interface Props {
+  tone?: Tone;
+}
+
+const { tone = 'sky' } = Astro.props;
+const fill: Record<Tone, string> = {
+  sky: 'var(--color-sky)',
+  'sun-light': 'var(--color-sun-light)',
+  'grass-light': 'var(--color-grass-light)',
+};
+---
+
+<svg
+  viewBox="0 0 1440 80"
+  preserveAspectRatio="none"
+  aria-hidden="true"
+  class="block h-8 w-full sm:h-16"
+>
+  <path
+    d="M0 0h1440v30c-120 40-240 40-360 10S840-10 720 20 480 70 360 50 120 0 0 30z"
+    fill={fill[tone]}
+  ></path>
+</svg>
