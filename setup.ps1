@@ -17,8 +17,10 @@ $env:Path = [System.Environment]::GetEnvironmentVariable("Path","Machine") + ";"
             [System.Environment]::GetEnvironmentVariable("Path","User")
 
 Write-Host "== pnpm aktivieren ==" -ForegroundColor Green
-corepack enable
-corepack prepare pnpm@latest --activate
+# pnpm ueber npm installieren (braucht keine Admin-Rechte, anders als corepack enable)
+npm install -g pnpm@10.28.0
+# Damit PowerShell die pnpm-Skripte ausfuehren darf
+Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned -Force
 
 Write-Host "== VS Code Erweiterungen installieren ==" -ForegroundColor Green
 $extensions = @(
