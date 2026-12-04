@@ -1,0 +1,73 @@
+---
+import type { Angebot } from '../lib/data';
+
+interface Props {
+  angebot: Angebot;
+  /** Position in der Liste: bestimmt Farbe und Neigung */
+  index: number;
+  /** Breite Karte mit Bild links (für die zweite Reihe) */
+  quer?: boolean;
+}
+
+const { angebot: a, index, quer = false } = Astro.props;
+const farben = ['bg-sonne-hell', 'bg-gras-hell', 'bg-rosa', 'bg-himmel', 'bg-sand'];
+const neigung = ['sm:-rotate-[1.5deg]', 'sm:rotate-1', 'sm:-rotate-[0.8deg]', '', ''];
+const farbe = farben[index % farben.length];
+const kipp = quer ? '' : neigung[index % neigung.length];
+const href = `/angebote/${a._sys.filename}`;
+---
+
+{quer ? (
+  <a
+    href={href}
+    class:list={[
+      'flex items-center gap-4 rounded-[var(--radius-karte)] p-3 text-tinte no-underline transition-transform hover:-translate-y-1 hover:text-tinte sm:gap-5',
+      farbe,
+    ]}
+  >
+    {a.bild?.src && (
+      <img
+        src={a.bild.src}
+        alt=""
+        loading="lazy"
+        class="h-24 w-28 shrink-0 rounded-2xl object-cover sm:h-36 sm:w-44 sm:rounded-3xl"
+      />
+    )}
+    <span class="flex flex-col">
+      <span class="font-display text-2xl leading-tight font-extrabold sm:text-[26px]">
+        {a.titel}
+      </span>
+      {a.status === 'hinweis' && a.hinweis ? (
+        <span class="text-sm font-extrabold text-tomate-dunkel sm:text-base">{a.hinweis}</span>
+      ) : (
+        <span class="text-base">{a.kurztext}</span>
+      )}
+    </span>
+  </a>
+) : (
+  <a
+    href={href}
+    class:list={[
+      'flex flex-col gap-3 rounded-[var(--radius-karte)] p-3.5 pb-6 text-tinte no-underline transition-transform hover:-translate-y-1 hover:text-tinte',
+      farbe,
+      kipp,
+    ]}
+  >
+    {a.bild?.src && (
+      <img
+        src={a.bild.src}
+        alt=""
+        loading="lazy"
+        class="h-44 w-full rounded-3xl object-cover sm:h-52"
+      />
+    )}
+    <span class="font-display mx-2.5 text-2xl leading-tight font-extrabold sm:text-[26px]">
+      {a.titel}
+    </span>
+    {a.status === 'hinweis' && a.hinweis ? (
+      <span class="mx-2.5 text-base font-extrabold text-tomate-dunkel">{a.hinweis}</span>
+    ) : (
+      <span class="mx-2.5 text-base">{a.kurztext}</span>
+    )}
+  </a>
+)}

@@ -1,4 +1,5 @@
 ---
+import Seitenkopf from '../components/Seitenkopf.astro';
 import Basis from '../layouts/Basis.astro';
 import { getFotoalben } from '../lib/data';
 
@@ -6,29 +7,31 @@ const alben = await getFotoalben();
 ---
 
 <Basis titel="Fotos" beschreibung="Fotos vom Erlebnisbauernhof Schwarz.">
-  <h1 class="mb-8 text-3xl font-bold text-hof-900 sm:text-4xl">Fotos</h1>
-  {alben.map((album) => (
-    <section class="mb-10">
-      <h2 class="mb-4 text-2xl font-bold text-hof-900">{album.titel}</h2>
-      {album.bilder && album.bilder.length > 0 ? (
-        <ul class="grid grid-cols-2 gap-3 sm:grid-cols-3">
-          {album.bilder.map(
-            (b) =>
-              b?.src && (
-                <li>
-                  <img
-                    src={b.src}
-                    alt={b.alt ?? ''}
-                    loading="lazy"
-                    class="aspect-square w-full rounded-lg object-cover"
-                  />
-                </li>
-              ),
-          )}
-        </ul>
-      ) : (
-        <p class="text-stone-500">Noch keine Bilder in diesem Album.</p>
-      )}
-    </section>
-  ))}
+  <Seitenkopf titel="Fotos" text="Ein paar Eindrücke von unseren Veranstaltungen am Hof." />
+  <div class="mx-auto flex max-w-6xl flex-col gap-12 px-4 pt-6 pb-16 sm:px-8">
+    {alben.map((album) => (
+      <section>
+        <h2 class="mb-5 text-3xl sm:text-4xl">{album.titel}</h2>
+        {album.bilder && album.bilder.length > 0 ? (
+          <ul class="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4">
+            {album.bilder.map(
+              (b) =>
+                b?.src && (
+                  <li>
+                    <img
+                      src={b.src}
+                      alt={b.alt ?? ''}
+                      loading="lazy"
+                      class="aspect-square w-full rounded-3xl object-cover"
+                    />
+                  </li>
+                ),
+            )}
+          </ul>
+        ) : (
+          <p class="text-base">Noch keine Bilder in diesem Album.</p>
+        )}
+      </section>
+    ))}
+  </div>
 </Basis>

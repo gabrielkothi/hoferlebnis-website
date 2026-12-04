@@ -3,56 +3,86 @@ import { tinaField } from '@tinacms/astro/tina-field';
 
 import type { Angebot } from '../lib/data';
 import RichText from './RichText.astro';
+import Welle from './Welle.astro';
 
 interface Props {
   data: Angebot;
 }
 
 const { data } = Astro.props;
+const anfrageLink = `/kontakt?anfrage=${encodeURIComponent(data._sys.filename)}`;
 ---
 
-<header class="mb-6">
-  <p class="text-sm font-semibold text-hof-600">
-    <a href="/angebote">Angebote</a>
-  </p>
-  <h1
-    class="text-3xl font-bold text-hof-900 sm:text-4xl"
-    data-tina-field={tinaField(data, 'titel')}
-  >
-    {data.titel}
-  </h1>
-  <p class="mt-2 text-lg" data-tina-field={tinaField(data, 'kurztext')}>
-    {data.kurztext}
-  </p>
-</header>
-{data.status === 'hinweis' && data.hinweis && (
-  <p
-    class="mb-6 rounded-lg border border-amber-300 bg-amber-50 p-4 font-semibold text-amber-900"
-    role="note"
-    data-tina-field={tinaField(data, 'hinweis')}
-  >
-    {data.hinweis}
-  </p>
-)}
-{data.bild?.src && (
-  <img
-    src={data.bild.src}
-    alt={data.bild.alt ?? ''}
-    class="mb-8 w-full rounded-xl object-cover"
-    data-tina-field={tinaField(data, 'bild')}
-  />
-)}
-<RichText content={data.body} field={tinaField(data, 'body')} />
-<div class="mt-8 flex flex-wrap items-center gap-4">
-  {data.preis && (
-    <p class="text-lg font-bold" data-tina-field={tinaField(data, 'preis')}>
-      {data.preis}
-    </p>
+<div class="bg-sonne-hell">
+  <div class="mx-auto grid max-w-6xl items-center gap-8 px-4 pt-4 pb-2 sm:px-8 lg:grid-cols-2 lg:gap-12">
+    <div class="flex flex-col gap-4">
+      <p class="text-base font-extrabold">
+        <a href="/angebote">Angebote</a> <span aria-hidden="true">›</span>
+        <span class="sr-only">/</span>
+        {data.titel}
+      </p>
+      <h1
+        class="text-5xl hyphens-auto sm:text-6xl"
+        style="line-height: 1"
+        lang="de"
+        data-tina-field={tinaField(data, 'titel')}
+      >
+        {data.titel}
+      </h1>
+      <p class="text-xl" data-tina-field={tinaField(data, 'kurztext')}>
+        {data.kurztext}
+      </p>
+      {data.status === 'hinweis' && data.hinweis && (
+        <p
+          class="self-start rounded-2xl bg-white px-5 py-3 font-extrabold text-tomate-dunkel"
+          role="note"
+          data-tina-field={tinaField(data, 'hinweis')}
+        >
+          {data.hinweis}
+        </p>
+      )}
+      {data.status !== 'hinweis' && (
+        <a href={anfrageLink} class="knopf-rot self-start">
+          Jetzt anfragen
+        </a>
+      )}
+    </div>
+    {data.bild?.src && (
+      <div class="p-3 sm:p-5" data-tina-field={tinaField(data, 'bild')}>
+        <img
+          src={data.bild.src}
+          alt={data.bild.alt ?? ''}
+          class="klecks block aspect-[4/3] w-full"
+        />
+      </div>
+    )}
+  </div>
+</div>
+<Welle farbe="sonne-hell" />
+
+<div class="mx-auto max-w-3xl px-4 pt-6 pb-16 sm:px-8">
+  <RichText content={data.body} field={tinaField(data, 'body')} class="prose-lg" />
+
+  {(data.anmeldung || data.preis) && data.status !== 'hinweis' && (
+    <div class="mt-10 flex flex-col gap-4 rounded-[var(--radius-karte)] border-[3px] border-dashed border-sonne bg-white p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
+      <div>
+        {data.anmeldung && (
+          <>
+            <h2 class="text-2xl sm:text-3xl">So meldest du dich an</h2>
+            <p class="mt-1" data-tina-field={tinaField(data, 'anmeldung')}>
+              {data.anmeldung}
+            </p>
+          </>
+        )}
+        {data.preis && (
+          <p class="mt-2 text-xl font-extrabold" data-tina-field={tinaField(data, 'preis')}>
+            {data.preis}
+          </p>
+        )}
+      </div>
+      <a href={anfrageLink} class="knopf-gelb shrink-0">
+        Anfragen
+      </a>
+    </div>
   )}
-  <a
-    href={`/kontakt?anfrage=${encodeURIComponent(data._sys.filename)}`}
-    class="rounded-full bg-hof-600 px-6 py-3 font-bold text-white hover:bg-hof-700"
-  >
-    Jetzt anfragen
-  </a>
 </div>

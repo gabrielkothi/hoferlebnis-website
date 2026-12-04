@@ -2,7 +2,10 @@
 titel: "Räume mieten"
 kurztext: "Fortbilden und feiern in modernen Räumen in bäuerlicher Umgebung."
 status: aktiv
-reihenfolge: 5
+reihenfolge: 4
+bild:
+  src: /uploads/vermietung.jpg
+  alt: "Heller Raum mit Küche und gedecktem Tisch"
 ---
 
 Für Familienfeiern, Vereine, Seniorengruppen und Firmen genauso wie für Seminare und Vorträge.

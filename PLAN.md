@@ -15,7 +15,8 @@ Umsetzungsplan für den kompletten Neubau von **www.hoferlebnis.at** (Erlebnisba
 - Alte Bilder sind gesichert (`alt/bilder/`, nicht im Repo). Das alte Logo liegt unter `public/uploads/logo.png`.
 - **Änderung:** Hosting auf **Cloudflare Workers** statt Pages (siehe 3.2).
 - Arbeitsweise: Claude baut und testet in der Cloud und pusht ins Repo, Gabriel macht `git pull`.
-- **Nächster Schritt:** Design-Entwürfe A/B/C (Phase 2).
+- **Design C „Fröhlich & Verspielt“ gewählt** (04.12.2026) und in den Code übernommen (Branch `feature/design-c`). Entwürfe: Design-Leinwand „Hoferlebnis – Design-Entwürfe A/B/C“.
+- **Nächster Schritt:** Phase 3 (Cloudflare verbinden, Kontaktformular, SEO, Cookie-Banner).
 
 ## 0. Startreife – was zum Programmieren nötig ist (und was nicht)
 
@@ -294,14 +295,14 @@ Weil es schnell gehen soll, laufen die Phasen teilweise **parallel**. Grobe Sch�
 
 ### Phase 2 – Design
 
-- [ ] 3 Entwürfe (A/B/C) erstellen und zeigen
-- [ ] Gewählte Richtung verfeinern → **Freigabe**
-- [ ] Design-Tokens in `tailwind`-Konfiguration übernehmen
+- [x] 3 Entwürfe (A/B/C) erstellen und zeigen
+- [x] Richtung **C – Fröhlich & Verspielt** gewählt
+- [x] Design-Tokens in `src/styles/global.css` (`@theme`) übernommen, Schriften Baloo 2 + Nunito lokal
 
 ### Phase 3 – Website bauen
 
 - [ ] Cloudflare-Account anlegen, Worker mit dem Repo verbinden (Workers Builds), Vorschau-Builds für andere Branches aktivieren, `noindex` bis zum Livegang
-- [ ] Layout: Header mit Navigation (mobiles Menü), Footer mit Facebook-Link, 404-Seite
+- [x] Layout: Header mit Navigation (mobiles Menü), Footer mit Facebook-Link, 404-Seite
 - [ ] Komponenten: Hero, Angebots-Karten, Text+Bild, Galerie, Termin-Liste, Preisbox, FAQ, Anfrage-Button
 - [ ] Alle Seiten aus Abschnitt 4
 - [ ] Kontaktformular mit Anfrage-Typ (Geburtstag / Schule / Vermietung / Ausflug / Sonstiges) + Wunschdatum. Zum Testen an eine private Adresse, später an `info@hoferlebnis.at`
@@ -347,6 +348,5 @@ Weil es schnell gehen soll, laufen die Phasen teilweise **parallel**. Grobe Sch�
 | 2   | Anbieter für Domain + E-Mail auswählen                                                             | Gabriel              | Livegang                |
 | 3   | Impressumsdaten                                                                                    | Familie              | Phase 5                 |
 | 4   | Neue Fotos + Einverständnis bei Kinderfotos                                                        | Familie              | – (Platzhalter möglich) |
-| 5   | Design-Wahl A/B/C                                                                                  | Gabriel + Familie    | Styling in Phase 3      |
 | 6   | Formular-Dienst auswählen                                                                          | Gabriel              | Phase 3                 |
 | 7   | Kindergeburtstag: aktiv, mit Hinweis oder gar nicht? (derzeit „mit Hinweis“, im Admin umschaltbar) | Familie              | –                       |

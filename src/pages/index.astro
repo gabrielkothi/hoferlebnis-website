@@ -1,6 +1,7 @@
 ---
 import TinaIsland from '@tinacms/astro/TinaIsland.astro';
 
+import AngebotKarte from '../components/AngebotKarte.astro';
 import SeiteInhalt from '../components/SeiteInhalt.astro';
 import TerminListe from '../components/TerminListe.astro';
 import Basis from '../layouts/Basis.astro';
@@ -9,48 +10,71 @@ import { islands } from '../lib/islands';
 
 const slug = 'startseite';
 const seite = (await getSeite(slug)).data.seite;
+const ueberUns = (await getSeite('ueber-uns')).data.seite;
 const angebote = await getAngebote();
-const termine = (await getKommendeTermine()).slice(0, 3);
+const oben = angebote.slice(0, 3);
+const unten = angebote.slice(3);
+const termine = (await getKommendeTermine()).slice(0, 2);
 ---
 
-<Basis titel={seite.titel} beschreibung={seite.beschreibung}>
+<Basis titel={seite.titel} beschreibung={seite.beschreibung} bild={seite.titelbild?.src}>
   <TinaIsland name="seite" wrapper={islands.seite.wrapper} params={{ slug }} primary>
     <SeiteInhalt data={seite} />
   </TinaIsland>
 
-  <section class="mt-12" aria-labelledby="angebote-titel">
-    <h2 id="angebote-titel" class="mb-4 text-2xl font-bold text-hof-900">
-      Unsere Angebote
+  <section
+    class="mx-auto flex max-w-6xl flex-col gap-8 px-4 pt-6 pb-16 sm:px-8 sm:pt-10 sm:pb-20"
+    aria-labelledby="angebote-titel"
+  >
+    <h2 id="angebote-titel" class="text-center text-4xl sm:text-[46px]">
+      Was möchtest du erleben?
     </h2>
-    <ul class="grid gap-4 sm:grid-cols-2">
-      {angebote.map((a) => (
-        <li class="rounded-xl bg-white p-5 shadow-sm">
-          <a
-            href={`/angebote/${a._sys.filename}`}
-            class="text-lg font-bold text-hof-700 hover:underline"
-          >
-            {a.titel}
-          </a>
-          <p class="mt-1">{a.kurztext}</p>
-          {a.status === 'hinweis' && a.hinweis && (
-            <p class="mt-2 text-sm font-semibold text-amber-800">{a.hinweis}</p>
-          )}
-        </li>
+    <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-7">
+      {oben.map((a, i) => (
+        <AngebotKarte angebot={a} index={i} />
       ))}
-    </ul>
+    </div>
+    {unten.length > 0 && (
+      <div class="grid gap-6 lg:grid-cols-2 lg:gap-7">
+        {unten.map((a, i) => (
+          <AngebotKarte angebot={a} index={i + 3} quer />
+        ))}
+      </div>
+    )}
   </section>
 
-  {termine.length > 0 && (
-    <section class="mt-12" aria-labelledby="termine-titel">
-      <h2 id="termine-titel" class="mb-4 text-2xl font-bold text-hof-900">
-        Nächste Termine
-      </h2>
-      <TerminListe termine={termine} />
-      <p class="mt-4">
-        <a href="/termine" class="font-semibold text-hof-700 hover:underline">
-          Alle Termine
+  <section class="bg-gras py-14 text-white sm:py-16">
+    <div class="mx-auto grid max-w-6xl items-center gap-10 px-4 sm:px-8 lg:grid-cols-2 lg:gap-12">
+      <div class="flex flex-col gap-4">
+        <h2 class="text-4xl sm:text-[44px]">Bald am Hof</h2>
+        {termine.length > 0 ? (
+          <TerminListe termine={termine} kurz />
+        ) : (
+          <p class="text-lg">
+            Gerade sind keine Termine geplant. Schau bald wieder vorbei oder folge uns auf Facebook.
+          </p>
+        )}
+        <a href="/termine" class="font-extrabold text-sonne-hell hover:text-white">
+          Alle Termine →
         </a>
-      </p>
-    </section>
-  )}
+      </div>
+      <div class="flex flex-col gap-4">
+        {ueberUns.titelbild?.src && (
+          <img
+            src={ueberUns.titelbild.src}
+            alt={ueberUns.titelbild.alt ?? ''}
+            loading="lazy"
+            class="h-60 w-full rounded-[var(--radius-karte)] object-cover"
+          />
+        )}
+        <p class="text-lg">
+          <b>{ueberUns.untertitel}</b> Sandra, Josef, Simon, Lara und Gabriel freuen sich auf euren
+          Besuch.
+        </p>
+        <a href="/ueber-uns" class="font-extrabold text-sonne-hell hover:text-white">
+          Mehr über uns →
+        </a>
+      </div>
+    </div>
+  </section>
 </Basis>

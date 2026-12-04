@@ -1,21 +1,87 @@
 @import 'tailwindcss';
 @import '@fontsource-variable/nunito';
+@import '@fontsource/baloo-2/600.css';
+@import '@fontsource/baloo-2/700.css';
+@import '@fontsource/baloo-2/800.css';
 @plugin '@tailwindcss/typography';
 
 /*
- * Vorläufige Design-Tokens. Die endgültigen Farben und Schriften kommen
- * nach der Design-Freigabe (Phase 2).
+ * Design C „Fröhlich & Verspielt“ (freigegeben 04.12.2026)
+ * Entwurf: Design-Leinwand „Hoferlebnis – Design-Entwürfe A/B/C“
  */
 @theme {
   --font-sans: 'Nunito Variable', ui-sans-serif, system-ui, sans-serif;
-  --color-hof-50: #f3f7ef;
-  --color-hof-100: #e2ecd8;
-  --color-hof-600: #4d7a2e;
-  --color-hof-700: #3c6123;
-  --color-hof-900: #233a15;
+  --font-display: 'Baloo 2', 'Nunito Variable', ui-sans-serif, sans-serif;
+
+  --color-tinte: #22313f; /* Text, Fußzeile */
+  --color-creme: #fffbf0; /* Seitenhintergrund */
+  --color-himmel: #ddf1fb;
+  --color-himmel-dunkel: #b9dceb;
+  --color-himmel-text: #1f5e86;
+  --color-sonne: #ffc83d;
+  --color-sonne-dunkel: #d9a21e;
+  --color-sonne-hell: #ffe8a3;
+  --color-tomate: #c23e26;
+  --color-tomate-dunkel: #8e2a17;
+  --color-rosa: #ffd5cb;
+  --color-gras: #2f6e1f;
+  --color-gras-dunkel: #22531a;
+  --color-gras-hell: #cdebc3;
+  --color-sand: #f1ece0;
+
+  --radius-karte: 2rem;
 }
 
-/* Klick-zum-Bearbeiten im Admin sichtbar machen */
-[data-tina-field] {
-  outline-offset: 2px;
+@layer base {
+  html {
+    @apply bg-creme text-tinte;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply font-sans text-lg leading-relaxed;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-display leading-tight font-extrabold;
+  }
+  a {
+    @apply text-gras hover:text-gras-dunkel;
+  }
+  :focus-visible {
+    @apply outline-tomate outline-3 outline-offset-2;
+  }
+}
+
+/* Knöpfe mit „Kante“ wie im Entwurf */
+@utility knopf {
+  @apply inline-flex min-h-12 items-center justify-center rounded-full px-7 py-3 text-center font-extrabold no-underline transition-transform active:translate-y-1;
+}
+@utility knopf-rot {
+  @apply knopf bg-tomate text-white shadow-[0_5px_0_var(--color-tomate-dunkel)] hover:text-white active:shadow-[0_1px_0_var(--color-tomate-dunkel)];
+}
+@utility knopf-gelb {
+  @apply knopf bg-sonne text-tinte hover:text-tinte shadow-[0_5px_0_var(--color-sonne-dunkel)] active:shadow-[0_1px_0_var(--color-sonne-dunkel)];
+}
+@utility knopf-weiss {
+  @apply knopf text-tinte hover:text-tinte bg-white shadow-[0_5px_0_var(--color-himmel-dunkel)] active:shadow-[0_1px_0_var(--color-himmel-dunkel)];
+}
+/* Bild in „Klecks“-Form mit weißem Rand */
+@utility klecks {
+  border-radius: 48% 52% 44% 56% / 52% 46% 54% 48%;
+  @apply box-border border-8 border-white object-cover sm:border-[10px];
+}
+
+/* Fließtext aus dem Admin */
+.prose {
+  --tw-prose-body: var(--color-tinte);
+  --tw-prose-headings: var(--color-tinte);
+  --tw-prose-bold: var(--color-tinte);
+  --tw-prose-links: var(--color-gras);
+  --tw-prose-bullets: var(--color-tomate);
+  --tw-prose-th-borders: var(--color-himmel-dunkel);
+  --tw-prose-td-borders: var(--color-himmel);
+}
+.prose :where(h2, h3) {
+  font-family: var(--font-display);
 }

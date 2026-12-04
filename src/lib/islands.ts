@@ -31,7 +31,7 @@ export const islands = {
   kopfzeile: {
     fetch: () => getEinstellungen(),
     component: Kopfzeile,
-    wrapper: { tag: 'header', className: 'border-b border-hof-100 bg-white' },
+    wrapper: { tag: 'header' },
     propsFromData: (data, params) => ({
       data: (data as Daten<'einstellungen'>).data?.einstellungen,
       pfad: params.get('pfad') ?? '/',
@@ -40,7 +40,7 @@ export const islands = {
   fusszeile: {
     fetch: () => getEinstellungen(),
     component: Fusszeile,
-    wrapper: { tag: 'footer', className: 'mt-16 bg-hof-900 text-hof-50' },
+    wrapper: { tag: 'footer', className: 'bg-tinte text-[#dce6ee]' },
     propsFromData: (data) => ({ data: (data as Daten<'einstellungen'>).data?.einstellungen }),
   },
 } satisfies IslandRegistry;

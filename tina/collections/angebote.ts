@@ -72,6 +72,14 @@ export const Angebote: Collection = {
       description: 'Leer lassen, dann steht nur der „Anfragen“-Button da.',
     },
     {
+      type: 'string',
+      name: 'anmeldung',
+      label: 'So meldest du dich an',
+      description:
+        'Kurzer Hinweis zur Anmeldung, z. B. „Ruf uns bis eine Woche vorher an.“ Erscheint im gelben Kasten unten.',
+      ui: { component: 'textarea' },
+    },
+    {
       type: 'rich-text',
       name: 'body',
       label: 'Beschreibung',
