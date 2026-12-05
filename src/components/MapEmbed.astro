@@ -19,7 +19,6 @@ const address = contact
   : '';
 const destination = encodeURIComponent(address);
 const googleRoute = `https://www.google.com/maps/dir/?api=1&destination=${destination}`;
-const osmSearch = `https://www.openstreetmap.org/search?query=${destination}`;
 
 let mapSrc: string | undefined;
 if (typeof latitude === 'number' && typeof longitude === 'number') {
@@ -57,9 +56,6 @@ if (typeof latitude === 'number' && typeof longitude === 'number') {
   <div class="flex flex-wrap gap-4">
     <a href={googleRoute} class="btn-accent" target="_blank" rel="noopener noreferrer">
       Route mit Google Maps<span class="sr-only"> (öffnet in neuem Tab)</span>
-    </a>
-    <a href={osmSearch} class="btn-light" target="_blank" rel="noopener noreferrer">
-      In OpenStreetMap öffnen<span class="sr-only"> (öffnet in neuem Tab)</span>
     </a>
   </div>
 </section>
