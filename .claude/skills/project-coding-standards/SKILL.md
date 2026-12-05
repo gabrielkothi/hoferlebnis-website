@@ -1,4 +1,3 @@
-
 ---
 name: project-coding-standards
 description: Verbindlicher Coding- und Architekturstandard für dieses Astro-, TypeScript-, Tailwind-, TinaCMS- und Cloudflare-Projekt. Bei jeder Programmieraufgabe, Codeänderung, Fehlerbehebung, Implementierung, Refaktorierung, Konfigurationsänderung und Code-Review anwenden.
