@@ -20,7 +20,9 @@ const slug = Astro.params.page;
 const page = (await getPage(slug)).data.page;
 const needsSettings = slug === 'kontakt' || slug === 'anfahrt';
 const settings = needsSettings ? (await getSettings()).data.settings : undefined;
-const offers = slug === 'kontakt' ? await getOffers() : [];
+// Only offers that can be booked; "notice" offers (e.g. currently unavailable) are left out.
+const offers =
+  slug === 'kontakt' ? (await getOffers()).filter((offer) => offer.status === 'active') : [];
 ---
 
 <BaseLayout title={page.title} description={page.description} image={page.heroImage?.src}>
