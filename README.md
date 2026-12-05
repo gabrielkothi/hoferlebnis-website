@@ -89,12 +89,12 @@ tools/                Hilfsskripte (PowerShell)
 
 Vorlage: `.env.example`. Lokal in `.env` eintragen, bei Cloudflare als Build-Variablen.
 
-| Variable                       | Wofür                              | Ohne Wert                                    |
-| ------------------------------ | ---------------------------------- | -------------------------------------------- |
-| `PUBLIC_FORMINIT_FORM_ID`      | Kontaktformular (Forminit)         | Formular zeigt stattdessen die Telefonnummer |
-| `PUBLIC_GA_ID`                 | Google Analytics 4 (Mess-ID `G-…`) | Kein Cookie-Banner, kein Tracking            |
-| `PUBLIC_LIVE`                  | `true` erst zum Livegang           | `noindex` und gesperrte `robots.txt`         |
-| `TINA_CLIENT_ID`, `TINA_TOKEN` | Tina Cloud (Phase 4)               | Admin läuft nur lokal                        |
+| Variable                       | Wofür                                                      | Ohne Wert                                    |
+| ------------------------------ | ---------------------------------------------------------- | -------------------------------------------- |
+| `PUBLIC_FORMINIT_FORM_ID`      | Kontaktformular (Forminit)                                 | Formular zeigt stattdessen die Telefonnummer |
+| `PUBLIC_CF_ANALYTICS_TOKEN`    | Besucherstatistik (Cloudflare Web Analytics, ohne Cookies) | Keine Statistik                              |
+| `PUBLIC_LIVE`                  | `true` erst zum Livegang                                   | `noindex` und gesperrte `robots.txt`         |
+| `TINA_CLIENT_ID`, `TINA_TOKEN` | Tina Cloud (Phase 4)                                       | Admin läuft nur lokal                        |
 
 ## Bilder
 

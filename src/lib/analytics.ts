@@ -1,11 +1,9 @@
 /**
- * Google Analytics 4. Everything (banner, settings link, tracking) stays off
- * until PUBLIC_GA_ID is set. The tracking script only loads after consent
- * (Consent Mode "basic"): no request to Google before the visitor agrees.
+ * Cloudflare Web Analytics: cookie-free visitor statistics, no consent banner needed.
+ * Stays off until PUBLIC_CF_ANALYTICS_TOKEN is set (site token from the Cloudflare dashboard).
  */
-const rawId = import.meta.env.PUBLIC_GA_ID as string | undefined;
+const rawToken = import.meta.env.PUBLIC_CF_ANALYTICS_TOKEN as string | undefined;
 
-/** GA4 measurement ID, e.g. G-ABC123XYZ, or undefined if analytics is off or the ID is invalid. */
-export const gaMeasurementId = rawId && /^G-[A-Z0-9]+$/.test(rawId) ? rawId : undefined;
-
-export const analyticsEnabled = Boolean(gaMeasurementId);
+/** Site token (32 hex characters), or undefined if analytics is off or the token is invalid. */
+export const webAnalyticsToken =
+  rawToken && /^[a-f0-9]{32}$/i.test(rawToken.trim()) ? rawToken.trim() : undefined;

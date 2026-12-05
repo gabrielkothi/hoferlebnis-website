@@ -35,17 +35,15 @@ Auf der Seite „Anfahrt“ kannst du eine Karte von OpenStreetMap anzeigen lass
 
 Der Knopf „Route mit Google Maps“ ist ein normaler Link. Daten werden erst übertragen, wenn du ihn anklickst und Google Maps öffnest. Dann gilt die Datenschutzerklärung von Google.
 
-## Google Analytics
+## Besucherstatistik (Cloudflare Web Analytics)
 
-Mit deiner Einwilligung verwenden wir Google Analytics 4 der Google Ireland Limited (Irland), um zu verstehen, wie die Website genutzt wird, zum Beispiel welche Seiten oft aufgerufen werden. Google Analytics wird **nur geladen, wenn du im Cookie-Banner zustimmst**. Dann setzt Google Cookies (`_ga`, `_ga_…`) und verarbeitet Nutzungsdaten wie aufgerufene Seiten, Verweildauer, ungefähren Standort, Gerät und Browser. IP-Adressen werden von Google Analytics 4 nicht gespeichert. Die Daten werden nach [SPEICHERDAUER, z. B. 2 Monaten] gelöscht.
+Um zu sehen, wie viele Menschen unsere Website besuchen und welche Seiten gefragt sind, nutzen wir Cloudflare Web Analytics von Cloudflare, Inc. (USA). Der Dienst arbeitet **ohne Cookies** und speichert nichts auf deinem Gerät. Erfasst werden die aufgerufene Seite, die Seite, von der du kommst, Browser, Gerätetyp, ungefähres Land und Ladezeiten. Cloudflare erstellt daraus nur zusammengefasste Zahlen und verwendet nach eigenen Angaben weder deine IP-Adresse noch andere Merkmale, um dich wiederzuerkennen oder ein Profil zu erstellen.
 
-Dabei können Daten an Google LLC in die USA übermittelt werden. Google ist nach dem EU-US Data Privacy Framework zertifiziert.
-
-Rechtsgrundlage ist deine Einwilligung (Art. 6 Abs. 1 lit. a DSGVO). Du kannst sie jederzeit über den Link „Cookie-Einstellungen“ unten auf jeder Seite widerrufen. Ohne Zustimmung wird Google Analytics nicht geladen.
+Rechtsgrundlage ist unser berechtigtes Interesse, unser Angebot an den Bedarf unserer Besucher anzupassen (Art. 6 Abs. 1 lit. f DSGVO). Du kannst widersprechen, indem du in deinem Browser Skripte von `cloudflareinsights.com` blockierst, zum Beispiel mit einem Werbeblocker.
 
 ## Cookies
 
-Diese Website setzt von sich aus keine Cookies. Nur wenn du im Cookie-Banner eine Auswahl triffst, speichern wir diese Auswahl in einem Cookie (`cookie_einstellungen`, 6 Monate), damit der Banner nicht bei jedem Besuch erscheint. Stimmst du der Statistik zu, kommen die Cookies von Google Analytics dazu (siehe oben).
+Diese Website setzt keine Cookies.
 
 ## Schriftarten
 

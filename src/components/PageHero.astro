@@ -18,7 +18,7 @@ const { title, lead, tone = 'sky', titleField, leadField } = Astro.props;
 
 <div class={toneClass[tone]}>
   <div class="mx-auto max-w-6xl px-4 pt-6 pb-4 sm:px-8 sm:pt-10">
-    <h1 class="text-5xl sm:text-6xl" data-tina-field={titleField}>
+    <h1 class="text-5xl break-words hyphens-auto sm:text-6xl" data-tina-field={titleField}>
       {title}
     </h1>
     {lead && (

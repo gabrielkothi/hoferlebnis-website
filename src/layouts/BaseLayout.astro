@@ -3,7 +3,7 @@ import '../styles/global.css';
 
 import TinaIsland from '@tinacms/astro/TinaIsland.astro';
 
-import CookieConsent from '../components/CookieConsent.astro';
+import WebAnalytics from '../components/WebAnalytics.astro';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
 import { getSettings } from '../lib/content';
@@ -70,6 +70,6 @@ const imageUrl = image ? new URL(image, Astro.site) : undefined;
     <TinaIsland name="footer" wrapper={islands.footer.wrapper}>
       <Footer data={settings} />
     </TinaIsland>
-    <CookieConsent />
+    <WebAnalytics />
   </body>
 </html>
