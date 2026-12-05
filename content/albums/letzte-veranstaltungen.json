@@ -1,26 +1,5 @@
 {
   "title": "Letzte Veranstaltungen",
   "date": "2026-01-01T00:00:00.000Z",
-  "images": [
-    {
-      "src": "/uploads/hasen.jpg",
-      "alt": "hasen"
-    },
-    {
-      "src": "/uploads/ausfluege.jpg",
-      "alt": "ausflug"
-    },
-    {
-      "src": "/uploads/erlebnisnachmittage.jpg",
-      "alt": "abc"
-    },
-    {
-      "src": "/uploads/vermietung.jpg",
-      "alt": "asdfasdasd"
-    },
-    {
-      "src": "/uploads/vermietung.jpg",
-      "alt": "Vermittlung"
-    }
-  ]
+  "images": []
 }

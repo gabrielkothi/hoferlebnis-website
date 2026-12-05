@@ -264,9 +264,9 @@ Weil es schnell gehen soll, laufen die Phasen teilweise **parallel**. Grobe Sch�
 - [x] TinaCMS mit `@tinacms/astro` im **Local Mode**: Seiten, Angebote, Termine, Fotoalben, Einstellungen mit deutschen Labels, visuelles Bearbeiten über `<TinaIsland>`
 - [x] Cloudflare-Adapter, `wrangler.jsonc`, `noindex` bis zum Livegang
 - [x] `.gitignore`, `.vscode/extensions.json`, `README.md`, erster Commit
-- [ ] Repo nach `C:\git\HoferlebnisWebsite` klonen
-- [ ] `main`-Branch schützen (GitHub → Settings → Branches)
-- [ ] Issues fürs Project-Board anlegen (`tools/issues-anlegen.ps1`, Liste in `docs/issues.json`)
+- [x] Repo nach `C:\git\HoferlebnisWebsite` klonen
+- [x] `main`-Branch schützen (Ruleset „main schützen“)
+- [x] Issues fürs Project-Board anlegen (`tools/issues-anlegen.ps1`, Liste in `docs/issues.json`)
 - [ ] **Anfrage an Tech-Media senden** (Abschnitt 3.6)
 
 ### Phase 1 – Inhalte sammeln
@@ -285,7 +285,7 @@ Weil es schnell gehen soll, laufen die Phasen teilweise **parallel**. Grobe Sch�
 
 ### Phase 3 – Website bauen
 
-- [ ] Cloudflare-Account anlegen, Worker mit dem Repo verbinden (Workers Builds), Vorschau-Builds für andere Branches aktivieren, `noindex` bis zum Livegang
+- [x] Cloudflare-Account anlegen, Worker mit dem Repo verbinden (Workers Builds), Vorschau-Builds für andere Branches aktivieren, `noindex` bis zum Livegang
 - [x] Layout: Header mit Navigation (mobiles Menü), Footer mit Facebook-Link, 404-Seite
 - [ ] Komponenten: Hero, Angebots-Karten, Text+Bild, Galerie, Termin-Liste, Preisbox, FAQ, Anfrage-Button
 - [ ] Alle Seiten aus Abschnitt 4
@@ -309,7 +309,7 @@ Weil es schnell gehen soll, laufen die Phasen teilweise **parallel**. Grobe Sch�
 - [ ] Impressum + Datenschutz mit echten Daten (✅ Entwürfe im Repo, 05.12.; offen: Betreiberdaten, Prüfung mit WKO/LK-Muster)
 - [ ] Cloudflare Web Analytics: Site anlegen, Token als Build-Variable `PUBLIC_CF_ANALYTICS_TOKEN` eintragen; zum Livegang Hostname auf `www.hoferlebnis.at` ändern
 - [ ] Lighthouse-Check (Ziel 90+), Test auf Handy/Tablet (✅ 05.12.: Leistung, Barrierefreiheit, Best Practices 100 auf Handy und Desktop; SEO 100 mit `PUBLIC_LIVE=true`, vorher absichtlich gesperrt. Offen: Test auf echtem Handy/Tablet)
-- [ ] Formular-Test, Statistik-Test (Aufrufe erscheinen im Cloudflare-Dashboard?), Links + Weiterleitungen prüfen
+- [ ] Formular-Test, Statistik-Test, Links + Weiterleitungen prüfen (✅ 05.12.: Statistik zählt, 73 interne Adressen ohne Fehler, alte `index.php`-Adressen leiten mit 301 weiter. Offen: Formular-Test mit echter Hof-Adresse zum Livegang)
 - [ ] **Abhängigkeiten überwachen** (✅ `dependabot.yml` + wöchentliche `pnpm audit`-Action im Repo; offen: Gabriel schaltet die Alerts in den Einstellungen ein): GitHub Dependabot einschalten (Repo → Settings → Advanced Security: „Dependabot alerts“ + „Dependabot security updates“). Dazu `.github/dependabot.yml`: wöchentliche, gruppierte Update-PRs für npm/pnpm und GitHub Actions. Sicherheitswarnungen kommen per Mail an Gabriel, jedes Update läuft als PR mit Cloudflare-Vorschau. Optional zusätzlich eine wöchentliche GitHub Action mit `pnpm audit`, die bei Funden fehlschlägt (GitHub schickt dann eine Mail)
 
 ### Phase 6 – Livegang
@@ -331,11 +331,11 @@ Weil es schnell gehen soll, laufen die Phasen teilweise **parallel**. Grobe Sch�
 
 ## 10. Noch offen
 
-| #   | Frage / TODO                                                                                       | Wer                  | Blockiert               |
-| --- | -------------------------------------------------------------------------------------------------- | -------------------- | ----------------------- |
-| 1   | E-Mail bei Tech-Media? Postfächer, Domain-Inhaber, Auth-Code, Export, Logo                         | Familie / Tech-Media | Livegang                |
-| 2   | Anbieter für Domain + E-Mail auswählen                                                             | Gabriel              | Livegang                |
-| 3   | Impressumsdaten                                                                                    | Familie              | Phase 5                 |
-| 4   | Neue Fotos + Einverständnis bei Kinderfotos                                                        | Familie              | – (Platzhalter möglich) |
-| 6   | ~~Formular-Dienst auswählen~~ → Forminit                                                           | Gabriel              | Phase 3                 |
-| 7   | Kindergeburtstag: aktiv, mit Hinweis oder gar nicht? (derzeit „mit Hinweis“, im Admin umschaltbar) | Familie              | –                       |
+| #   | Frage / TODO                                                                          | Wer                  | Blockiert               |
+| --- | ------------------------------------------------------------------------------------- | -------------------- | ----------------------- |
+| 1   | E-Mail bei Tech-Media? Postfächer, Domain-Inhaber, Auth-Code, Export, Logo            | Familie / Tech-Media | Livegang                |
+| 2   | Anbieter für Domain + E-Mail auswählen                                                | Gabriel              | Livegang                |
+| 3   | Impressumsdaten                                                                       | Familie              | Phase 5                 |
+| 4   | Neue Fotos + Einverständnis bei Kinderfotos                                           | Familie              | – (Platzhalter möglich) |
+| 6   | ~~Formular-Dienst auswählen~~ → Forminit                                              | Gabriel              | Phase 3                 |
+| 7   | ~~Kindergeburtstag~~ → bleibt „mit Hinweis“ (05.12.), steht nicht im Anfrage-Formular | Gabriel              | –                       |
