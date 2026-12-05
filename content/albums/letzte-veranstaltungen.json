@@ -5,6 +5,14 @@
     {
       "src": "/uploads/hof.jpg",
       "alt": "Abc"
-    }
+    },
+    {
+      "src": "/uploads/vermietung.jpg",
+      "alt": "abc"
+    },
+    {},
+    {},
+    {},
+    {}
   ]
 }
