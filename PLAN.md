@@ -206,12 +206,12 @@ Ablauf: Entwürfe zeigen → Feedback → gewählte Richtung verfeinern → **Fr
 
 Inhalt nach § 5 ECG und § 25 MedienG (Offenlegung), ggf. § 14 UGB. **Von der Familie zu liefern:**
 
-- [ ] Betreiber: Name der Person bzw. des Betriebs hinter „Erlebnisbauernhof Schwarz“, Rechtsform
-- [ ] Anschrift, Telefon, E-Mail (`info@hoferlebnis.at`)
-- [ ] UID-Nummer und Firmenbuchnummer (falls vorhanden)
-- [ ] Unternehmensgegenstand, Kammerzugehörigkeit (z. B. Landwirtschaftskammer OÖ), Gewerbe/Behörde (falls zutreffend)
-- [ ] Grundlegende Richtung der Website (Offenlegung MedienG)
-- [ ] Bildnachweise
+- [x] Betreiber: Sandra und Josef Kothbauer, landwirtschaftlicher Betrieb (kein Firmenbuch, kein Gewerbe)
+- [x] Anschrift, Telefon, E-Mail (`info@hoferlebnis.at`)
+- [x] UID-Nummer: wird laut Familie nicht angegeben (05.12.); Firmenbuch: nicht eingetragen
+- [x] Unternehmensgegenstand, Mitglied der Landwirtschaftskammer OÖ
+- [x] Grundlegende Richtung der Website (Offenlegung MedienG)
+- [x] Bildnachweise: alle Fotos vom Erlebnisbauernhof Schwarz; Einverständnis der Eltern bei Kinderfotos liegt laut Familie vor
 
 Die Datenschutzerklärung beschreibt die tatsächlich genutzten Dienste: Cloudflare (Hosting), Tina Cloud (Admin), Forminit (Kontaktformular, Daten in Irland), Cloudflare Web Analytics (ohne Cookies), OpenStreetMap (Karte erst nach Klick), Google Maps (nur Link), Facebook-Link.
 
@@ -273,9 +273,10 @@ Weil es schnell gehen soll, laufen die Phasen teilweise **parallel**. Grobe Sch�
 
 - [x] Inhalte der alten Seite erfasst → `docs/inhalte-alte-website.md`, Entwürfe in `content/`
 - [x] Alte Bilder gesichert (`tools/alte-bilder-sichern.ps1` → `alt/bilder/`)
-- [ ] Neue eigene Fotos sammeln
-- [ ] Texte auf „du/ihr“ umschreiben, kürzer, klare Aufrufe („Jetzt anfragen“)
-- [ ] Impressumsdaten liefern (Abschnitt 7)
+- [ ] Neue eigene Fotos sammeln (alte Fotos sind nur ca. 530 px breit; neue Querformat-Fotos verbessern auch das Teilen-Vorschaubild)
+- [x] Texte auf „du/ihr“ umschreiben, kürzer, klare Aufrufe („Jetzt anfragen“)
+- [x] Impressumsdaten liefern (Abschnitt 7)
+- [ ] **TODO:** Alter (von–bis) und Dauer der Erlebnisnachmittage. Auf der Seite stehen noch die Platzhalter `[ALTER]`/`[DAUER]`, **muss vor dem Livegang ersetzt werden**
 
 ### Phase 2 – Design
 
@@ -287,13 +288,13 @@ Weil es schnell gehen soll, laufen die Phasen teilweise **parallel**. Grobe Sch�
 
 - [x] Cloudflare-Account anlegen, Worker mit dem Repo verbinden (Workers Builds), Vorschau-Builds für andere Branches aktivieren, `noindex` bis zum Livegang
 - [x] Layout: Header mit Navigation (mobiles Menü), Footer mit Facebook-Link, 404-Seite
-- [ ] Komponenten: Hero, Angebots-Karten, Text+Bild, Galerie, Termin-Liste, Preisbox, FAQ, Anfrage-Button
-- [ ] Alle Seiten aus Abschnitt 4
+- [x] Komponenten: Hero, Angebots-Karten, Text+Bild, Galerie, Termin-Liste, Preisbox (optionales Preisfeld), Anfrage-Button. FAQ bewusst weggelassen (keine Inhalte dafür)
+- [x] Alle Seiten aus Abschnitt 4
 - [x] Kontaktformular mit Anfrage-Typ (Geburtstag / Schule / Vermietung / Ausflug / Sonstiges) + Wunschdatum. Zum Testen an eine private Adresse, später an `info@hoferlebnis.at`
 - [x] SEO: Titel/Beschreibungen, Open Graph, `sitemap.xml`, strukturierte Daten (LocalBusiness + Events), `_redirects`
 - [x] Besucherstatistik mit Cloudflare Web Analytics (aktiv, sobald `PUBLIC_CF_ANALYTICS_TOKEN` gesetzt ist). Cookie-Banner + GA4 entfernt
 - [x] Nächtlicher Neu-Build (GitHub Action + Cloudflare Deploy Hook), damit vergangene Termine verschwinden
-- [ ] Barrierefreiheit: Kontraste, Alt-Texte, Tastaturbedienung
+- [x] Barrierefreiheit: Kontraste, Alt-Texte, Tastaturbedienung (axe ohne Befund, Touch-Ziele ≥ 44 px, Review 05.12.)
 
 ### Phase 4 – Admin (TinaCMS)
 
@@ -306,8 +307,8 @@ Weil es schnell gehen soll, laufen die Phasen teilweise **parallel**. Grobe Sch�
 
 ### Phase 5 – Recht & Qualität
 
-- [ ] Impressum + Datenschutz mit echten Daten (✅ Entwürfe im Repo, 05.12.; offen: Betreiberdaten, Prüfung mit WKO/LK-Muster)
-- [ ] Cloudflare Web Analytics: Site anlegen, Token als Build-Variable `PUBLIC_CF_ANALYTICS_TOKEN` eintragen; zum Livegang Hostname auf `www.hoferlebnis.at` ändern
+- [ ] Impressum + Datenschutz mit echten Daten (✅ Betreiberdaten eingetragen, 05.12.; offen: Abgleich mit WKO/LK-Muster)
+- [x] Cloudflare Web Analytics: Site angelegt, Token als Build-Variable `PUBLIC_CF_ANALYTICS_TOKEN` gesetzt (05.12., zählt). Zum Livegang Hostname auf `www.hoferlebnis.at` ändern (Phase 6)
 - [ ] Lighthouse-Check (Ziel 90+), Test auf Handy/Tablet (✅ 05.12.: Leistung, Barrierefreiheit, Best Practices 100 auf Handy und Desktop; SEO 100 mit `PUBLIC_LIVE=true`, vorher absichtlich gesperrt. Offen: Test auf echtem Handy/Tablet)
 - [ ] Formular-Test, Statistik-Test, Links + Weiterleitungen prüfen (✅ 05.12.: Statistik zählt, 73 interne Adressen ohne Fehler, alte `index.php`-Adressen leiten mit 301 weiter. Offen: Formular-Test mit echter Hof-Adresse zum Livegang)
 - [ ] **Abhängigkeiten überwachen** (✅ `dependabot.yml` + wöchentliche `pnpm audit`-Action im Repo; offen: Gabriel schaltet die Alerts in den Einstellungen ein): GitHub Dependabot einschalten (Repo → Settings → Advanced Security: „Dependabot alerts“ + „Dependabot security updates“). Dazu `.github/dependabot.yml`: wöchentliche, gruppierte Update-PRs für npm/pnpm und GitHub Actions. Sicherheitswarnungen kommen per Mail an Gabriel, jedes Update läuft als PR mit Cloudflare-Vorschau. Optional zusätzlich eine wöchentliche GitHub Action mit `pnpm audit`, die bei Funden fehlschlägt (GitHub schickt dann eine Mail)
@@ -315,6 +316,7 @@ Weil es schnell gehen soll, laufen die Phasen teilweise **parallel**. Grobe Sch�
 ### Phase 6 – Livegang
 
 - [ ] Voraussetzung: Domain im eigenen Account, E-Mail läuft beim neuen Anbieter
+- [ ] Cloudflare Web Analytics: Hostname auf `www.hoferlebnis.at` ändern
 - [ ] Domain im Cloudflare Worker verbinden, HTTPS, Weiterleitung `hoferlebnis.at` → `www.hoferlebnis.at`
 - [ ] `PUBLIC_LIVE=true` setzen (entfernt `noindex`, gibt `robots.txt` frei)
 - [ ] Forminit: Konto-E-Mail auf `info@hoferlebnis.at` ändern (Gratis-Plan schickt nur an die Konto-Adresse) oder Konto neu mit `info@` anlegen und Formular-ID bei Cloudflare tauschen; Redirect und Authorized domain auf `www.hoferlebnis.at`
@@ -331,11 +333,12 @@ Weil es schnell gehen soll, laufen die Phasen teilweise **parallel**. Grobe Sch�
 
 ## 10. Noch offen
 
-| #   | Frage / TODO                                                                          | Wer                  | Blockiert               |
-| --- | ------------------------------------------------------------------------------------- | -------------------- | ----------------------- |
-| 1   | E-Mail bei Tech-Media? Postfächer, Domain-Inhaber, Auth-Code, Export, Logo            | Familie / Tech-Media | Livegang                |
-| 2   | Anbieter für Domain + E-Mail auswählen                                                | Gabriel              | Livegang                |
-| 3   | Impressumsdaten                                                                       | Familie              | Phase 5                 |
-| 4   | Neue Fotos + Einverständnis bei Kinderfotos                                           | Familie              | – (Platzhalter möglich) |
-| 6   | ~~Formular-Dienst auswählen~~ → Forminit                                              | Gabriel              | Phase 3                 |
-| 7   | ~~Kindergeburtstag~~ → bleibt „mit Hinweis“ (05.12.), steht nicht im Anfrage-Formular | Gabriel              | –                       |
+| #   | Frage / TODO                                                                          | Wer                  | Blockiert            |
+| --- | ------------------------------------------------------------------------------------- | -------------------- | -------------------- |
+| 1   | E-Mail bei Tech-Media? Postfächer, Domain-Inhaber, Auth-Code, Export, Logo            | Familie / Tech-Media | Livegang             |
+| 2   | Anbieter für Domain + E-Mail auswählen                                                | Gabriel              | Livegang             |
+| 3   | ~~Impressumsdaten~~ → eingetragen (05.12.)                                            | Familie              | –                    |
+| 4   | Neue Fotos (Einverständnis bei Kinderfotos liegt vor)                                 | Familie              | – (alte Fotos gehen) |
+| 8   | Alter und Dauer der Erlebnisnachmittage (`[ALTER]`/`[DAUER]` auf der Seite)           | Familie              | Livegang             |
+| 6   | ~~Formular-Dienst auswählen~~ → Forminit                                              | Gabriel              | Phase 3              |
+| 7   | ~~Kindergeburtstag~~ → bleibt „mit Hinweis“ (05.12.), steht nicht im Anfrage-Formular | Gabriel              | –                    |
