@@ -21,16 +21,28 @@ export type Event = EventQuery['event'];
 export type Album = AlbumQuery['album'];
 export type Settings = SettingsQuery['settings'];
 
+/**
+ * Logs the actual error message of a failed Tina query before passing the error on.
+ * `requestWithMetadata()` swallows errors and only logs a stack trace, which hides
+ * the reason (e.g. the HTTP status from Tina Cloud) in the Cloudflare logs.
+ */
+function logFailure<T>(query: Promise<T>): Promise<T> {
+  return query.catch((error: unknown) => {
+    console.error('[content] Tina query failed:', error instanceof Error ? error.message : error);
+    throw error;
+  });
+}
+
 export const getSettings = () =>
-  requestWithMetadata(client.queries.settings({ relativePath: 'settings.json' }));
+  requestWithMetadata(logFailure(client.queries.settings({ relativePath: 'settings.json' })));
 
 export const getPage = (slug: string) =>
-  requestWithMetadata(client.queries.page({ relativePath: `${slug}.md` }), {
+  requestWithMetadata(logFailure(client.queries.page({ relativePath: `${slug}.md` })), {
     priority: 'primary',
   });
 
 export const getOffer = (slug: string) =>
-  requestWithMetadata(client.queries.offer({ relativePath: `${slug}.md` }), {
+  requestWithMetadata(logFailure(client.queries.offer({ relativePath: `${slug}.md` })), {
     priority: 'primary',
   });
 
