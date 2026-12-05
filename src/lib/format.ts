@@ -28,5 +28,8 @@ export const formatMonthShort = (iso: string) =>
     .replace('.', '')
     .toUpperCase();
 
+/** Phone number for display: non-breaking spaces, so the number never wraps across lines. */
+export const formatPhone = (number: string) => number.replace(/ /g, '\u00a0');
+
 /** `tel:` link for a phone number (digits and + only). */
 export const phoneHref = (number: string) => `tel:${number.replace(/[^\d+]/g, '')}`;

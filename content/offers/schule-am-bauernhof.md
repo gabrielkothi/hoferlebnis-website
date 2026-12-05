@@ -6,6 +6,7 @@ image:
   src: /uploads/schule-am-bauernhof.jpg
   alt: "Kinder im Kuhstall bei den Kühen"
 teaser: "Von der Milch bis zum Erdapfel: Lernen mit allen Sinnen, für Schulklassen und Kindergärten."
+description: "Schule am Bauernhof für Schulklassen und Kindergärten: Milch, Getreide, Äpfel und Erdäpfel mit allen Sinnen erleben, beim Erlebnisbauernhof Schwarz."
 ---
 
 * **Milch macht Schule**: Der Weg der Milch von der Wiese bis zur Verarbeitung, ihr macht euer eigenes Joghurt

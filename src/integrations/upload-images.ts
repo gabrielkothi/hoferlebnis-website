@@ -2,7 +2,7 @@
  * Astro integration: responsive images for files in public/uploads.
  *
  * - astro:config:setup → writes src/generated/upload-images.json (size + hash of every upload)
- * - astro:build:done   → writes AVIF/WebP variants and a fallback to <client>/_img/
+ * - astro:build:done   → writes AVIF/WebP variants, a fallback and a share image to <client>/_img/
  */
 import { createHash } from 'node:crypto';
 import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
@@ -18,6 +18,8 @@ import {
   type UploadImageManifest,
   variantDirectory,
   variantFormats,
+  shareImageSize,
+  shareImageUrl,
   variantUrl,
   widthsFor,
 } from '../lib/image-variants';
@@ -101,7 +103,14 @@ export default function uploadImages(): AstroIntegration {
             .resize({ width: largest, withoutEnlargement: true })
             .toFormat(info.fallbackFormat, { quality: 80 })
             .toFile(fallback);
-          count++;
+          // Cropped 1.91:1 preview for Facebook, WhatsApp & co.
+          const share = shareImageSize(info);
+          await sharp(original)
+            .rotate()
+            .resize({ ...share, fit: 'cover' })
+            .jpeg({ quality: 80 })
+            .toFile(join(outputRoot, shareImageUrl(src, info)));
+          count += 2;
         }
         logger.info(`${count} Bildvarianten erzeugt`);
       },

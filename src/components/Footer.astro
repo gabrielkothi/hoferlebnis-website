@@ -2,7 +2,7 @@
 import { tinaField } from '@tinacms/astro/tina-field';
 
 import type { Settings } from '../lib/content';
-import { phoneHref } from '../lib/format';
+import { formatPhone, phoneHref } from '../lib/format';
 
 interface Props {
   data: Settings;
@@ -11,6 +11,8 @@ interface Props {
 const { data } = Astro.props;
 const contact = data.contact;
 const linkClass = 'text-sun-light underline-offset-4 hover:text-white';
+/** Contact links in the address block: at least 44 px tall so they are easy to tap. */
+const contactLinkClass = `${linkClass} inline-flex min-h-11 items-center`;
 ---
 
 <div class="mx-auto flex max-w-6xl flex-col justify-between gap-8 px-4 py-10 text-base sm:flex-row sm:px-8 sm:py-12">
@@ -28,8 +30,8 @@ const linkClass = 'text-sun-light underline-offset-4 hover:text-white';
         {contact.phone && (
           <>
             Tel.{' '}
-            <a class={linkClass} href={phoneHref(contact.phone)}>
-              {contact.phone}
+            <a class={contactLinkClass} href={phoneHref(contact.phone)}>
+              {formatPhone(contact.phone)}
             </a>
           </>
         )}
@@ -37,15 +39,15 @@ const linkClass = 'text-sun-light underline-offset-4 hover:text-white';
           <>
             {' '}
             · Mobil{' '}
-            <a class={linkClass} href={phoneHref(contact.mobile)}>
-              {contact.mobile}
+            <a class={contactLinkClass} href={phoneHref(contact.mobile)}>
+              {formatPhone(contact.mobile)}
             </a>
           </>
         )}
         {contact.email && (
           <>
             <br />
-            <a class={linkClass} href={`mailto:${contact.email}`}>
+            <a class={contactLinkClass} href={`mailto:${contact.email}`}>
               {contact.email}
             </a>
           </>

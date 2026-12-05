@@ -16,7 +16,7 @@ const site = Astro.site ?? new URL(Astro.url.origin);
 
 <BaseLayout
   title="Termine"
-  description="Die nächsten Erlebnisnachmittage und Veranstaltungen am Erlebnisbauernhof Schwarz in Münzkirchen."
+  description="Die nächsten Termine am Erlebnisbauernhof Schwarz in Münzkirchen: Ostertreff, Kürbisfest, „So duftet Weihnachten“ und weitere Veranstaltungen für Kinder."
   tone="grass-light"
 >
   {events.length > 0 && <StructuredData slot="head" data={eventSchema(events, settings, site)} />}

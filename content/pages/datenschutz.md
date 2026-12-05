@@ -1,6 +1,6 @@
 ---
 title: Datenschutzerklärung
-description: Wie der Erlebnisbauernhof Schwarz auf dieser Website mit deinen Daten umgeht.
+description: "Datenschutzerklärung des Erlebnisbauernhofs Schwarz: welche Daten beim Besuch der Website und bei Anfragen verarbeitet werden und welche Rechte du hast."
 ---
 
 *Entwurf, Stand Dezember 2026. Wird vor dem Livegang mit den Betreiberdaten ergänzt und geprüft.*

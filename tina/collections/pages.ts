@@ -32,6 +32,13 @@ export const pages: Collection = {
       label: 'Untertitel',
       description: 'Kurzer Satz über bzw. unter der Überschrift (optional).',
     },
+    {
+      type: 'string',
+      name: 'teaser',
+      label: 'Kurztext für die Startseite',
+      description:
+        'Nur bei „Über uns“: steht auf der Startseite neben dem Bild, hinter dem Untertitel.',
+    },
     imageField(
       'heroImage',
       'Großes Bild oben',

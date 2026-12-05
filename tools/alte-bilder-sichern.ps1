@@ -2,11 +2,15 @@
 # Ausfuehren im Projektordner:
 #   powershell -ExecutionPolicy Bypass -File .\tools\alte-bilder-sichern.ps1
 
-$base = "https://www.hoferlebnis.at/images"
-$ziel = Join-Path $PSScriptRoot "..\alt\bilder"
-New-Item -ItemType Directory -Force -Path $ziel | Out-Null
+Set-StrictMode -Version Latest
+$ErrorActionPreference = 'Stop'
 
-$dateien = @(
+$baseUrl = 'https://www.hoferlebnis.at/images'
+$targetDirectory = Join-Path $PSScriptRoot '..\alt\bilder'
+New-Item -ItemType Directory -Force -Path $targetDirectory | Out-Null
+$failed = 0
+
+$files = @(
   "logo.png", "nadpis_sptrava_top.png",
   "com_droppics/8/sl1.jpg", "com_droppics/8/sl2.jpg", "com_droppics/8/sl3.jpg",
   "com_droppics/9/ueberunsslider1.jpg", "com_droppics/9/ueberunsslider2.jpg",
@@ -25,14 +29,22 @@ $dateien = @(
   "vermietung.png", "ausfluege.png"
 )
 
-foreach ($d in $dateien) {
-  $name = ($d -replace "com_droppics/", "") -replace "/", "_"
-  $out = Join-Path $ziel $name
+foreach ($file in $files) {
+  $name = ($file -replace 'com_droppics/', '') -replace '/', '_'
+  $outFile = Join-Path $targetDirectory $name
+  # Vorhandene Dateien nicht ueberschreiben
+  if (Test-Path -LiteralPath $outFile) {
+    Write-Host "DA   $name" -ForegroundColor DarkGray
+    continue
+  }
   try {
-    Invoke-WebRequest -Uri "$base/$d" -OutFile $out -UseBasicParsing
+    Invoke-WebRequest -Uri "$baseUrl/$file" -OutFile $outFile -UseBasicParsing
     Write-Host "OK   $name" -ForegroundColor Green
   } catch {
-    Write-Host "FEHL $d" -ForegroundColor Red
+    Write-Host "FEHL $file ($($_.Exception.Message))" -ForegroundColor Red
+    $failed++
   }
 }
-Write-Host "Fertig: $ziel"
+Write-Host "Fertig: $targetDirectory"
+if ($failed -gt 0) { exit 1 }
+exit 0

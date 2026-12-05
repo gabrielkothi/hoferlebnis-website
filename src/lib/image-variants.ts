@@ -28,6 +28,20 @@ export function widthsFor(originalWidth: number): number[] {
   return [...new Set(widths)].sort((a, b) => a - b);
 }
 
+/** Preview image for social media (Open Graph): 1.91:1, at most 1200 × 630. */
+export const shareImageMaxWidth = 1200;
+const shareImageRatio = 1200 / 630;
+
+/** Size of the share image for an original; never larger than the original. */
+export function shareImageSize(info: UploadImageInfo): { width: number; height: number } {
+  const width = Math.min(shareImageMaxWidth, info.width, Math.floor(info.height * shareImageRatio));
+  return { width, height: Math.round(width / shareImageRatio) };
+}
+
+/** Public URL of the share image, e.g. /_img/hasen-1a2b3c4d-share.jpg */
+export const shareImageUrl = (src: string, info: UploadImageInfo) =>
+  variantUrl(src, info, 0, 'jpeg').replace(/-0\.jpg$/, '-share.jpg');
+
 /** Public URL of one variant, e.g. /_img/hasen-1a2b3c4d-960.webp */
 export function variantUrl(src: string, info: UploadImageInfo, width: number, format: string) {
   const baseName = src

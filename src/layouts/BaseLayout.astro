@@ -1,12 +1,15 @@
 ---
 import '../styles/global.css';
 
+import bodyFont from '@fontsource-variable/nunito/files/nunito-latin-wght-normal.woff2?url';
+import displayFont from '@fontsource/baloo-2/files/baloo-2-latin-800-normal.woff2?url';
 import TinaIsland from '@tinacms/astro/TinaIsland.astro';
 
 import WebAnalytics from '../components/WebAnalytics.astro';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
 import { getSettings } from '../lib/content';
+import { getUploadImageInfo, shareImageSize, shareImageUrl } from '../lib/images';
 import { islands } from '../lib/islands';
 import { isLive, type Tone, toneClass } from '../lib/site';
 
@@ -23,10 +26,22 @@ interface Props {
 
 const { title, description, tone = 'sky', image, noindex = false } = Astro.props;
 const settings = (await getSettings()).data.settings;
-const pageTitle = title === settings.name ? settings.name : `${title} | ${settings.name}`;
+// The site name is appended unless the title already contains it (e.g. on the home page).
+const pageTitle = title.includes(settings.name) ? title : `${title} | ${settings.name}`;
 const path = Astro.url.pathname;
 const canonicalUrl = new URL(path, Astro.site);
-const imageUrl = image ? new URL(image, Astro.site) : undefined;
+// Social preview: the page's own image, otherwise the default from the settings.
+const shareSource = image ?? settings.shareImage ?? undefined;
+const shareInfo = shareSource ? getUploadImageInfo(shareSource) : undefined;
+const share =
+  shareSource && shareInfo && import.meta.env.MODE === 'production'
+    ? {
+        url: new URL(shareImageUrl(shareSource, shareInfo), Astro.site),
+        ...shareImageSize(shareInfo),
+      }
+    : shareSource
+      ? { url: new URL(shareSource, Astro.site) }
+      : undefined;
 ---
 
 <!doctype html>
@@ -39,6 +54,9 @@ const imageUrl = image ? new URL(image, Astro.site) : undefined;
     {(!isLive || noindex) && <meta name="robots" content="noindex, nofollow" />}
     <link rel="canonical" href={canonicalUrl} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    {/* Load the fonts early so headings do not jump when the font arrives (CLS). */}
+    <link rel="preload" href={displayFont} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={bodyFont} as="font" type="font/woff2" crossorigin />
     <meta name="theme-color" content="#ddf1fb" />
 
     <meta property="og:type" content="website" />
@@ -47,8 +65,12 @@ const imageUrl = image ? new URL(image, Astro.site) : undefined;
     <meta property="og:title" content={pageTitle} />
     <meta property="og:url" content={canonicalUrl} />
     {description && <meta property="og:description" content={description} />}
-    {imageUrl && <meta property="og:image" content={imageUrl} />}
-    <meta name="twitter:card" content={imageUrl ? 'summary_large_image' : 'summary'} />
+    {share && <meta property="og:image" content={share.url} />}
+    {share && 'width' in share && <meta property="og:image:width" content={String(share.width)} />}
+    {share && 'height' in share && (
+      <meta property="og:image:height" content={String(share.height)} />
+    )}
+    <meta name="twitter:card" content={share ? 'summary_large_image' : 'summary'} />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <slot name="head" />
   </head>

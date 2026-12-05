@@ -8,7 +8,7 @@
  * the prefix are German because they appear as labels in the notification e-mail.
  */
 import type { Offer } from '../lib/content';
-import { phoneHref } from '../lib/format';
+import { formatPhone, phoneHref } from '../lib/format';
 import { contactFormAction, honeypotField } from '../lib/forms';
 
 interface Props {
@@ -160,8 +160,8 @@ const labelClass = 'mb-1.5 block font-extrabold';
 
     {/* Spam trap: hidden from people and screen readers, bots fill it in. */}
     <div class="hidden" aria-hidden="true">
-      <label for={honeypotField}>Bitte leer lassen</label>
-      <input id={honeypotField} name={honeypotField} type="text" tabindex="-1" autocomplete="off" />
+      <label for="contact-trap">Bitte leer lassen</label>
+      <input id="contact-trap" name={honeypotField} type="text" tabindex="-1" autocomplete="off" />
     </div>
 
     <p class="text-base">
@@ -184,7 +184,7 @@ const labelClass = 'mb-1.5 block font-extrabold';
       {phone && (
         <>
           {' '}
-          unter <a href={phoneHref(phone)}>{phone}</a>
+          unter <a href={phoneHref(phone)}>{formatPhone(phone)}</a>
         </>
       )}{' '}
       oder schreib eine E-Mail.

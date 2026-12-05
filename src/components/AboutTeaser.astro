@@ -1,0 +1,32 @@
+---
+/** "Über uns" preview on the home page: image, short text and link, from the about page. */
+import { tinaField } from '@tinacms/astro/tina-field';
+
+import type { Page } from '../lib/content';
+import Picture from './Picture.astro';
+
+interface Props {
+  data: Page | undefined;
+}
+
+const { data } = Astro.props;
+---
+
+{data && (
+  <>
+    {data.heroImage?.src && (
+      <Picture
+        src={data.heroImage.src}
+        alt={data.heroImage.alt ?? ''}
+        sizes="(min-width: 1024px) 540px, 100vw"
+        loading="lazy"
+        class="h-60 w-full rounded-card object-cover"
+        data-tina-field={tinaField(data, 'heroImage')}
+      />
+    )}
+    <p>
+      {data.subtitle && <b data-tina-field={tinaField(data, 'subtitle')}>{data.subtitle}</b>}{' '}
+      {data.teaser && <span data-tina-field={tinaField(data, 'teaser')}>{data.teaser}</span>}
+    </p>
+  </>
+)}

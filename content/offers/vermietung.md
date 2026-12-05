@@ -6,6 +6,7 @@ order: 4
 image:
   src: /uploads/vermietung.jpg
   alt: "Heller Raum mit Küche und gedecktem Tisch"
+description: "Räume mieten in Münzkirchen: moderne Räume in bäuerlicher Umgebung für Familienfeiern, Vereine, Firmen, Seminare und Vorträge, teils barrierefrei."
 ---
 
 Für Familienfeiern, Vereine, Seniorengruppen und Firmen genauso wie für Seminare und Vorträge.
