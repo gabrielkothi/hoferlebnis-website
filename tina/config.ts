@@ -6,9 +6,9 @@ import { offers } from './collections/offers';
 import { pages } from './collections/pages';
 import { settings } from './collections/settings';
 
-// Branch the admin saves to. On Cloudflare Workers Builds the branch is WORKERS_CI_BRANCH.
-const branch =
-  process.env.TINA_BRANCH || process.env.WORKERS_CI_BRANCH || process.env.GITHUB_BRANCH || 'main';
+// Branch the admin reads from and saves to. Always main: editors change the live site,
+// previews of other branches are built from their own files (see scripts/build.mjs).
+const branch = process.env.TINA_BRANCH || 'main';
 
 export default defineConfig({
   branch,
