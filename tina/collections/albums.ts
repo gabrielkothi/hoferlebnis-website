@@ -31,21 +31,10 @@ export const albums: Collection = {
       name: 'images',
       label: 'Bilder',
       list: true,
-      description: 'Bilder per Ziehen mit der Maus sortieren.',
+      description:
+        'Mit ➕ ein Bild hinzufügen, dann auf den Eintrag klicken und Bild und Beschreibung wählen. Per Ziehen mit der Maus sortieren.',
       ui: {
         itemProps: (item) => ({ label: item?.alt || 'Neues Bild' }),
-        // Checked here instead of `required` on the sub-fields: Tina does not stop
-        // saving empty list entries, and a non-nullable `src` would then break the
-        // whole album query (build and admin). Entries without a file are skipped.
-        validate: (images: Array<{ src?: string; alt?: string } | null> | undefined) => {
-          if (images?.some((image) => !image?.src)) {
-            return 'Ein Eintrag hat noch kein Bild. Bitte ein Bild auswählen oder den Eintrag löschen.';
-          }
-          if (images?.some((image) => image?.src && !image.alt)) {
-            return 'Bitte bei jedem Bild eine kurze Bildbeschreibung eingeben.';
-          }
-          return undefined;
-        },
       },
       fields: [
         { type: 'image', name: 'src', label: 'Bild' },
@@ -54,6 +43,18 @@ export const albums: Collection = {
           name: 'alt',
           label: 'Bildbeschreibung',
           description: 'Kurz beschreiben, was auf dem Bild zu sehen ist.',
+          ui: {
+            // Only required once a file is chosen: an invalid form blocks opening list
+            // entries in the admin, so a fresh, empty entry must stay valid.
+            validate: (value, values, meta) => {
+              const index = /images\.(\d+)\.alt$/.exec(String(meta?.name ?? ''))?.[1];
+              const images = (values as { images?: Array<{ src?: string } | null> } | undefined)
+                ?.images;
+              const image = index === undefined ? undefined : images?.[Number(index)];
+              if (image?.src && !value) return 'Bitte eine kurze Bildbeschreibung eingeben.';
+              return undefined;
+            },
+          },
         },
       ],
     },
