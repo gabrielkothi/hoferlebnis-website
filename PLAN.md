@@ -18,7 +18,9 @@ Umsetzungsplan für den kompletten Neubau von **www.hoferlebnis.at** (Erlebnisba
 - **Design C „Fröhlich & Verspielt“ gewählt** (04.12.2026) und in den Code übernommen (Branch `feature/design-c`). Entwürfe: Design-Leinwand „Hoferlebnis – Design-Entwürfe A/B/C“.
 - **Code-Standards nachgezogen** (Branch `refactor/standards`): englische Bezeichner, Sicherheits-Header, Barrierefreiheit (axe ohne Befund), Abhängigkeiten geprüft.
 - **Phase 3 (Teil 1)** auf Branch `feature/phase-3-basis`: Kontaktformular (Forminit), Bildoptimierung, Sitemap, robots.txt, JSON-LD, Weiterleitungen, Karte nach Klick.
-- **Nächster Schritt:** Cloudflare verbinden (Gabriel legt Account an), Forminit-Formular anlegen, Cookie-Banner + GA4.
+- **Live-Vorschau:** https://hoferlebnis-website.kothbauergabriel.workers.dev (Cloudflare Workers Builds, `noindex`), Vorschau-Link pro Pull Request.
+- **Phase 3 (Teil 2):** Cookie-Banner + GA4 vorbereitet, nächtlicher Neu-Build.
+- **Nächster Schritt:** Phase 4 – Tina Cloud (Gabriel legt Konto an), Login für Mama.
 
 ## 0. Startreife – was zum Programmieren nötig ist (und was nicht)
 
