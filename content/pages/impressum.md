@@ -3,8 +3,6 @@ title: Impressum
 description: "Impressum und Offenlegung nach Mediengesetz des Erlebnisbauernhofs Schwarz, Wilhelming 2, 4792 Münzkirchen, mit allen Kontaktdaten."
 ---
 
-*Entwurf: Die Angaben in eckigen Klammern werden vor dem Livegang ergänzt.*
-
 ## Angaben nach § 5 E-Commerce-Gesetz
 
 Sandra und Josef Kothbauer\
@@ -28,7 +26,7 @@ Grundlegende Richtung: Information über die Angebote und Veranstaltungen des Er
 
 ## Fotos
 
-Fotos: [Erlebnisbauernhof Schwarz bzw. Fotograf:in]
+Fotos: Erlebnisbauernhof Schwarz
 
 ## Haftung für Links
 

@@ -3,7 +3,7 @@ title: Datenschutzerklärung
 description: "Datenschutzerklärung des Erlebnisbauernhofs Schwarz: welche Daten beim Besuch der Website und bei Anfragen verarbeitet werden und welche Rechte du hast."
 ---
 
-*Entwurf, Stand Dezember 2026. Wird vor dem Livegang mit den Betreiberdaten ergänzt und geprüft.*
+Stand: Dezember 2026
 
 Der Schutz deiner Daten ist uns wichtig. Hier erklären wir, welche Daten beim Besuch dieser Website verarbeitet werden, wofür und welche Rechte du hast. Grundlage sind die Datenschutz-Grundverordnung (DSGVO) und das österreichische Datenschutzgesetz (DSG).
 
