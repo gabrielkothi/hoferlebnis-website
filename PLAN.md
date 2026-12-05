@@ -322,7 +322,8 @@ Weil es schnell gehen soll, laufen die Phasen teilweise **parallel**. Grobe Sch�
 - [ ] Forminit: Konto-E-Mail auf `info@hoferlebnis.at` ändern (Gratis-Plan schickt nur an die Konto-Adresse) oder Konto neu mit `info@` anlegen und Formular-ID bei Cloudflare tauschen; Redirect und Authorized domain auf `www.hoferlebnis.at`
 - [ ] Alte Joomla-Seite sichern, danach abschalten
 - [ ] Google Search Console einrichten, Sitemap einreichen
-- [ ] **Mail, wenn die Website ausfällt:** Uptime-Überwachung mit kostenlosem Dienst einrichten, der auch für Firmen-Websites erlaubt ist, z. B. **Better Stack** (Gratis: 10 Monitore, Prüfung alle 3 Minuten, Mail-Alarm) oder HetrixTools. Nicht UptimeRobot: dessen Gratis-Plan ist seit Dezember 2024 nur für private Zwecke. Prüfen: Startseite (`https://www.hoferlebnis.at`, Stichwort „Erlebnisbauernhof“ im Inhalt), dazu Ablauf des SSL-Zertifikats und der Domain. Alarm an Gabriel, optional an `info@`. Bis zum Livegang kann die `workers.dev`-Adresse überwacht werden
+- [x] **Mail, wenn die Website ausfällt:** Better Stack eingerichtet (05.12.): Monitor „Hoferlebnis Website“, Stichwort `Erlebnisbauernhof`, GET, alle 3 Minuten, Europa + Nordamerika, Mail an Gabriel. Ablauf von SSL/Domain nur im Bezahl-Plan (nicht genutzt; Cloudflare erneuert SSL automatisch)
+- [ ] **Better Stack: Monitor-URL** von `…workers.dev/` auf `https://www.hoferlebnis.at/` umstellen
 
 ### Danach
 
