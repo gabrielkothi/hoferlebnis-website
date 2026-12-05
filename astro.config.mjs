@@ -5,6 +5,7 @@ import tailwindcss from '@tailwindcss/vite';
 import tina from '@tinacms/astro/integration';
 import { defineConfig } from 'astro/config';
 
+import contentSnapshot from './src/integrations/content-snapshot.ts';
 import uploadImages from './src/integrations/upload-images.ts';
 
 // Pages are prerendered. Only /tina-island/[name] runs on demand in the
@@ -23,6 +24,7 @@ export default defineConfig({
   }),
   integrations: [
     tina(),
+    contentSnapshot(),
     uploadImages(),
     sitemap({
       filter: (page) => !page.includes('/kontakt/danke') && !page.includes('/tina-island'),

@@ -75,7 +75,7 @@ tools/                Hilfsskripte (PowerShell)
 
 - Alle Seiten werden **statisch** gebaut und sind dadurch sehr schnell.
 - Bearbeitbare Bereiche stecken in `<TinaIsland>` (siehe `src/lib/islands.ts`). Im Admin kann man dort Text anklicken und links das passende Feld ändern.
-- Die einzige Route, die nicht statisch ist, ist `/tina-island/[name]`. Sie wird nur vom Admin benutzt.
+- Die einzige Route, die nicht statisch ist, ist `/tina-island/[name]`. Sie wird nur vom Admin benutzt. Tina Cloud lehnt Abfragen aus dem Cloudflare Worker ab (403), deshalb liest diese Route die Inhalte aus einer Kopie, die beim Build entsteht (`src/integrations/content-snapshot.ts`).
 - Neue bearbeitbare Bereiche: Komponente bauen, in `src/lib/islands.ts` eintragen, auf der Seite in `<TinaIsland name="…">` einpacken.
 
 ## Arbeitsweise (Git)
