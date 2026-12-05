@@ -9,7 +9,7 @@ Der Schutz deiner Daten ist uns wichtig. Hier erklären wir, welche Daten beim B
 
 ## Verantwortlich
 
-[BETREIBER: Vor- und Nachname bzw. Name des Betriebs]\
+Sandra und Josef Kothbauer\
 Erlebnisbauernhof Schwarz\
 Wilhelming 2, 4792 Münzkirchen\
 Telefon: +43 7716 74 19\
