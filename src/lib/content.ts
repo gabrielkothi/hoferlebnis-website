@@ -14,6 +14,7 @@ import type {
   AlbumQuery,
   EventConnectionQuery,
   EventQuery,
+  OfferConnectionQuery,
   OfferQuery,
   PageQuery,
   SettingsQuery,
@@ -81,13 +82,18 @@ function toNodes<T>(
   return (edges ?? []).flatMap((edge) => (edge?.node ? [edge.node as NonNullable<T>] : []));
 }
 
-/** All offers that are not hidden, sorted by their `order` field. */
-export async function getOffers(): Promise<Offer[]> {
-  const result = await client.queries.offerConnection({ first: 100 });
-  return toNodes<Offer>(result.data.offerConnection.edges)
+/** All offers, with metadata for the visual editor (filter with `visibleOffers()`). */
+export const getOfferConnection = () =>
+  loadEditable('offers', 'all', () => client.queries.offerConnection({ first: 100 }));
+
+/** Offers that are not hidden, in the order set in the admin. */
+export function visibleOffers(data: OfferConnectionQuery | undefined): Offer[] {
+  return toNodes<Offer>(data?.offerConnection.edges)
     .filter((offer) => offer.status !== 'hidden')
     .sort((a, b) => (a.order ?? Number.MAX_SAFE_INTEGER) - (b.order ?? Number.MAX_SAFE_INTEGER));
 }
+
+export const getOffers = async () => visibleOffers((await getOfferConnection()).data);
 
 /** Calendar day in Vienna as YYYY-MM-DD (the en-CA locale uses this format). */
 const viennaDay = (date: Date) =>

@@ -1,6 +1,6 @@
 /**
  * Astro integration: runs the queries of all editable regions (single documents and
- * the event and album lists) at build time and writes the results to
+ * the offer, event and album lists) at build time and writes the results to
  * src/generated/content-snapshot.json (see lib/content-snapshot.ts).
  */
 import { mkdir, readdir, writeFile } from 'node:fs/promises';
@@ -38,6 +38,9 @@ async function buildSnapshot(root: string): Promise<ContentSnapshot> {
   const relativePath = 'settings.json';
   snapshot[snapshotKey('settings', relativePath)] = pick(
     await client.queries.settings({ relativePath }),
+  );
+  snapshot[snapshotKey('offers', 'all')] = pick(
+    await client.queries.offerConnection({ first: 100 }),
   );
   snapshot[snapshotKey('events', 'all')] = pick(
     await client.queries.eventConnection({ first: 200 }),

@@ -2,7 +2,7 @@
 import TinaIsland from '@tinacms/astro/TinaIsland.astro';
 
 import EventList from '../components/EventList.astro';
-import OfferCard from '../components/OfferCard.astro';
+import OfferList from '../components/OfferList.astro';
 import PageContent from '../components/PageContent.astro';
 import Picture from '../components/Picture.astro';
 import StructuredData from '../components/StructuredData.astro';
@@ -15,8 +15,6 @@ const slug = 'startseite';
 const page = (await getPage(slug)).data.page;
 const about = (await getPage('ueber-uns')).data.page;
 const offers = await getOffers();
-const topOffers = offers.slice(0, 3);
-const moreOffers = offers.slice(3);
 const events = await getUpcomingEvents();
 const settings = (await getSettings()).data.settings;
 const site = Astro.site ?? new URL(Astro.url.origin);
@@ -35,18 +33,9 @@ const site = Astro.site ?? new URL(Astro.url.origin);
     <h2 id="offers-heading" class="text-center text-4xl sm:text-section">
       Was möchtest du erleben?
     </h2>
-    <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-7">
-      {topOffers.map((offer, index) => (
-        <OfferCard offer={offer} index={index} eager />
-      ))}
-    </div>
-    {moreOffers.length > 0 && (
-      <div class="grid gap-6 lg:grid-cols-2 lg:gap-7">
-        {moreOffers.map((offer, index) => (
-          <OfferCard offer={offer} index={index + 3} wide />
-        ))}
-      </div>
-    )}
+    <TinaIsland name="offers" wrapper={islands.offers.wrapper} params={{ variant: 'home' }}>
+      <OfferList offers={offers} variant="home" />
+    </TinaIsland>
   </section>
 
   <section class="bg-grass py-14 text-white sm:py-16" aria-labelledby="events-heading">

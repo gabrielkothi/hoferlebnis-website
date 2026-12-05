@@ -1,5 +1,8 @@
 ---
-/** Coloured band with a heading, for pages without their own Tina document (e.g. events). */
+/**
+ * Coloured band with a heading for list pages (offers, events, photos).
+ * `titleField`/`leadField` mark the texts for the visual editor when they come from Tina.
+ */
 import { type Tone, toneClass } from '../lib/site';
 import Wave from './Wave.astro';
 
@@ -7,14 +10,22 @@ interface Props {
   title: string;
   lead?: string;
   tone?: Tone;
+  titleField?: string;
+  leadField?: string;
 }
-const { title, lead, tone = 'sky' } = Astro.props;
+const { title, lead, tone = 'sky', titleField, leadField } = Astro.props;
 ---
 
 <div class={toneClass[tone]}>
   <div class="mx-auto max-w-6xl px-4 pt-6 pb-4 sm:px-8 sm:pt-10">
-    <h1 class="text-5xl sm:text-6xl">{title}</h1>
-    {lead && <p class="mt-3 max-w-2xl text-xl">{lead}</p>}
+    <h1 class="text-5xl sm:text-6xl" data-tina-field={titleField}>
+      {title}
+    </h1>
+    {lead && (
+      <p class="mt-3 max-w-2xl text-xl" data-tina-field={leadField}>
+        {lead}
+      </p>
+    )}
   </div>
 </div>
 <Wave tone={tone} />

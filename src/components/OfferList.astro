@@ -1,0 +1,30 @@
+---
+/**
+ * Offer cards. Home page: the first three as cards, the rest as wide cards below.
+ * Overview page (/angebote): all as cards in one grid.
+ */
+import type { Offer } from '../lib/content';
+import OfferCard from './OfferCard.astro';
+
+interface Props {
+  offers: Offer[];
+  variant: 'home' | 'page';
+}
+
+const { offers, variant } = Astro.props;
+const topOffers = variant === 'home' ? offers.slice(0, 3) : offers;
+const moreOffers = variant === 'home' ? offers.slice(3) : [];
+---
+
+<div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-7">
+  {topOffers.map((offer, index) => (
+    <OfferCard offer={offer} index={index} eager={variant === 'home' || index < 3} />
+  ))}
+</div>
+{moreOffers.length > 0 && (
+  <div class="grid gap-6 lg:grid-cols-2 lg:gap-7">
+    {moreOffers.map((offer, index) => (
+      <OfferCard offer={offer} index={index + 3} wide />
+    ))}
+  </div>
+)}

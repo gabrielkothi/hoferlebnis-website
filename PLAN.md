@@ -20,7 +20,8 @@ Umsetzungsplan für den kompletten Neubau von **www.hoferlebnis.at** (Erlebnisba
 - **Phase 3 (Teil 1)** auf Branch `feature/phase-3-basis`: Kontaktformular (Forminit), Bildoptimierung, Sitemap, robots.txt, JSON-LD, Weiterleitungen, Karte nach Klick.
 - **Live-Vorschau:** https://hoferlebnis-website.kothbauergabriel.workers.dev (Cloudflare Workers Builds, `noindex`), Vorschau-Link pro Pull Request.
 - **Phase 3 (Teil 2):** Cookie-Banner + GA4 vorbereitet, nächtlicher Neu-Build.
-- **Nächster Schritt:** Phase 4 – Tina Cloud (Gabriel legt Konto an), Login für Mama.
+- **Phase 4 (05.12.2026):** Tina Cloud läuft live (Login über GitHub, Speichern committet auf `main`). Visuelles Bearbeiten auf allen Seiten inkl. Termine, Fotos und Angebots-Karten. Tina Cloud lehnt Abfragen aus dem Worker mit 403 ab, daher liest der Editor aus einer Build-Kopie (`content-snapshot`).
+- **Nächster Schritt:** Phase 5. Mamas Zugang (Einladung, Test, Kurzanleitung) macht Gabriel **am Ende**, kurz vor dem Livegang.
 
 ## 0. Startreife – was zum Programmieren nötig ist (und was nicht)
 
@@ -297,11 +298,11 @@ Weil es schnell gehen soll, laufen die Phasen teilweise **parallel**. Grobe Sch�
 ### Phase 4 – Admin (TinaCMS)
 
 - [x] Inhaltsmodelle: Seiten, Angebote, Termine, Fotoalben, Einstellungen (deutsche Labels)
-- [ ] Visuelles Bearbeiten (`tinaField`, `TinaIsland`) auf allen Seiten (✅ Seiten, Angebote, Kopf-/Fußzeile; offen: Termine, Fotos)
-- [ ] Tina-Cloud-Account, Projekt mit Repo verbinden, `TINA_CLIENT_ID` / `TINA_TOKEN` als Build-Variablen bei Cloudflare. Bis dahin baut Cloudflare mit `pnpm build:local`
-- [ ] Benutzer für Mama anlegen
-- [ ] **Test mit Mama**: 3 Aufgaben selbstständig lösen lassen, danach Probleme verbessern
-- [ ] Kurzanleitung schreiben
+- [x] Visuelles Bearbeiten (`tinaField`, `TinaIsland`) auf allen Seiten: Seiten, Angebote (Detail, Karten, Übersichts-Kopf), Termine, Fotos, Kopf-/Fußzeile
+- [x] Tina-Cloud-Account, Projekt mit Repo verbunden, `TINA_CLIENT_ID` / `TINA_TOKEN` als Build-Variablen bei Cloudflare, Tina-App in der Bypass-Liste des Rulesets
+- [ ] **Am Ende (vor Livegang):** Mama in Tina Cloud einladen (app.tina.io → Projekt → Users → Invite; Gratis-Plan = 2 Benutzer)
+- [ ] **Am Ende:** Test mit Mama: 3 Aufgaben selbstständig lösen lassen (Text ändern, Termin anlegen, Foto hochladen), danach Probleme verbessern
+- [ ] **Am Ende:** Kurzanleitung mit Screenshots schreiben
 
 ### Phase 5 – Recht & Qualität
 

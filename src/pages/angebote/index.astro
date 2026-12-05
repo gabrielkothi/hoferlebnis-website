@@ -1,25 +1,27 @@
 ---
-import OfferCard from '../../components/OfferCard.astro';
+import TinaIsland from '@tinacms/astro/TinaIsland.astro';
+
+import OfferList from '../../components/OfferList.astro';
 import PageHero from '../../components/PageHero.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { getOffers } from '../../lib/content';
+import { getOffers, getPage } from '../../lib/content';
+import { islands, pageHeroProps } from '../../lib/islands';
 
+const page = (await getPage('angebote')).data.page;
 const offers = await getOffers();
 ---
 
-<BaseLayout
-  title="Angebote"
-  description="Erlebnisnachmittage, Schule am Bauernhof, Ausflüge und Räume zum Mieten am Erlebnisbauernhof Schwarz in Münzkirchen."
-  tone="sun-light"
->
-  <PageHero
-    title="Was möchtest du erleben?"
-    lead="Für Kinder, Familien, Schulklassen, Vereine und Firmen."
-    tone="sun-light"
-  />
-  <div class="mx-auto grid max-w-6xl gap-6 px-4 pt-6 pb-16 sm:grid-cols-2 sm:px-8 lg:grid-cols-3 lg:gap-7">
-    {offers.map((offer, index) => (
-      <OfferCard offer={offer} index={index} eager={index < 3} />
-    ))}
+<BaseLayout title="Angebote" description={page.description} tone="sun-light">
+  <TinaIsland
+    name="pageHero"
+    wrapper={islands.pageHero.wrapper}
+    params={{ slug: 'angebote', tone: 'sun-light' }}
+  >
+    <PageHero {...pageHeroProps(page, 'sun-light')} />
+  </TinaIsland>
+  <div class="mx-auto max-w-6xl px-4 pt-6 pb-16 sm:px-8">
+    <TinaIsland name="offers" wrapper={islands.offers.wrapper} params={{ variant: 'page' }} primary>
+      <OfferList offers={offers} variant="page" />
+    </TinaIsland>
   </div>
 </BaseLayout>

@@ -1,4 +1,6 @@
 ---
+import { tinaField } from '@tinacms/astro/tina-field';
+
 import type { Offer } from '../lib/content';
 import Picture from './Picture.astro';
 
@@ -36,19 +38,30 @@ const hover = 'transition-transform motion-safe:hover:-translate-y-1';
       <Picture
         src={offer.image.src}
         alt=""
+        data-tina-field={tinaField(offer, 'image')}
         sizes="(min-width: 640px) 176px, 112px"
         loading={loading}
         class="h-24 w-28 shrink-0 rounded-2xl object-cover sm:h-36 sm:w-44 sm:rounded-3xl"
       />
     )}
     <span class="flex min-w-0 flex-col">
-      <span class="font-display text-2xl font-extrabold break-words hyphens-auto sm:text-card">
+      <span
+        class="font-display text-2xl font-extrabold break-words hyphens-auto sm:text-card"
+        data-tina-field={tinaField(offer, 'title')}
+      >
         {offer.title}
       </span>
       {showNotice ? (
-        <span class="text-sm font-extrabold text-tomato-dark sm:text-base">{offer.notice}</span>
+        <span
+          class="text-sm font-extrabold text-tomato-dark sm:text-base"
+          data-tina-field={tinaField(offer, 'notice')}
+        >
+          {offer.notice}
+        </span>
       ) : (
-        <span class="text-base">{offer.teaser}</span>
+        <span class="text-base" data-tina-field={tinaField(offer, 'teaser')}>
+          {offer.teaser}
+        </span>
       )}
     </span>
   </a>
@@ -66,16 +79,29 @@ const hover = 'transition-transform motion-safe:hover:-translate-y-1';
       <Picture
         src={offer.image.src}
         alt=""
+        data-tina-field={tinaField(offer, 'image')}
         sizes="(min-width: 1024px) 360px, (min-width: 640px) 50vw, 100vw"
         loading={loading}
         class="h-44 w-full rounded-3xl object-cover sm:h-52"
       />
     )}
-    <span class="mx-2.5 font-display text-2xl font-extrabold sm:text-card">{offer.title}</span>
+    <span
+      class="mx-2.5 font-display text-2xl font-extrabold sm:text-card"
+      data-tina-field={tinaField(offer, 'title')}
+    >
+      {offer.title}
+    </span>
     {showNotice ? (
-      <span class="mx-2.5 text-base font-extrabold text-tomato-dark">{offer.notice}</span>
+      <span
+        class="mx-2.5 text-base font-extrabold text-tomato-dark"
+        data-tina-field={tinaField(offer, 'notice')}
+      >
+        {offer.notice}
+      </span>
     ) : (
-      <span class="mx-2.5 text-base">{offer.teaser}</span>
+      <span class="mx-2.5 text-base" data-tina-field={tinaField(offer, 'teaser')}>
+        {offer.teaser}
+      </span>
     )}
   </a>
 )}
