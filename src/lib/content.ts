@@ -10,7 +10,9 @@ import { requestWithMetadata } from '@tinacms/astro';
 import client from '../../tina/__generated__/client';
 import { type ContentSnapshot, type SnapshotCollection, snapshotKey } from './content-snapshot';
 import type {
+  AlbumConnectionQuery,
   AlbumQuery,
+  EventConnectionQuery,
   EventQuery,
   OfferQuery,
   PageQuery,
@@ -91,22 +93,32 @@ export async function getOffers(): Promise<Offer[]> {
 const viennaDay = (date: Date) =>
   new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Vienna' }).format(date);
 
+/** All events, with metadata for the visual editor (filter with `upcomingEvents()`). */
+export const getEventConnection = () =>
+  loadEditable('events', 'all', () => client.queries.eventConnection({ first: 200 }));
+
+/** All albums, with metadata for the visual editor (sort with `sortAlbums()`). */
+export const getAlbumConnection = () =>
+  loadEditable('albums', 'all', () => client.queries.albumConnection({ first: 100 }));
+
 /**
  * Upcoming events, earliest first. Events of today are still shown, past events
- * drop out automatically (relative to the time of the build).
+ * drop out automatically (relative to the time of the build or the editor request).
  */
-export async function getUpcomingEvents(): Promise<Event[]> {
-  const result = await client.queries.eventConnection({ first: 200 });
+export function upcomingEvents(data: EventConnectionQuery | undefined): Event[] {
   const today = viennaDay(new Date());
-  return toNodes<Event>(result.data.eventConnection.edges)
+  return toNodes<Event>(data?.eventConnection.edges)
     .filter((event) => viennaDay(new Date(event.date)) >= today)
     .sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime());
 }
 
 /** Photo albums, newest first. */
-export async function getAlbums(): Promise<Album[]> {
-  const result = await client.queries.albumConnection({ first: 100 });
-  return toNodes<Album>(result.data.albumConnection.edges).sort(
+export function sortAlbums(data: AlbumConnectionQuery | undefined): Album[] {
+  return toNodes<Album>(data?.albumConnection.edges).sort(
     (a, b) => new Date(b.date ?? 0).getTime() - new Date(a.date ?? 0).getTime(),
   );
 }
+
+export const getUpcomingEvents = async () => upcomingEvents((await getEventConnection()).data);
+
+export const getAlbums = async () => sortAlbums((await getAlbumConnection()).data);

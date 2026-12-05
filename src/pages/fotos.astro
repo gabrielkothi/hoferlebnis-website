@@ -1,8 +1,11 @@
 ---
+import TinaIsland from '@tinacms/astro/TinaIsland.astro';
+
+import AlbumList from '../components/AlbumList.astro';
 import PageHero from '../components/PageHero.astro';
-import Picture from '../components/Picture.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { getAlbums } from '../lib/content';
+import { islands } from '../lib/islands';
 
 const albums = await getAlbums();
 ---
@@ -12,31 +15,9 @@ const albums = await getAlbums();
   description="Fotos von Erlebnisnachmittagen und Veranstaltungen am Erlebnisbauernhof Schwarz."
 >
   <PageHero title="Fotos" lead="Ein paar Eindrücke von unseren Veranstaltungen am Hof." />
-  <div class="mx-auto flex max-w-6xl flex-col gap-12 px-4 pt-6 pb-16 sm:px-8">
-    {albums.map((album) => (
-      <section>
-        <h2 class="mb-5 text-3xl sm:text-4xl">{album.title}</h2>
-        {album.images && album.images.length > 0 ? (
-          <ul class="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4">
-            {album.images.map(
-              (image) =>
-                image?.src && (
-                  <li>
-                    <Picture
-                      src={image.src}
-                      alt={image.alt ?? ''}
-                      sizes="(min-width: 640px) 33vw, 50vw"
-                      loading="lazy"
-                      class="aspect-square w-full rounded-3xl object-cover"
-                    />
-                  </li>
-                ),
-            )}
-          </ul>
-        ) : (
-          <p class="text-base">Noch keine Bilder in diesem Album.</p>
-        )}
-      </section>
-    ))}
+  <div class="mx-auto max-w-6xl px-4 pt-6 pb-16 sm:px-8">
+    <TinaIsland name="albums" wrapper={islands.albums.wrapper} primary>
+      <AlbumList albums={albums} />
+    </TinaIsland>
   </div>
 </BaseLayout>

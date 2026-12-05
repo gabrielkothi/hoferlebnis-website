@@ -6,13 +6,34 @@
  */
 import type { IslandRegistry } from '@tinacms/astro/experimental';
 
+import AlbumList from '../components/AlbumList.astro';
+import EventList from '../components/EventList.astro';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
 import OfferContent from '../components/OfferContent.astro';
 import PageContent from '../components/PageContent.astro';
-import { getOffer, getPage, getSettings } from './content';
+import {
+  type Event,
+  getAlbumConnection,
+  getEventConnection,
+  getOffer,
+  getPage,
+  getSettings,
+  sortAlbums,
+  upcomingEvents,
+} from './content';
 
 type QueryData<K extends string> = { data?: Record<K, unknown> };
+
+/** Where an event list is shown: the next two on the home page, or all on /termine. */
+export type EventListVariant = 'home' | 'page';
+
+/** Props of <EventList> per variant, shared by the pages and the island route. */
+export function eventListProps(events: Event[], variant: EventListVariant) {
+  return variant === 'home'
+    ? { events: events.slice(0, 2), compact: true, headingLevel: 'h3' as const }
+    : { events, emptyClass: 'rounded-card bg-white p-6' };
+}
 
 export const islands = {
   page: {
@@ -41,5 +62,23 @@ export const islands = {
     component: Footer,
     wrapper: { tag: 'footer', className: 'bg-ink text-mist' },
     propsFromData: (data) => ({ data: (data as QueryData<'settings'>).data?.settings }),
+  },
+  events: {
+    fetch: () => getEventConnection(),
+    component: EventList,
+    wrapper: { tag: 'div', className: 'flex flex-col gap-4' },
+    propsFromData: (data, params) =>
+      eventListProps(
+        upcomingEvents((data as { data?: Parameters<typeof upcomingEvents>[0] }).data),
+        params.get('variant') === 'home' ? 'home' : 'page',
+      ),
+  },
+  albums: {
+    fetch: () => getAlbumConnection(),
+    component: AlbumList,
+    wrapper: { tag: 'div', className: 'flex flex-col gap-12' },
+    propsFromData: (data) => ({
+      albums: sortAlbums((data as { data?: Parameters<typeof sortAlbums>[0] }).data),
+    }),
   },
 } satisfies IslandRegistry;

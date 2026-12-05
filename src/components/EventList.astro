@@ -1,4 +1,6 @@
 ---
+import { tinaField } from '@tinacms/astro/tina-field';
+
 import type { Event } from '../lib/content';
 import { formatDateLong, formatDay, formatMonthShort, formatTime } from '../lib/format';
 import RichText from './RichText.astro';
@@ -9,41 +11,64 @@ interface Props {
   compact?: boolean;
   /** Heading level of the event titles, so the page outline has no gaps */
   headingLevel?: 'h2' | 'h3';
+  /** Classes of the "no events" message */
+  emptyClass?: string;
 }
 
-const { events, compact = false, headingLevel: Heading = 'h2' } = Astro.props;
+const { events, compact = false, headingLevel: Heading = 'h2', emptyClass } = Astro.props;
 ---
 
-<ul class="flex flex-col gap-4">
-  {events.map((event) => (
-    <li class="flex items-start gap-4 rounded-card bg-white p-4 text-ink sm:gap-5 sm:p-5">
-      <div
-        class="flex size-16 shrink-0 flex-col items-center justify-center rounded-full bg-sun leading-none sm:size-20"
-        aria-hidden="true"
-      >
-        <span class="font-display text-2xl font-extrabold sm:text-3xl">
-          {formatDay(event.date)}
-        </span>
-        <span class="text-xs font-extrabold sm:text-sm">{formatMonthShort(event.date)}</span>
-      </div>
-      <div class="flex flex-col">
-        <Heading class="text-2xl sm:text-card">
-          {event.title}
-          {event.fullyBooked && (
-            <span class="ml-2 rounded-full bg-rose px-3 py-0.5 align-middle font-sans text-sm font-extrabold text-tomato-dark">
-              ausgebucht
-            </span>
+{events.length > 0 ? (
+  <ul class="flex flex-col gap-4">
+    {events.map((event) => (
+      <li class="flex items-start gap-4 rounded-card bg-white p-4 text-ink sm:gap-5 sm:p-5">
+        <div
+          class="flex size-16 shrink-0 flex-col items-center justify-center rounded-full bg-sun leading-none sm:size-20"
+          aria-hidden="true"
+          data-tina-field={tinaField(event, 'date')}
+        >
+          <span class="font-display text-2xl font-extrabold sm:text-3xl">
+            {formatDay(event.date)}
+          </span>
+          <span class="text-xs font-extrabold sm:text-sm">{formatMonthShort(event.date)}</span>
+        </div>
+        <div class="flex flex-col">
+          <Heading class="text-2xl sm:text-card">
+            <span data-tina-field={tinaField(event, 'title')}>{event.title}</span>
+            {event.fullyBooked && (
+              <span
+                class="ml-2 rounded-full bg-rose px-3 py-0.5 align-middle font-sans text-sm font-extrabold text-tomato-dark"
+                data-tina-field={tinaField(event, 'fullyBooked')}
+              >
+                ausgebucht
+              </span>
+            )}
+          </Heading>
+          <p class="text-base">
+            <time datetime={event.date} data-tina-field={tinaField(event, 'date')}>
+              {formatDateLong(event.date)}, {formatTime(event.date)}
+              {event.endTime && ` bis ${event.endTime}`} Uhr
+            </time>
+            {event.location && (
+              <>
+                {' · '}
+                <span data-tina-field={tinaField(event, 'location')}>{event.location}</span>
+              </>
+            )}
+          </p>
+          {!compact && (
+            <RichText
+              content={event.body}
+              field={tinaField(event, 'body')}
+              class="mt-2 text-base"
+            />
           )}
-        </Heading>
-        <p class="text-base">
-          <time datetime={event.date}>
-            {formatDateLong(event.date)}, {formatTime(event.date)}
-            {event.endTime && ` bis ${event.endTime}`} Uhr
-          </time>
-          {event.location && ` · ${event.location}`}
-        </p>
-        {!compact && <RichText content={event.body} class="mt-2 text-base" />}
-      </div>
-    </li>
-  ))}
-</ul>
+        </div>
+      </li>
+    ))}
+  </ul>
+) : (
+  <p class={emptyClass}>
+    Gerade sind keine Termine geplant. Schau bald wieder vorbei oder folge uns auf Facebook.
+  </p>
+)}

@@ -8,7 +8,7 @@ import Picture from '../components/Picture.astro';
 import StructuredData from '../components/StructuredData.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { getOffers, getPage, getSettings, getUpcomingEvents } from '../lib/content';
-import { islands } from '../lib/islands';
+import { eventListProps, islands } from '../lib/islands';
 import { localBusiness } from '../lib/structured-data';
 
 const slug = 'startseite';
@@ -17,7 +17,7 @@ const about = (await getPage('ueber-uns')).data.page;
 const offers = await getOffers();
 const topOffers = offers.slice(0, 3);
 const moreOffers = offers.slice(3);
-const events = (await getUpcomingEvents()).slice(0, 2);
+const events = await getUpcomingEvents();
 const settings = (await getSettings()).data.settings;
 const site = Astro.site ?? new URL(Astro.url.origin);
 ---
@@ -55,13 +55,9 @@ const site = Astro.site ?? new URL(Astro.url.origin);
         <h2 id="events-heading" class="text-4xl sm:text-section">
           Bald am Hof
         </h2>
-        {events.length > 0 ? (
-          <EventList events={events} compact headingLevel="h3" />
-        ) : (
-          <p>
-            Gerade sind keine Termine geplant. Schau bald wieder vorbei oder folge uns auf Facebook.
-          </p>
-        )}
+        <TinaIsland name="events" wrapper={islands.events.wrapper} params={{ variant: 'home' }}>
+          <EventList {...eventListProps(events, 'home')} />
+        </TinaIsland>
         <a href="/termine" class="font-extrabold text-sun-light hover:text-white">
           Alle Termine <span aria-hidden="true">→</span>
         </a>
