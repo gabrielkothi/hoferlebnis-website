@@ -2,11 +2,13 @@
  * Content loaders for all Tina collections.
  *
  * Everything that should be editable in the admin's visual editor goes through
- * `requestWithMetadata()`. Lists (offers overview, events, albums) are loaded directly.
+ * `loadEditable()` and `requestWithMetadata()`. Lists (offers overview, events, albums)
+ * are loaded directly.
  */
 import { requestWithMetadata } from '@tinacms/astro';
 
 import client from '../../tina/__generated__/client';
+import { type ContentSnapshot, type SnapshotCollection, snapshotKey } from './content-snapshot';
 import type {
   AlbumQuery,
   EventQuery,
@@ -21,6 +23,11 @@ export type Event = EventQuery['event'];
 export type Album = AlbumQuery['album'];
 export type Settings = SettingsQuery['settings'];
 
+const snapshots = import.meta.glob<ContentSnapshot>('/src/generated/content-snapshot.json', {
+  eager: true,
+  import: 'default',
+});
+
 /**
  * Logs the actual error message of a failed Tina query before passing the error on.
  * `requestWithMetadata()` swallows errors and only logs a stack trace, which hides
@@ -33,16 +40,35 @@ function logFailure<T>(query: Promise<T>): Promise<T> {
   });
 }
 
+/**
+ * Loads an editable document with metadata for the visual editor.
+ * Production builds (prerendering and the /tina-island route in the Worker) read the
+ * build-time snapshot, see lib/content-snapshot.ts. `astro dev` queries Tina directly.
+ */
+function loadEditable<T>(
+  collection: SnapshotCollection,
+  relativePath: string,
+  query: () => Promise<{ data: T; query: string; variables: Record<string, unknown> }>,
+  options?: { priority?: 'primary' },
+) {
+  const snapshot = import.meta.env.MODE === 'production' ? Object.values(snapshots)[0] : undefined;
+  const stored = snapshot?.[snapshotKey(collection, relativePath)] as
+    { data: T; query: string; variables: Record<string, unknown> } | undefined;
+  return requestWithMetadata<T>(stored ?? logFailure(query()), options);
+}
+
 export const getSettings = () =>
-  requestWithMetadata(logFailure(client.queries.settings({ relativePath: 'settings.json' })));
+  loadEditable('settings', 'settings.json', () =>
+    client.queries.settings({ relativePath: 'settings.json' }),
+  );
 
 export const getPage = (slug: string) =>
-  requestWithMetadata(logFailure(client.queries.page({ relativePath: `${slug}.md` })), {
+  loadEditable('page', `${slug}.md`, () => client.queries.page({ relativePath: `${slug}.md` }), {
     priority: 'primary',
   });
 
 export const getOffer = (slug: string) =>
-  requestWithMetadata(logFailure(client.queries.offer({ relativePath: `${slug}.md` })), {
+  loadEditable('offer', `${slug}.md`, () => client.queries.offer({ relativePath: `${slug}.md` }), {
     priority: 'primary',
   });
 

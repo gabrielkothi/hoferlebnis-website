@@ -34,5 +34,5 @@ desktop.ini
 !.vscode/settings.json
 .idea/
 
-# Generated before each build by src/integrations/upload-images.ts
+# Generated before each build by src/integrations/ (upload-images, content-snapshot)
 src/generated/
