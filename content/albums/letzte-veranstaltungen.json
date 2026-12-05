@@ -14,7 +14,10 @@
       "src": "/uploads/erlebnisnachmittage.jpg",
       "alt": "abc"
     },
-    {},
+    {
+      "src": "/uploads/vermietung.jpg",
+      "alt": "asdfasdasd"
+    },
     {},
     {},
     {}
