@@ -36,11 +36,13 @@ const snapshots = import.meta.glob<ContentSnapshot>('/src/generated/content-snap
  * `requestWithMetadata()` swallows errors and only logs a stack trace, which hides
  * the reason (e.g. the HTTP status from Tina Cloud) in the Cloudflare logs.
  */
-function logFailure<T>(query: Promise<T>): Promise<T> {
-  return query.catch((error: unknown) => {
+async function logFailure<T>(query: Promise<T>): Promise<T> {
+  try {
+    return await query;
+  } catch (error: unknown) {
     console.error('[content] Tina query failed:', error instanceof Error ? error.message : error);
     throw error;
-  });
+  }
 }
 
 /**

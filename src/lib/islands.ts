@@ -7,6 +7,7 @@
 import type { IslandRegistry } from '@tinacms/astro/experimental';
 import { tinaField } from '@tinacms/astro/tina-field';
 
+import AboutTeaser from '../components/AboutTeaser.astro';
 import AlbumList from '../components/AlbumList.astro';
 import EventList from '../components/EventList.astro';
 import Footer from '../components/Footer.astro';
@@ -28,7 +29,7 @@ import {
   upcomingEvents,
   visibleOffers,
 } from './content';
-import { type Tone } from './site';
+import { isTone, type Tone } from './site';
 
 type QueryData<K extends string> = { data?: Record<K, unknown> };
 
@@ -81,15 +82,23 @@ export const islands = {
     wrapper: { tag: 'footer', className: 'bg-ink text-mist' },
     propsFromData: (data) => ({ data: (data as QueryData<'settings'>).data?.settings }),
   },
+  aboutTeaser: {
+    fetch: () => getPage('ueber-uns'),
+    component: AboutTeaser,
+    wrapper: { tag: 'div', className: 'flex flex-col gap-4' },
+    propsFromData: (data) => ({ data: (data as QueryData<'page'>).data?.page as Page | undefined }),
+  },
   pageHero: {
     fetch: (_request, params) => getPage(params.get('slug') ?? ''),
     component: PageHero,
     wrapper: { tag: 'div' },
-    propsFromData: (data, params) =>
-      pageHeroProps(
+    propsFromData: (data, params) => {
+      const tone = params.get('tone');
+      return pageHeroProps(
         (data as QueryData<'page'>).data?.page as Page | undefined,
-        (params.get('tone') as Tone | null) ?? 'sky',
-      ),
+        isTone(tone) ? tone : 'sky',
+      );
+    },
   },
   offers: {
     fetch: () => getOfferConnection(),

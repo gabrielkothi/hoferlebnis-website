@@ -33,6 +33,13 @@ export const settings: Collection = {
       description: 'Hier kann das Logo jederzeit ausgetauscht werden.',
     },
     {
+      type: 'image',
+      name: 'shareImage',
+      label: 'Vorschaubild beim Teilen',
+      description:
+        'Erscheint, wenn jemand die Website auf Facebook oder WhatsApp teilt (für Seiten ohne eigenes Bild). Am besten ein Querformat-Foto.',
+    },
+    {
       type: 'object',
       name: 'contact',
       label: 'Kontaktdaten',

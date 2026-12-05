@@ -1,6 +1,6 @@
 ---
 title: Impressum
-description: Impressum und Offenlegung des Erlebnisbauernhofs Schwarz.
+description: "Impressum und Offenlegung nach Mediengesetz des Erlebnisbauernhofs Schwarz, Wilhelming 2, 4792 Münzkirchen, mit allen Kontaktdaten."
 ---
 
 *Entwurf: Die Angaben in eckigen Klammern werden vor dem Livegang ergänzt.*

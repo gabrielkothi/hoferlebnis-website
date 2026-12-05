@@ -1,6 +1,6 @@
 ---
 import type { Settings } from '../lib/content';
-import { phoneHref } from '../lib/format';
+import { formatPhone, phoneHref } from '../lib/format';
 
 interface Props {
   settings: Settings;
@@ -8,6 +8,8 @@ interface Props {
 
 const { settings } = Astro.props;
 const contact = settings.contact;
+/** At least 44 px tall so the links are easy to tap on phones. */
+const linkClass = 'inline-flex min-h-11 items-center font-extrabold';
 ---
 
 <div class="flex flex-col gap-4 self-start rounded-card bg-sun-light p-6 sm:p-8">
@@ -17,23 +19,23 @@ const contact = settings.contact;
       {contact.phone && (
         <li>
           Telefon:{' '}
-          <a href={phoneHref(contact.phone)} class="font-extrabold">
-            {contact.phone}
+          <a href={phoneHref(contact.phone)} class={linkClass}>
+            {formatPhone(contact.phone)}
           </a>
         </li>
       )}
       {contact.mobile && (
         <li>
           Mobil:{' '}
-          <a href={phoneHref(contact.mobile)} class="font-extrabold">
-            {contact.mobile}
+          <a href={phoneHref(contact.mobile)} class={linkClass}>
+            {formatPhone(contact.mobile)}
           </a>
         </li>
       )}
       {contact.email && (
         <li>
           E-Mail:{' '}
-          <a href={`mailto:${contact.email}`} class="font-extrabold">
+          <a href={`mailto:${contact.email}`} class={linkClass}>
             {contact.email}
           </a>
         </li>
