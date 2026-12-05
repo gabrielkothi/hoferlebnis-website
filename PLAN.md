@@ -310,6 +310,7 @@ Weil es schnell gehen soll, laufen die Phasen teilweise **parallel**. Grobe Sch�
 - [ ] GA4-Property anlegen, Mess-ID als Build-Variable `PUBLIC_GA_ID` bei Cloudflare eintragen, Datenschutzerklärung um GA4 ergänzen
 - [ ] Lighthouse-Check (Ziel 90+), Test auf Handy/Tablet
 - [ ] Formular-Test, Cookie-Banner-Test (lädt GA erst nach Zustimmung?), Links + Weiterleitungen prüfen
+- [ ] **Abhängigkeiten überwachen:** GitHub Dependabot einschalten (Repo → Settings → Advanced Security: „Dependabot alerts“ + „Dependabot security updates“). Dazu `.github/dependabot.yml`: wöchentliche, gruppierte Update-PRs für npm/pnpm und GitHub Actions. Sicherheitswarnungen kommen per Mail an Gabriel, jedes Update läuft als PR mit Cloudflare-Vorschau. Optional zusätzlich eine wöchentliche GitHub Action mit `pnpm audit`, die bei Funden fehlschlägt (GitHub schickt dann eine Mail)
 
 ### Phase 6 – Livegang
 
@@ -319,10 +320,12 @@ Weil es schnell gehen soll, laufen die Phasen teilweise **parallel**. Grobe Sch�
 - [ ] Forminit: Konto-E-Mail auf `info@hoferlebnis.at` ändern (Gratis-Plan schickt nur an die Konto-Adresse) oder Konto neu mit `info@` anlegen und Formular-ID bei Cloudflare tauschen; Redirect und Authorized domain auf `www.hoferlebnis.at`
 - [ ] Alte Joomla-Seite sichern, danach abschalten
 - [ ] Google Search Console einrichten, Sitemap einreichen
+- [ ] **Mail, wenn die Website ausfällt:** Uptime-Überwachung mit kostenlosem Dienst einrichten, der auch für Firmen-Websites erlaubt ist, z. B. **Better Stack** (Gratis: 10 Monitore, Prüfung alle 3 Minuten, Mail-Alarm) oder HetrixTools. Nicht UptimeRobot: dessen Gratis-Plan ist seit Dezember 2024 nur für private Zwecke. Prüfen: Startseite (`https://www.hoferlebnis.at`, Stichwort „Erlebnisbauernhof“ im Inhalt), dazu Ablauf des SSL-Zertifikats und der Domain. Alarm an Gabriel, optional an `info@`. Bis zum Livegang kann die `workers.dev`-Adresse überwacht werden
 
 ### Danach
 
-- Mama pflegt Inhalte selbst, Gabriel macht Technik-Updates (ca. vierteljährlich, `pnpm update`)
+- Mama pflegt Inhalte selbst, Gabriel macht Technik-Updates: Dependabot-PRs prüfen und mergen (Vorschau-Link ansehen), größere Updates ca. vierteljährlich (`pnpm update`)
+- Ausfall-Mails vom Uptime-Dienst ernst nehmen: zuerst Cloudflare-Status und letzten Build prüfen, notfalls in Cloudflare auf das vorige Deployment zurückrollen
 - Neues Logo: einfach im Admin unter „Einstellungen“ tauschen
 - Optional später: Online-Terminanfrage/Kalender, Instagram, Gutscheine
 
