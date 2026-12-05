@@ -1,13 +1,20 @@
 /**
  * Build entry point (`pnpm build`), used locally and on Cloudflare Workers Builds.
  *
- * With TINA_CLIENT_ID and TINA_TOKEN set, the admin is built against Tina Cloud.
- * Without them (local machines, preview builds before Tina Cloud is set up),
- * content is indexed locally from content/ instead.
+ * Tina Cloud is only used for production builds of the content branch (main):
+ * - TINA_CLIENT_ID and TINA_TOKEN must be set, and
+ * - the build must not be a preview of another branch (WORKERS_CI_BRANCH is set
+ *   by Cloudflare). Tina Cloud only indexes main, so previews of other branches
+ *   build from their own content/ files instead.
+ * Everywhere else (local machines, previews) content is indexed locally.
  */
 import { spawnSync } from 'node:child_process';
 
-const hasTinaCloud = Boolean(process.env.TINA_CLIENT_ID && process.env.TINA_TOKEN);
+const contentBranch = process.env.TINA_BRANCH || 'main';
+const buildBranch = process.env.WORKERS_CI_BRANCH;
+const hasCredentials = Boolean(process.env.TINA_CLIENT_ID && process.env.TINA_TOKEN);
+const isContentBranch = !buildBranch || buildBranch === contentBranch;
+const hasTinaCloud = hasCredentials && isContentBranch;
 
 const steps = hasTinaCloud
   ? [
@@ -16,10 +23,13 @@ const steps = hasTinaCloud
     ]
   : [['tinacms', ['build', '--local', '--skip-cloud-checks', '-c', 'astro build']]];
 
+const reason = !hasCredentials
+  ? 'TINA_CLIENT_ID/TINA_TOKEN nicht gesetzt'
+  : `Vorschau von Branch „${buildBranch}“`;
 console.log(
   hasTinaCloud
-    ? 'Build mit Tina Cloud'
-    : 'Build ohne Tina Cloud (TINA_CLIENT_ID/TINA_TOKEN nicht gesetzt): Inhalte lokal aus content/',
+    ? `Build mit Tina Cloud (Branch ${contentBranch})`
+    : `Build ohne Tina Cloud (${reason}): Inhalte lokal aus content/`,
 );
 
 // On Windows pnpm is a .cmd shim and needs a shell; quote arguments with spaces for it.
