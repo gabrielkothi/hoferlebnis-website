@@ -18,7 +18,6 @@ Mobil: +43 676 701 61 59\
 E-Mail: [info@hoferlebnis.at](mailto:info@hoferlebnis.at)
 
 Unternehmensgegenstand: Landwirtschaft mit Erlebnisangeboten am Bauernhof\
-UID-Nummer: [ATU… eintragen]\
 Mitglied der Landwirtschaftskammer Oberösterreich
 
 ## Offenlegung nach § 25 Mediengesetz
