@@ -306,7 +306,7 @@ Weil es schnell gehen soll, laufen die Phasen teilweise **parallel**. Grobe Sch�
 
 ### Phase 5 – Recht & Qualität
 
-- [ ] Impressum + Datenschutz mit echten Daten
+- [ ] Impressum + Datenschutz mit echten Daten (✅ Entwürfe im Repo, 05.12.; offen: Betreiberdaten, GA4-Speicherdauer, Prüfung mit WKO/LK-Muster)
 - [ ] GA4-Property anlegen, Mess-ID als Build-Variable `PUBLIC_GA_ID` bei Cloudflare eintragen, Datenschutzerklärung um GA4 ergänzen
 - [ ] Lighthouse-Check (Ziel 90+), Test auf Handy/Tablet
 - [ ] Formular-Test, Cookie-Banner-Test (lädt GA erst nach Zustimmung?), Links + Weiterleitungen prüfen
