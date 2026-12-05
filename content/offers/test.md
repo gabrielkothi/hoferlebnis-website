@@ -1,11 +1,10 @@
 ---
 title: Test
 teaser: |-
-  12323243dasfasdfsdfsdfsdfsdfsdfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
-  sdf
+  12323243dasfasdfsdfsdfsdfsdfsdfff
   sdf
 status: active
-order: 6
+order: 0
 image:
   src: /uploads/hof.jpg
   alt: haus
