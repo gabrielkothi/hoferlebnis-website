@@ -1,0 +1,28 @@
+# Rebuilds the site every night so past events disappear even when nothing was edited.
+# Calls a Cloudflare Workers Builds Deploy Hook (Worker → Settings → Builds → Deploy Hooks).
+# The hook URL is a credential: it is stored as the repository secret CLOUDFLARE_DEPLOY_HOOK_URL.
+name: Nächtlicher Neu-Build
+
+on:
+  schedule:
+    # 02:17 UTC = 03:17 (winter) / 04:17 (summer) in Vienna. Odd minute to avoid GitHub's busy full hour.
+    - cron: '17 2 * * *'
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  trigger-build:
+    name: Cloudflare-Build auslösen
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Deploy Hook aufrufen
+        env:
+          DEPLOY_HOOK_URL: ${{ secrets.CLOUDFLARE_DEPLOY_HOOK_URL }}
+        run: |
+          if [ -z "$DEPLOY_HOOK_URL" ]; then
+            echo "::error::Secret CLOUDFLARE_DEPLOY_HOOK_URL fehlt (Settings → Secrets and variables → Actions)."
+            exit 1
+          fi
+          curl --fail-with-body --silent --show-error --max-time 30 -X POST "$DEPLOY_HOOK_URL"

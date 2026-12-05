@@ -3,11 +3,12 @@
 #
 # script-src needs 'unsafe-inline' for the small bootstrap script that <TinaIsland>
 # inlines for the visual editor. External scripts are still blocked.
-# Services in the policy: Forminit (contact form), OpenStreetMap (map after click).
+# Services in the policy: Forminit (contact form), OpenStreetMap (map after click),
+# Google Analytics 4 (only loaded after consent, and only if PUBLIC_GA_ID is set).
 # When adding a service, extend the policy and the privacy page.
 
 /*
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://assets.tina.io; font-src 'self'; connect-src 'self' https://forminit.com; frame-src 'self' https://www.openstreetmap.org; frame-ancestors 'self'; form-action 'self' https://forminit.com; base-uri 'self'; object-src 'none'; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://assets.tina.io https://*.google-analytics.com https://www.googletagmanager.com; font-src 'self'; connect-src 'self' https://forminit.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; frame-src 'self' https://www.openstreetmap.org; frame-ancestors 'self'; form-action 'self' https://forminit.com; base-uri 'self'; object-src 'none'; upgrade-insecure-requests
   Strict-Transport-Security: max-age=31536000
   X-Content-Type-Options: nosniff
   X-Frame-Options: SAMEORIGIN

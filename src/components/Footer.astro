@@ -1,6 +1,7 @@
 ---
 import { tinaField } from '@tinacms/astro/tina-field';
 
+import { analyticsEnabled } from '../lib/analytics';
 import type { Settings } from '../lib/content';
 import { phoneHref } from '../lib/format';
 
@@ -72,6 +73,17 @@ const linkClass = 'text-sun-light underline-offset-4 hover:text-white';
           Datenschutz
         </a>
       </li>
+      {analyticsEnabled && (
+        <li>
+          <button
+            type="button"
+            class={`${linkClass} cursor-pointer font-bold underline`}
+            data-cc="show-preferencesModal"
+          >
+            Cookie-Einstellungen
+          </button>
+        </li>
+      )}
     </ul>
   </nav>
 </div>

@@ -89,15 +89,20 @@ tools/                Hilfsskripte (PowerShell)
 
 Vorlage: `.env.example`. Lokal in `.env` eintragen, bei Cloudflare als Build-Variablen.
 
-| Variable                       | Wofür                      | Ohne Wert                                    |
-| ------------------------------ | -------------------------- | -------------------------------------------- |
-| `PUBLIC_FORMINIT_FORM_ID`      | Kontaktformular (Forminit) | Formular zeigt stattdessen die Telefonnummer |
-| `PUBLIC_LIVE`                  | `true` erst zum Livegang   | `noindex` und gesperrte `robots.txt`         |
-| `TINA_CLIENT_ID`, `TINA_TOKEN` | Tina Cloud (Phase 4)       | Admin läuft nur lokal                        |
+| Variable                       | Wofür                              | Ohne Wert                                    |
+| ------------------------------ | ---------------------------------- | -------------------------------------------- |
+| `PUBLIC_FORMINIT_FORM_ID`      | Kontaktformular (Forminit)         | Formular zeigt stattdessen die Telefonnummer |
+| `PUBLIC_GA_ID`                 | Google Analytics 4 (Mess-ID `G-…`) | Kein Cookie-Banner, kein Tracking            |
+| `PUBLIC_LIVE`                  | `true` erst zum Livegang           | `noindex` und gesperrte `robots.txt`         |
+| `TINA_CLIENT_ID`, `TINA_TOKEN` | Tina Cloud (Phase 4)               | Admin läuft nur lokal                        |
 
 ## Bilder
 
 Fotos aus `public/uploads` werden beim Build automatisch in AVIF und WebP in mehreren Breiten umgerechnet (`src/integrations/upload-images.ts`, Ausgabe nach `/_img/`). Im Code immer `<Picture>` statt `<img>` verwenden. Im Entwicklungsmodus wird das Original angezeigt.
+
+## Nächtlicher Neu-Build
+
+`.github/workflows/nightly-rebuild.yml` löst jede Nacht (ca. 3–4 Uhr) einen Cloudflare-Build aus, damit vergangene Termine auch ohne Änderung verschwinden. Dafür braucht das Repo das Secret `CLOUDFLARE_DEPLOY_HOOK_URL` (Deploy Hook aus Cloudflare). Manuell starten: GitHub → Actions → „Nächtlicher Neu-Build“ → Run workflow.
 
 ## Bis zum Livegang
 

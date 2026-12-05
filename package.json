@@ -28,7 +28,8 @@
     "@tinacms/astro": "^0.8.0",
     "astro": "^7.4.14",
     "tailwindcss": "^4.3.5",
-    "tinacms": "^3.15.2"
+    "tinacms": "^3.15.2",
+    "vanilla-cookieconsent": "^3.3.0"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
