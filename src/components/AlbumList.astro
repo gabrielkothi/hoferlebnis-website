@@ -24,7 +24,7 @@ const { albums } = Astro.props;
               <li data-tina-field={tinaField(album, 'images', index)}>
                 <Picture
                   src={image.src}
-                  alt={image.alt ?? ''}
+                  alt={image.alt || `Foto: ${album.title}`}
                   sizes="(min-width: 640px) 33vw, 50vw"
                   loading="lazy"
                   class="aspect-square w-full rounded-3xl object-cover"
