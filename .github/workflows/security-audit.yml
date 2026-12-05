@@ -1,0 +1,29 @@
+# Checks the production dependencies for known vulnerabilities once a week.
+# A new finding (high or critical) makes the run fail, and GitHub emails the repository owner.
+# Actions are pinned to commit SHAs; Dependabot keeps them up to date.
+# Accepted findings are listed in package.json → pnpm.auditConfig.ignoreGhsas (reason in README).
+name: Sicherheitsprüfung
+
+on:
+  schedule:
+    - cron: '23 5 * * 1' # Mondays 05:23 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    name: pnpm audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+      - name: Bekannte Sicherheitslücken prüfen
+        run: pnpm audit --prod --audit-level high

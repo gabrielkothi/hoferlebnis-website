@@ -1,0 +1,34 @@
+# Dependabot: weekly update PRs (each gets a Cloudflare preview build).
+# Security alerts and security update PRs are switched on in the repository settings.
+version: 2
+updates:
+  - package-ecosystem: npm # also covers pnpm (pnpm-lock.yaml)
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: '06:00'
+      timezone: Europe/Vienna
+    # Only versions that have been public for a few days: gives the community
+    # time to spot hijacked releases before they reach this site.
+    cooldown:
+      default-days: 5
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: 'Abhängigkeiten'
+    labels: [dependencies]
+    groups:
+      # TinaCMS packages must be updated together.
+      tina:
+        patterns: ['tinacms', '@tinacms/*']
+      astro:
+        patterns: ['astro', '@astrojs/*', 'wrangler']
+      minor-and-patch:
+        update-types: [minor, patch]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    commit-message:
+      prefix: 'Abhängigkeiten'
+    labels: [dependencies]
