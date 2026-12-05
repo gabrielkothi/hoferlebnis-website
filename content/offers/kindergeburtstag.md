@@ -1,7 +1,7 @@
 ---
 title: Kindergeburtstag
 teaser: Du möchtest an deinem Geburtstag mal so richtig was erleben? Dann feier bei uns am Hof!
-status: active
+status: notice
 notice: Derzeit bieten wir keine Kindergeburtstage an.
 order: 5
 image:
