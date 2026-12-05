@@ -5,10 +5,13 @@
  * A page must wrap the same region in <TinaIsland name="…" wrapper={islands.<name>.wrapper}>.
  */
 import type { IslandRegistry } from '@tinacms/astro/experimental';
+import { tinaField } from '@tinacms/astro/tina-field';
 
 import AlbumList from '../components/AlbumList.astro';
 import EventList from '../components/EventList.astro';
 import Footer from '../components/Footer.astro';
+import OfferList from '../components/OfferList.astro';
+import PageHero from '../components/PageHero.astro';
 import Header from '../components/Header.astro';
 import OfferContent from '../components/OfferContent.astro';
 import PageContent from '../components/PageContent.astro';
@@ -17,13 +20,28 @@ import {
   getAlbumConnection,
   getEventConnection,
   getOffer,
+  getOfferConnection,
   getPage,
   getSettings,
+  type Page,
   sortAlbums,
   upcomingEvents,
+  visibleOffers,
 } from './content';
+import { type Tone } from './site';
 
 type QueryData<K extends string> = { data?: Record<K, unknown> };
+
+/** Props of <PageHero> from a page document, with markers for the visual editor. */
+export function pageHeroProps(page: Page | undefined, tone: Tone) {
+  return {
+    title: page?.title ?? '',
+    lead: page?.subtitle ?? undefined,
+    tone,
+    titleField: page ? tinaField(page, 'title') : undefined,
+    leadField: page ? tinaField(page, 'subtitle') : undefined,
+  };
+}
 
 /** Where an event list is shown: the next two on the home page, or all on /termine. */
 export type EventListVariant = 'home' | 'page';
@@ -62,6 +80,25 @@ export const islands = {
     component: Footer,
     wrapper: { tag: 'footer', className: 'bg-ink text-mist' },
     propsFromData: (data) => ({ data: (data as QueryData<'settings'>).data?.settings }),
+  },
+  pageHero: {
+    fetch: (_request, params) => getPage(params.get('slug') ?? ''),
+    component: PageHero,
+    wrapper: { tag: 'div' },
+    propsFromData: (data, params) =>
+      pageHeroProps(
+        (data as QueryData<'page'>).data?.page as Page | undefined,
+        (params.get('tone') as Tone | null) ?? 'sky',
+      ),
+  },
+  offers: {
+    fetch: () => getOfferConnection(),
+    component: OfferList,
+    wrapper: { tag: 'div', className: 'flex flex-col gap-8' },
+    propsFromData: (data, params) => ({
+      offers: visibleOffers((data as { data?: Parameters<typeof visibleOffers>[0] }).data),
+      variant: params.get('variant') === 'home' ? 'home' : 'page',
+    }),
   },
   events: {
     fetch: () => getEventConnection(),

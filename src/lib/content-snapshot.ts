@@ -17,8 +17,8 @@ export interface QueryResult {
   variables: Record<string, unknown>;
 }
 
-/** Single documents, plus `events/all` and `albums/all` for the list pages. */
-export type SnapshotCollection = 'page' | 'offer' | 'settings' | 'events' | 'albums';
+/** Single documents, plus `<list>/all` for the offer, event and album lists. */
+export type SnapshotCollection = 'page' | 'offer' | 'settings' | 'offers' | 'events' | 'albums';
 
 /** Key per document, e.g. `page/ueber-uns.md`. */
 export const snapshotKey = (collection: SnapshotCollection, relativePath: string) =>

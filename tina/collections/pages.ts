@@ -2,7 +2,10 @@ import type { Collection } from 'tinacms';
 
 import { descriptionField, imageField, saveHint } from './fields';
 
-/** Fixed pages: home, about, directions, contact, imprint, privacy. */
+/**
+ * Fixed pages: home, about, directions, contact, imprint, privacy, and the offers
+ * overview (`angebote`, only title, subtitle and description are used there).
+ */
 export const pages: Collection = {
   name: 'page',
   label: 'Seiten',
