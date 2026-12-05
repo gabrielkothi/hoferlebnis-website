@@ -104,6 +104,15 @@ Fotos aus `public/uploads` werden beim Build automatisch in AVIF und WebP in meh
 
 `.github/workflows/nightly-rebuild.yml` löst jede Nacht (ca. 3–4 Uhr) einen Cloudflare-Build aus, damit vergangene Termine auch ohne Änderung verschwinden. Dafür braucht das Repo das Secret `CLOUDFLARE_DEPLOY_HOOK_URL` (Deploy Hook aus Cloudflare). Manuell starten: GitHub → Actions → „Nächtlicher Neu-Build“ → Run workflow.
 
+## Abhängigkeiten und Sicherheit
+
+- **Dependabot** (`.github/dependabot.yml`) öffnet jeden Montag gesammelte Update-PRs (Tina-, Astro- und kleine Updates in je einem PR, GitHub Actions monatlich). Neue Versionen werden erst nach 5 Tagen vorgeschlagen. Vorschau-Link ansehen, dann mergen.
+- **Sicherheitswarnungen** kommen per Mail, sobald in den Repo-Einstellungen „Dependabot alerts“ und „Dependabot security updates“ an sind.
+- **Wöchentliche Prüfung** (`.github/workflows/security-audit.yml`): `pnpm audit` für die Pakete der Website. Ein neuer schwerer Fund lässt den Lauf fehlschlagen, GitHub schickt dann eine Mail.
+- **Bewusst akzeptiert** (`pnpm.auditConfig.ignoreGhsas` in `package.json`), bei jedem Tina-Update neu prüfen:
+  - `GHSA-mrhx-c7xc-m3w5` (zod 3, Speicherverbrauch bei sehr großen Listen): nur über `@tinacms/schema-tools`, das das Tina-Schema beim Build bzw. im Admin prüft. Besucher können dort keine Daten einschleusen. Weg, sobald Tina auf zod 4 umstellt.
+- Weitere bekannte Funde betreffen nur Werkzeuge beim Entwickeln/Bauen (Tina-CLI) und das Admin-Paket (katex über mermaid, niedrig).
+
 ## Bis zum Livegang
 
 Die Seite ist mit `noindex` und einer sperrenden `robots.txt` versteckt. Zum Livegang:

@@ -308,9 +308,9 @@ Weil es schnell gehen soll, laufen die Phasen teilweise **parallel**. Grobe Sch�
 
 - [ ] Impressum + Datenschutz mit echten Daten
 - [ ] GA4-Property anlegen, Mess-ID als Build-Variable `PUBLIC_GA_ID` bei Cloudflare eintragen, Datenschutzerklärung um GA4 ergänzen
-- [ ] Lighthouse-Check (Ziel 90+), Test auf Handy/Tablet
+- [ ] Lighthouse-Check (Ziel 90+), Test auf Handy/Tablet (✅ 05.12.: Leistung, Barrierefreiheit, Best Practices 100 auf Handy und Desktop; SEO 100 mit `PUBLIC_LIVE=true`, vorher absichtlich gesperrt. Offen: Test auf echtem Handy/Tablet)
 - [ ] Formular-Test, Cookie-Banner-Test (lädt GA erst nach Zustimmung?), Links + Weiterleitungen prüfen
-- [ ] **Abhängigkeiten überwachen:** GitHub Dependabot einschalten (Repo → Settings → Advanced Security: „Dependabot alerts“ + „Dependabot security updates“). Dazu `.github/dependabot.yml`: wöchentliche, gruppierte Update-PRs für npm/pnpm und GitHub Actions. Sicherheitswarnungen kommen per Mail an Gabriel, jedes Update läuft als PR mit Cloudflare-Vorschau. Optional zusätzlich eine wöchentliche GitHub Action mit `pnpm audit`, die bei Funden fehlschlägt (GitHub schickt dann eine Mail)
+- [ ] **Abhängigkeiten überwachen** (✅ `dependabot.yml` + wöchentliche `pnpm audit`-Action im Repo; offen: Gabriel schaltet die Alerts in den Einstellungen ein): GitHub Dependabot einschalten (Repo → Settings → Advanced Security: „Dependabot alerts“ + „Dependabot security updates“). Dazu `.github/dependabot.yml`: wöchentliche, gruppierte Update-PRs für npm/pnpm und GitHub Actions. Sicherheitswarnungen kommen per Mail an Gabriel, jedes Update läuft als PR mit Cloudflare-Vorschau. Optional zusätzlich eine wöchentliche GitHub Action mit `pnpm audit`, die bei Funden fehlschlägt (GitHub schickt dann eine Mail)
 
 ### Phase 6 – Livegang
 
