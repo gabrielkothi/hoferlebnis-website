@@ -1,4 +1,3 @@
-
 # CLAUDE.md – Global Project Instructions
 
 ## 1. Verbindliche Anweisung: Coding Skill immer laden
@@ -6,6 +5,7 @@
 Der Skill `project-coding-standards` ist für dieses gesamte Repository verbindlich.
 
 **PFLICHT:**
+
 - Lade und berücksichtige den Skill `project-coding-standards` bei JEDEM neuen Prompt und jeder neuen Aufgabe.
 - Wende sämtliche darin definierten Regeln konsequent an.
 - Verwende den Skill nicht nur optional oder bei Bedarf.
@@ -47,19 +47,19 @@ Die folgenden Technologien sind Bestandteil der Projektarchitektur.
 
 ### Programmiersprachen
 
-| Technologie | Verwendung |
-|---|---|
-| TypeScript | Logik, Konfiguration, Integrationen |
-| Astro | Website-Komponenten und Templates |
-| HTML | Semantische Seitenstruktur |
-| Tailwind CSS | Styling |
-| JavaScript ES Modules | Build-Skripte und Konfiguration |
-| Markdown | Redaktionelle Inhalte |
-| JSON | Inhalte und Konfiguration |
-| YAML | GitHub Workflows und Dependabot |
-| GraphQL | TinaCMS-Abfragen |
-| PowerShell | Lokale Einrichtungsskripte |
-| Python | Ausschließlich externe Tests |
+| Technologie           | Verwendung                          |
+| --------------------- | ----------------------------------- |
+| TypeScript            | Logik, Konfiguration, Integrationen |
+| Astro                 | Website-Komponenten und Templates   |
+| HTML                  | Semantische Seitenstruktur          |
+| Tailwind CSS          | Styling                             |
+| JavaScript ES Modules | Build-Skripte und Konfiguration     |
+| Markdown              | Redaktionelle Inhalte               |
+| JSON                  | Inhalte und Konfiguration           |
+| YAML                  | GitHub Workflows und Dependabot     |
+| GraphQL               | TinaCMS-Abfragen                    |
+| PowerShell            | Lokale Einrichtungsskripte          |
+| Python                | Ausschließlich externe Tests        |
 
 ### Website
 
