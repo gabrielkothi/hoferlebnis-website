@@ -10,7 +10,10 @@
       "src": "/uploads/ausfluege.jpg",
       "alt": "ausflug"
     },
-    {},
+    {
+      "src": "/uploads/erlebnisnachmittage.jpg",
+      "alt": "abc"
+    },
     {},
     {},
     {},
