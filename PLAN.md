@@ -18,7 +18,9 @@ Umsetzungsplan für den kompletten Neubau von **www.hoferlebnis.at** (Erlebnisba
 - **Design C „Fröhlich & Verspielt“ gewählt** (04.12.2026) und in den Code übernommen (Branch `feature/design-c`). Entwürfe: Design-Leinwand „Hoferlebnis – Design-Entwürfe A/B/C“.
 - **Code-Standards nachgezogen** (Branch `refactor/standards`): englische Bezeichner, Sicherheits-Header, Barrierefreiheit (axe ohne Befund), Abhängigkeiten geprüft.
 - **Phase 3 (Teil 1)** auf Branch `feature/phase-3-basis`: Kontaktformular (Forminit), Bildoptimierung, Sitemap, robots.txt, JSON-LD, Weiterleitungen, Karte nach Klick.
-- **Nächster Schritt:** Cloudflare verbinden (Gabriel legt Account an), Forminit-Formular anlegen, Cookie-Banner + GA4.
+- **Live-Vorschau:** https://hoferlebnis-website.kothbauergabriel.workers.dev (Cloudflare Workers Builds, `noindex`), Vorschau-Link pro Pull Request.
+- **Phase 3 (Teil 2):** Cookie-Banner + GA4 vorbereitet, nächtlicher Neu-Build.
+- **Nächster Schritt:** Phase 4 – Tina Cloud (Gabriel legt Konto an), Login für Mama.
 
 ## 0. Startreife – was zum Programmieren nötig ist (und was nicht)
 
@@ -288,7 +290,8 @@ Weil es schnell gehen soll, laufen die Phasen teilweise **parallel**. Grobe Sch�
 - [ ] Alle Seiten aus Abschnitt 4
 - [x] Kontaktformular mit Anfrage-Typ (Geburtstag / Schule / Vermietung / Ausflug / Sonstiges) + Wunschdatum. Zum Testen an eine private Adresse, später an `info@hoferlebnis.at`
 - [x] SEO: Titel/Beschreibungen, Open Graph, `sitemap.xml`, strukturierte Daten (LocalBusiness + Events), `_redirects`
-- [ ] Cookie-Banner + GA4 mit Consent Mode
+- [x] Cookie-Banner + GA4 mit Consent Mode (vorbereitet, aktiv sobald `PUBLIC_GA_ID` gesetzt ist; GA lädt erst nach Zustimmung)
+- [x] Nächtlicher Neu-Build (GitHub Action + Cloudflare Deploy Hook), damit vergangene Termine verschwinden
 - [ ] Barrierefreiheit: Kontraste, Alt-Texte, Tastaturbedienung
 
 ### Phase 4 – Admin (TinaCMS)
@@ -303,7 +306,7 @@ Weil es schnell gehen soll, laufen die Phasen teilweise **parallel**. Grobe Sch�
 ### Phase 5 – Recht & Qualität
 
 - [ ] Impressum + Datenschutz mit echten Daten
-- [ ] GA4-Property anlegen, Mess-ID eintragen
+- [ ] GA4-Property anlegen, Mess-ID als Build-Variable `PUBLIC_GA_ID` bei Cloudflare eintragen, Datenschutzerklärung um GA4 ergänzen
 - [ ] Lighthouse-Check (Ziel 90+), Test auf Handy/Tablet
 - [ ] Formular-Test, Cookie-Banner-Test (lädt GA erst nach Zustimmung?), Links + Weiterleitungen prüfen
 
