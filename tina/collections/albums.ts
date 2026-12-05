@@ -34,15 +34,26 @@ export const albums: Collection = {
       description: 'Bilder per Ziehen mit der Maus sortieren.',
       ui: {
         itemProps: (item) => ({ label: item?.alt || 'Neues Bild' }),
+        // Checked here instead of `required` on the sub-fields: Tina does not stop
+        // saving empty list entries, and a non-nullable `src` would then break the
+        // whole album query (build and admin). Entries without a file are skipped.
+        validate: (images: Array<{ src?: string; alt?: string } | null> | undefined) => {
+          if (images?.some((image) => !image?.src)) {
+            return 'Ein Eintrag hat noch kein Bild. Bitte ein Bild auswählen oder den Eintrag löschen.';
+          }
+          if (images?.some((image) => image?.src && !image.alt)) {
+            return 'Bitte bei jedem Bild eine kurze Bildbeschreibung eingeben.';
+          }
+          return undefined;
+        },
       },
       fields: [
-        { type: 'image', name: 'src', label: 'Bild', required: true },
+        { type: 'image', name: 'src', label: 'Bild' },
         {
           type: 'string',
           name: 'alt',
           label: 'Bildbeschreibung',
           description: 'Kurz beschreiben, was auf dem Bild zu sehen ist.',
-          required: true,
         },
       ],
     },
