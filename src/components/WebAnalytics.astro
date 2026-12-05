@@ -1,0 +1,20 @@
+---
+/**
+ * Cloudflare Web Analytics beacon. Sets no cookies and stores nothing on the device.
+ * Not loaded inside the admin's preview frame, so editing in Tina is not counted.
+ */
+import { webAnalyticsToken } from '../lib/analytics';
+---
+
+{webAnalyticsToken && <div hidden data-web-analytics={webAnalyticsToken} />}
+
+<script>
+  const token = document.querySelector<HTMLElement>('[data-web-analytics]')?.dataset.webAnalytics;
+  if (token && window.self === window.top) {
+    const beacon = document.createElement('script');
+    beacon.defer = true;
+    beacon.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+    beacon.dataset.cfBeacon = JSON.stringify({ token });
+    document.body.append(beacon);
+  }
+</script>

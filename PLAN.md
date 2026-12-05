@@ -19,7 +19,7 @@ Umsetzungsplan für den kompletten Neubau von **www.hoferlebnis.at** (Erlebnisba
 - **Code-Standards nachgezogen** (Branch `refactor/standards`): englische Bezeichner, Sicherheits-Header, Barrierefreiheit (axe ohne Befund), Abhängigkeiten geprüft.
 - **Phase 3 (Teil 1)** auf Branch `feature/phase-3-basis`: Kontaktformular (Forminit), Bildoptimierung, Sitemap, robots.txt, JSON-LD, Weiterleitungen, Karte nach Klick.
 - **Live-Vorschau:** https://hoferlebnis-website.kothbauergabriel.workers.dev (Cloudflare Workers Builds, `noindex`), Vorschau-Link pro Pull Request.
-- **Phase 3 (Teil 2):** Cookie-Banner + GA4 vorbereitet, nächtlicher Neu-Build.
+- **Phase 3 (Teil 2):** nächtlicher Neu-Build. (Cookie-Banner + GA4 waren vorbereitet, am 05.12. durch Cloudflare Web Analytics ersetzt, siehe 3.5.)
 - **Phase 4 (05.12.2026):** Tina Cloud läuft live (Login über GitHub, Speichern committet auf `main`). Visuelles Bearbeiten auf allen Seiten inkl. Termine, Fotos und Angebots-Karten. Tina Cloud lehnt Abfragen aus dem Worker mit 403 ab, daher liest der Editor aus einer Build-Kopie (`content-snapshot`).
 - **Nächster Schritt:** Phase 5. Mamas Zugang (Einladung, Test, Kurzanleitung) macht Gabriel **am Ende**, kurz vor dem Livegang.
 
@@ -73,7 +73,7 @@ Umsetzungsplan für den kompletten Neubau von **www.hoferlebnis.at** (Erlebnisba
 | Social Media    | **Facebook** (facebook.com/hoferlebnis)                                                                               |
 | Fotos           | **Alte Website-Fotos + neue eigene Fotos**                                                                            |
 | Testen          | **Vorschau-Link** für jede Änderung, live erst nach Freigabe                                                          |
-| Statistik       | **Google Analytics 4** (gratis), dafür ist ein Cookie-Banner nötig (siehe 3.5)                                        |
+| Statistik       | **Cloudflare Web Analytics** (gratis, ohne Cookies, kein Banner). Google Analytics verworfen (05.12.), siehe 3.5      |
 | Zeitplan        | **So schnell wie möglich**                                                                                            |
 
 ## 3. Technik
@@ -104,14 +104,14 @@ Jedes Speichern im Admin erzeugt einen Commit und damit einen neuen Live-Deploy.
 
 ### 3.3 Kosten (Stand: Recherche 04.12.2026, vor Abschluss erneut prüfen)
 
-| Posten                | Erwartete Kosten                         |
-| --------------------- | ---------------------------------------- |
-| Tina Cloud            | Gratis-Plan mit **2 Benutzern**          |
-| Cloudflare Workers    | Gratis (3.000 Build-Minuten/Monat)       |
-| Formular-Dienst       | Gratis-Stufe                             |
-| Google Analytics 4    | Gratis                                   |
-| Domain hoferlebnis.at | Jahresgebühr beim neuen Registrar (TODO) |
-| E-Mail                | Je nach Anbieter (TODO, siehe 3.6)       |
+| Posten                   | Erwartete Kosten                         |
+| ------------------------ | ---------------------------------------- |
+| Tina Cloud               | Gratis-Plan mit **2 Benutzern**          |
+| Cloudflare Workers       | Gratis (3.000 Build-Minuten/Monat)       |
+| Formular-Dienst          | Gratis-Stufe                             |
+| Cloudflare Web Analytics | Gratis                                   |
+| Domain hoferlebnis.at    | Jahresgebühr beim neuen Registrar (TODO) |
+| E-Mail                   | Je nach Anbieter (TODO, siehe 3.6)       |
 
 ### 3.4 Git-Workflow & Deployment
 
@@ -126,11 +126,11 @@ Mama (Tina-Admin) ────────────────────�
 - **Vor dem Livegang:** Die Seite läuft unter `hoferlebnis.<account>.workers.dev` mit `noindex`, damit Google sie noch nicht aufnimmt.
 - **Rückgängig machen:** Jede Änderung ist ein Commit, jeder Stand lässt sich wiederherstellen. Cloudflare kann außerdem auf frühere Deployments zurückrollen.
 
-### 3.5 Google Analytics & Cookie-Banner
+### 3.5 Besucherstatistik (Entscheidung 05.12.2026)
 
-- GA4 setzt Cookies, deshalb ist nach DSGVO eine **Einwilligung vorher** nötig. Wir brauchen also einen Cookie-Banner mit „Akzeptieren“ und „Ablehnen“ gleichwertig.
-- Umsetzung: _vanilla-cookieconsent_ + **Google Consent Mode v2**. GA lädt erst nach Zustimmung.
-- **Hinweis:** Cloudflare bietet eine kostenlose, cookie-freie Web-Analyse an, die ohne Banner auskommt. Sie ist weniger detailliert als GA, wäre aber die einfachere Variante. Entscheidung bleibt GA4, außer der Banner stört.
+- **Cloudflare Web Analytics** statt Google Analytics: gratis, ohne Limit, im bestehenden Cloudflare-Konto, **keine Cookies, kein Cookie-Banner**. Zeigt Seitenaufrufe, Besuche, Herkunft, Länder, Geräte, Ladezeiten. Keine Ziele/Ereignisse.
+- Eingebunden über `PUBLIC_CF_ANALYTICS_TOKEN` (Build-Variable). Im Tina-Editor (iframe) wird nicht gezählt.
+- Verworfen: Google Analytics (Cookies + Banner nötig), Umami Cloud (nur 6 Monate Verlauf), Plausible (kostet ca. 9 $/Monat).
 
 ### 3.6 Domain & E-Mail – TODO (parallel, Pflicht erst zum Livegang)
 
@@ -213,7 +213,7 @@ Inhalt nach § 5 ECG und § 25 MedienG (Offenlegung), ggf. § 14 UGB. **Von der 
 - [ ] Grundlegende Richtung der Website (Offenlegung MedienG)
 - [ ] Bildnachweise
 
-Die Datenschutzerklärung beschreibt die tatsächlich genutzten Dienste: Cloudflare (Hosting), Tina Cloud (Admin), Forminit (Kontaktformular, Daten in Irland), Google Analytics 4 (mit Einwilligung), OpenStreetMap (Karte erst nach Klick), Google Maps (nur Link), Facebook-Link.
+Die Datenschutzerklärung beschreibt die tatsächlich genutzten Dienste: Cloudflare (Hosting), Tina Cloud (Admin), Forminit (Kontaktformular, Daten in Irland), Cloudflare Web Analytics (ohne Cookies), OpenStreetMap (Karte erst nach Klick), Google Maps (nur Link), Facebook-Link.
 
 > Keine Rechtsberatung. Texte vor dem Livegang mit dem WKO/LK-Muster abgleichen oder prüfen lassen. **Fotos mit Kindern** nur mit schriftlichem Einverständnis der Eltern.
 
@@ -291,7 +291,7 @@ Weil es schnell gehen soll, laufen die Phasen teilweise **parallel**. Grobe Sch�
 - [ ] Alle Seiten aus Abschnitt 4
 - [x] Kontaktformular mit Anfrage-Typ (Geburtstag / Schule / Vermietung / Ausflug / Sonstiges) + Wunschdatum. Zum Testen an eine private Adresse, später an `info@hoferlebnis.at`
 - [x] SEO: Titel/Beschreibungen, Open Graph, `sitemap.xml`, strukturierte Daten (LocalBusiness + Events), `_redirects`
-- [x] Cookie-Banner + GA4 mit Consent Mode (vorbereitet, aktiv sobald `PUBLIC_GA_ID` gesetzt ist; GA lädt erst nach Zustimmung)
+- [x] Besucherstatistik mit Cloudflare Web Analytics (aktiv, sobald `PUBLIC_CF_ANALYTICS_TOKEN` gesetzt ist). Cookie-Banner + GA4 entfernt
 - [x] Nächtlicher Neu-Build (GitHub Action + Cloudflare Deploy Hook), damit vergangene Termine verschwinden
 - [ ] Barrierefreiheit: Kontraste, Alt-Texte, Tastaturbedienung
 
@@ -306,10 +306,10 @@ Weil es schnell gehen soll, laufen die Phasen teilweise **parallel**. Grobe Sch�
 
 ### Phase 5 – Recht & Qualität
 
-- [ ] Impressum + Datenschutz mit echten Daten (✅ Entwürfe im Repo, 05.12.; offen: Betreiberdaten, GA4-Speicherdauer, Prüfung mit WKO/LK-Muster)
-- [ ] GA4-Property anlegen, Mess-ID als Build-Variable `PUBLIC_GA_ID` bei Cloudflare eintragen, Datenschutzerklärung um GA4 ergänzen
+- [ ] Impressum + Datenschutz mit echten Daten (✅ Entwürfe im Repo, 05.12.; offen: Betreiberdaten, Prüfung mit WKO/LK-Muster)
+- [ ] Cloudflare Web Analytics: Site anlegen, Token als Build-Variable `PUBLIC_CF_ANALYTICS_TOKEN` eintragen; zum Livegang Hostname auf `www.hoferlebnis.at` ändern
 - [ ] Lighthouse-Check (Ziel 90+), Test auf Handy/Tablet (✅ 05.12.: Leistung, Barrierefreiheit, Best Practices 100 auf Handy und Desktop; SEO 100 mit `PUBLIC_LIVE=true`, vorher absichtlich gesperrt. Offen: Test auf echtem Handy/Tablet)
-- [ ] Formular-Test, Cookie-Banner-Test (lädt GA erst nach Zustimmung?), Links + Weiterleitungen prüfen
+- [ ] Formular-Test, Statistik-Test (Aufrufe erscheinen im Cloudflare-Dashboard?), Links + Weiterleitungen prüfen
 - [ ] **Abhängigkeiten überwachen** (✅ `dependabot.yml` + wöchentliche `pnpm audit`-Action im Repo; offen: Gabriel schaltet die Alerts in den Einstellungen ein): GitHub Dependabot einschalten (Repo → Settings → Advanced Security: „Dependabot alerts“ + „Dependabot security updates“). Dazu `.github/dependabot.yml`: wöchentliche, gruppierte Update-PRs für npm/pnpm und GitHub Actions. Sicherheitswarnungen kommen per Mail an Gabriel, jedes Update läuft als PR mit Cloudflare-Vorschau. Optional zusätzlich eine wöchentliche GitHub Action mit `pnpm audit`, die bei Funden fehlschlägt (GitHub schickt dann eine Mail)
 
 ### Phase 6 – Livegang

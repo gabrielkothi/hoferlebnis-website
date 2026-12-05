@@ -37,7 +37,10 @@ const isHome = data._sys.filename === 'startseite';
         </p>
       )}
       <h1
-        class:list={['text-5xl leading-none sm:text-6xl', isHome && 'lg:text-hero']}
+        class:list={[
+          'text-5xl leading-none break-words hyphens-auto sm:text-6xl',
+          isHome && 'lg:text-hero',
+        ]}
         data-tina-field={tinaField(data, 'title')}
       >
         {data.title}
