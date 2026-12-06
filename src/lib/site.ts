@@ -9,7 +9,6 @@ export const navigation = [
   { href: '/', label: 'Start' },
   { href: '/angebote', label: 'Angebote' },
   { href: '/termine', label: 'Termine' },
-  { href: '/fotos', label: 'Fotos' },
   { href: '/ueber-uns', label: 'Über uns' },
   { href: '/anfahrt', label: 'Anfahrt' },
   { href: '/kontakt', label: 'Kontakt' },

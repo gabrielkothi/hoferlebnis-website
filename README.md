@@ -47,7 +47,6 @@ content/              Inhalte (das bearbeitet der Admin)
   pages/              Startseite, Über uns, Anfahrt, Kontakt, Impressum, Datenschutz
   offers/             je Angebot eine Datei (Dateiname = Adresse, z. B. /angebote/kindergeburtstag)
   events/             je Termin eine Datei (vergangene werden automatisch ausgeblendet)
-  albums/             je Fotoalbum eine Datei
   settings.json       Name, Logo, Kontaktdaten, Facebook
 public/
   uploads/            Bilder, die im Admin hochgeladen werden

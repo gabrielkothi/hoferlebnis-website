@@ -7,7 +7,7 @@ export const events: Collection = {
   label: 'Termine',
   path: 'content/events',
   format: 'md',
-  defaultItem: () => ({ fullyBooked: false }),
+  defaultItem: () => ({ fullyBooked: false, dateTentative: false }),
   ui: {
     router: () => '/termine',
     // Filename from date and title, e.g. 2027-03-23-ostertreff
@@ -32,7 +32,21 @@ export const events: Collection = {
       name: 'date',
       label: 'Datum und Beginn',
       required: true,
+      description:
+        'Steht das Datum noch nicht fest, ein ungefähres Datum wählen (für die Reihenfolge und das automatische Ausblenden) und unten „Datum noch nicht fix“ anhaken.',
       ui: { dateFormat: 'DD.MM.YYYY', timeFormat: 'HH:mm' },
+    },
+    {
+      type: 'boolean',
+      name: 'dateTentative',
+      label: 'Datum noch nicht fix',
+      description: 'Statt Datum und Uhrzeit wird nur der Monat und der Hinweis darunter angezeigt.',
+    },
+    {
+      type: 'string',
+      name: 'dateNote',
+      label: 'Hinweis statt Datum',
+      description: 'Nur bei „Datum noch nicht fix“, z. B. „In der Karwoche, Termin folgt“.',
     },
     {
       type: 'string',

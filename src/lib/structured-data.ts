@@ -61,23 +61,28 @@ function endDate(event: Event): string | undefined {
   return `${day}T${hours.padStart(2, '0')}:${minutes}:00${viennaOffset(start)}`;
 }
 
-/** One schema.org Event per upcoming event (events page). */
+/**
+ * One schema.org Event per upcoming event (events page). Events without a fixed date
+ * are left out: their date is only a placeholder and must not be published as fact.
+ */
 export function events(list: Event[], settings: Settings, site: URL) {
-  return list.map((event) => ({
-    '@context': 'https://schema.org',
-    '@type': 'Event',
-    name: event.title,
-    startDate: event.date,
-    endDate: endDate(event),
-    eventStatus: 'https://schema.org/EventScheduled',
-    eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
-    location: {
-      '@type': 'Place',
-      name: event.location || settings.name,
-      address: postalAddress(settings),
-    },
-    image: event.image?.src ? [new URL(event.image.src, site).href] : undefined,
-    organizer: { '@type': 'Organization', name: settings.name, url: site.href },
-    url: new URL('/termine', site).href,
-  }));
+  return list
+    .filter((event) => !event.dateTentative)
+    .map((event) => ({
+      '@context': 'https://schema.org',
+      '@type': 'Event',
+      name: event.title,
+      startDate: event.date,
+      endDate: endDate(event),
+      eventStatus: 'https://schema.org/EventScheduled',
+      eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+      location: {
+        '@type': 'Place',
+        name: event.location || settings.name,
+        address: postalAddress(settings),
+      },
+      image: event.image?.src ? [new URL(event.image.src, site).href] : undefined,
+      organizer: { '@type': 'Organization', name: settings.name, url: site.href },
+      url: new URL('/termine', site).href,
+    }));
 }

@@ -2,7 +2,7 @@
  * Content loaders for all Tina collections.
  *
  * Everything that should be editable in the admin's visual editor goes through
- * `loadEditable()` and `requestWithMetadata()`. Lists (offers overview, events, albums)
+ * `loadEditable()` and `requestWithMetadata()`. Lists (offers overview, events)
  * are loaded directly.
  */
 import { requestWithMetadata } from '@tinacms/astro';
@@ -10,8 +10,6 @@ import { requestWithMetadata } from '@tinacms/astro';
 import client from '../../tina/__generated__/client';
 import { type ContentSnapshot, type SnapshotCollection, snapshotKey } from './content-snapshot';
 import type {
-  AlbumConnectionQuery,
-  AlbumQuery,
   EventConnectionQuery,
   EventQuery,
   OfferConnectionQuery,
@@ -23,7 +21,6 @@ import type {
 export type Page = PageQuery['page'];
 export type Offer = OfferQuery['offer'];
 export type Event = EventQuery['event'];
-export type Album = AlbumQuery['album'];
 export type Settings = SettingsQuery['settings'];
 
 const snapshots = import.meta.glob<ContentSnapshot>('/src/generated/content-snapshot.json', {
@@ -105,10 +102,6 @@ const viennaDay = (date: Date) =>
 export const getEventConnection = () =>
   loadEditable('events', 'all', () => client.queries.eventConnection({ first: 200 }));
 
-/** All albums, with metadata for the visual editor (sort with `sortAlbums()`). */
-export const getAlbumConnection = () =>
-  loadEditable('albums', 'all', () => client.queries.albumConnection({ first: 100 }));
-
 /**
  * Upcoming events, earliest first. Events of today are still shown, past events
  * drop out automatically (relative to the time of the build or the editor request).
@@ -120,13 +113,4 @@ export function upcomingEvents(data: EventConnectionQuery | undefined): Event[] 
     .sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime());
 }
 
-/** Photo albums, newest first. */
-export function sortAlbums(data: AlbumConnectionQuery | undefined): Album[] {
-  return toNodes<Album>(data?.albumConnection.edges).sort(
-    (a, b) => new Date(b.date ?? 0).getTime() - new Date(a.date ?? 0).getTime(),
-  );
-}
-
 export const getUpcomingEvents = async () => upcomingEvents((await getEventConnection()).data);
-
-export const getAlbums = async () => sortAlbums((await getAlbumConnection()).data);

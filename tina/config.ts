@@ -1,6 +1,5 @@
 import { defineConfig } from 'tinacms';
 
-import { albums } from './collections/albums';
 import { events } from './collections/events';
 import { offers } from './collections/offers';
 import { pages } from './collections/pages';
@@ -28,6 +27,6 @@ export default defineConfig({
     accept: ['jpg', 'jpeg', 'png', 'webp', 'avif'],
   },
   schema: {
-    collections: [pages, offers, events, albums, settings],
+    collections: [pages, offers, events, settings],
   },
 });

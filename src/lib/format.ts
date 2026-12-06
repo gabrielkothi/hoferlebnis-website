@@ -28,6 +28,12 @@ export const formatMonthShort = (iso: string) =>
     .replace('.', '')
     .toUpperCase();
 
+/** Month and year, e.g. „März 2027“ (events without a fixed date). */
+export const formatMonthYear = (iso: string) =>
+  new Intl.DateTimeFormat(locale, { month: 'long', year: 'numeric', timeZone }).format(
+    new Date(iso),
+  );
+
 /** Phone number for display: non-breaking spaces, so the number never wraps across lines. */
 export const formatPhone = (number: string) => number.replace(/ /g, '\u00a0');
 
