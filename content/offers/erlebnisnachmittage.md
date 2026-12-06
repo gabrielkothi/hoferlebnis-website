@@ -6,7 +6,7 @@ order: 1
 image:
   src: /uploads/erlebnisnachmittage.jpg
   alt: Kinder backen gemeinsam am Tisch
-signup: 'Ruf uns spätestens eine Woche vorher an. Für Kinder von [ALTER] bis [ALTER] Jahren, Dauer ca. [DAUER] Stunden.'
+signup: 'Für Kinder ab dem Kindergartenalter, Dauer ca. 2,5 Stunden.'
 description: 'Erlebnisnachmittage am Bauernhof in Münzkirchen: Ostertreff, Kürbisfest und „So duftet Weihnachten“ mit Basteln, Backen und Tieren für Kinder.'
 ---
 
