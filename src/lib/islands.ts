@@ -8,7 +8,6 @@ import type { IslandRegistry } from '@tinacms/astro/experimental';
 import { tinaField } from '@tinacms/astro/tina-field';
 
 import AboutTeaser from '../components/AboutTeaser.astro';
-import AlbumList from '../components/AlbumList.astro';
 import EventList from '../components/EventList.astro';
 import Footer from '../components/Footer.astro';
 import OfferList from '../components/OfferList.astro';
@@ -18,14 +17,12 @@ import OfferContent from '../components/OfferContent.astro';
 import PageContent from '../components/PageContent.astro';
 import {
   type Event,
-  getAlbumConnection,
   getEventConnection,
   getOffer,
   getOfferConnection,
   getPage,
   getSettings,
   type Page,
-  sortAlbums,
   upcomingEvents,
   visibleOffers,
 } from './content';
@@ -118,13 +115,5 @@ export const islands = {
         upcomingEvents((data as { data?: Parameters<typeof upcomingEvents>[0] }).data),
         params.get('variant') === 'home' ? 'home' : 'page',
       ),
-  },
-  albums: {
-    fetch: () => getAlbumConnection(),
-    component: AlbumList,
-    wrapper: { tag: 'div', className: 'flex flex-col gap-12' },
-    propsFromData: (data) => ({
-      albums: sortAlbums((data as { data?: Parameters<typeof sortAlbums>[0] }).data),
-    }),
   },
 } satisfies IslandRegistry;

@@ -159,7 +159,6 @@ Mama (Tina-Admin) ────────────────────�
   /angebote/ausfluege
   /angebote/vermietung
 /termine                Termine & Veranstaltungen (ersetzt "Aktuelles")
-/fotos                  Galerie (Alben)
 /anfahrt                Karte, Wegbeschreibung, Parken
 /kontakt                Formular + Kontaktdaten
 /impressum              NEU
@@ -181,8 +180,8 @@ Siehe `README.md` (Abschnitte „Ordner“ und „Konventionen“). Code ist auf
 - [ ] **Visuelles Bearbeiten**: Der Admin sieht aus wie die Website, Text anklicken und ändern
 - [ ] Nur sinnvolle Felder bearbeitbar (Überschrift, Text, Bild, Preis), **Layout ist geschützt**
 - [ ] Bilder hochladen per Drag & Drop oder vom Handy. Bildbeschreibung ist Pflicht, Hinweis auf maximale Dateigröße (sehr große Fotos vorher verkleinern, Repo-Größe im Auge behalten)
-- [ ] **Termine**: Vorlage mit Titel, Datum, Uhrzeit, Ort/Treffpunkt, Text, Bild, „ausgebucht“-Haken
-- [ ] **Fotos**: Alben anlegen, Bilder sortieren
+- [x] **Termine**: Vorlage mit Titel, Datum, Uhrzeit, Ort/Treffpunkt, Text, Bild, „ausgebucht“-Haken; „Datum noch nicht fix“ mit Hinweistext (06.12.)
+- [x] ~~**Fotos**: Alben anlegen, Bilder sortieren~~ → Seite „Fotos“ auf Wunsch der Familie entfernt (06.12., Datenschutz/Aufwand); Bilder nur noch bei den Angeboten
 - [ ] **Einstellungen** an einer Stelle: Telefon, E-Mail, Adresse, Facebook-Link, **Logo**
 - [ ] Feldbeschriftungen und Hilfetexte auf Deutsch (im Tina-Schema)
 - [ ] Hinweis im Admin: „Nach dem Speichern ist die Änderung in ca. 1–2 Minuten online“

@@ -2,7 +2,13 @@
 import { tinaField } from '@tinacms/astro/tina-field';
 
 import type { Event } from '../lib/content';
-import { formatDateLong, formatDay, formatMonthShort, formatTime } from '../lib/format';
+import {
+  formatDateLong,
+  formatDay,
+  formatMonthShort,
+  formatMonthYear,
+  formatTime,
+} from '../lib/format';
 import RichText from './RichText.astro';
 
 interface Props {
@@ -25,10 +31,10 @@ const { events, compact = false, headingLevel: Heading = 'h2', emptyClass } = As
         <div
           class="flex size-16 shrink-0 flex-col items-center justify-center rounded-full bg-sun leading-none sm:size-20"
           aria-hidden="true"
-          data-tina-field={tinaField(event, 'date')}
+          data-tina-field={tinaField(event, event.dateTentative ? 'dateTentative' : 'date')}
         >
           <span class="font-display text-2xl font-extrabold sm:text-3xl">
-            {formatDay(event.date)}
+            {event.dateTentative ? '?' : formatDay(event.date)}
           </span>
           <span class="text-xs font-extrabold sm:text-sm">{formatMonthShort(event.date)}</span>
         </div>
@@ -45,10 +51,16 @@ const { events, compact = false, headingLevel: Heading = 'h2', emptyClass } = As
             )}
           </Heading>
           <p class="text-base">
-            <time datetime={event.date} data-tina-field={tinaField(event, 'date')}>
-              {formatDateLong(event.date)}, {formatTime(event.date)}
-              {event.endTime && ` bis ${event.endTime}`} Uhr
-            </time>
+            {event.dateTentative ? (
+              <span data-tina-field={tinaField(event, 'dateNote')}>
+                {event.dateNote || `Voraussichtlich ${formatMonthYear(event.date)}, Termin folgt`}
+              </span>
+            ) : (
+              <time datetime={event.date} data-tina-field={tinaField(event, 'date')}>
+                {formatDateLong(event.date)}, {formatTime(event.date)}
+                {event.endTime && ` bis ${event.endTime}`} Uhr
+              </time>
+            )}
             {event.location && (
               <>
                 {' · '}
