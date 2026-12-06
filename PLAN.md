@@ -21,7 +21,8 @@ Umsetzungsplan für den kompletten Neubau von **www.hoferlebnis.at** (Erlebnisba
 - **Live-Vorschau:** https://hoferlebnis-website.kothbauergabriel.workers.dev (Cloudflare Workers Builds, `noindex`), Vorschau-Link pro Pull Request.
 - **Phase 3 (Teil 2):** nächtlicher Neu-Build. (Cookie-Banner + GA4 waren vorbereitet, am 05.12. durch Cloudflare Web Analytics ersetzt, siehe 3.5.)
 - **Phase 4 (05.12.2026):** Tina Cloud läuft live (Login über GitHub, Speichern committet auf `main`). Visuelles Bearbeiten auf allen Seiten inkl. Termine, Fotos und Angebots-Karten. Tina Cloud lehnt Abfragen aus dem Worker mit 403 ab, daher liest der Editor aus einer Build-Kopie (`content-snapshot`).
-- **Nächster Schritt:** Phase 5. Mamas Zugang (Einladung, Test, Kurzanleitung) macht Gabriel **am Ende**, kurz vor dem Livegang.
+- **Phase 4 abgeschlossen (06.12.2026):** Mama arbeitet selbstständig im Admin. Fotos-Seite auf ihren Wunsch entfernt, Termine ohne fixes Datum möglich (#56).
+- **Nächster Schritt:** Phase 6 – Mama ruft am 07.12. bei Tech-Media an (Auth-Code, Postfächer, Vertrag), danach Anbieter für Domain + E-Mail wählen.
 
 ## 0. Startreife – was zum Programmieren nötig ist (und was nicht)
 
@@ -300,9 +301,9 @@ Weil es schnell gehen soll, laufen die Phasen teilweise **parallel**. Grobe Sch�
 - [x] Inhaltsmodelle: Seiten, Angebote, Termine, Fotoalben, Einstellungen (deutsche Labels)
 - [x] Visuelles Bearbeiten (`tinaField`, `TinaIsland`) auf allen Seiten: Seiten, Angebote (Detail, Karten, Übersichts-Kopf), Termine, Fotos, Kopf-/Fußzeile
 - [x] Tina-Cloud-Account, Projekt mit Repo verbunden, `TINA_CLIENT_ID` / `TINA_TOKEN` als Build-Variablen bei Cloudflare, Tina-App in der Bypass-Liste des Rulesets
-- [ ] **Am Ende (vor Livegang):** Mama in Tina Cloud einladen (app.tina.io → Projekt → Users → Invite; Gratis-Plan = 2 Benutzer)
-- [ ] **Am Ende:** Test mit Mama: 3 Aufgaben selbstständig lösen lassen (Text ändern, Termin anlegen, Foto hochladen), danach Probleme verbessern
-- [ ] **Am Ende:** Kurzanleitung mit Screenshots schreiben
+- [x] **Am Ende (vor Livegang):** Mama in Tina Cloud einladen (app.tina.io → Projekt → Users → Invite; Gratis-Plan = 2 Benutzer)
+- [x] **Am Ende:** Test mit Mama (06.12., alles selbstständig gelöst): 3 Aufgaben selbstständig lösen lassen (Text ändern, Termin anlegen, Foto hochladen), danach Probleme verbessern
+- [x] ~~**Am Ende:** Kurzanleitung mit Screenshots schreiben~~ → nicht nötig, Gabriel hilft im Notfall
 
 ### Phase 5 – Recht & Qualität
 
