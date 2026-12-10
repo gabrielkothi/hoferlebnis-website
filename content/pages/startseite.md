@@ -7,4 +7,4 @@ heroImage:
 description: 'Erlebnisbauernhof Schwarz in Münzkirchen (Bezirk Schärding): Erlebnisnachmittage für Kinder, Schule am Bauernhof, Ausflüge und Räume zum Mieten.'
 ---
 
-Kühe, Kälber, Ziegen und Hasen warten schon. Komm mit deiner Familie, deiner Klasse oder deinen Freunden zu uns nach Münzkirchen
+Kühe, Kälber, Ziegen und Hasen warten schon. Komm mit deiner Familie, deiner Klasse oder deinen Freunden zu uns nach Münzkirchen.
