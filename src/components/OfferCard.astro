@@ -8,100 +8,56 @@ interface Props {
   offer: Offer;
   /** Position in the list; picks colour and tilt */
   index: number;
-  /** Wide card with the image on the left (second row on the home page) */
-  wide?: boolean;
   /** Load the image immediately (cards visible on first screen) */
   eager?: boolean;
 }
 
-const { offer, index, wide = false, eager = false } = Astro.props;
+const { offer, index, eager = false } = Astro.props;
 const colors = ['bg-sun-light', 'bg-grass-light', 'bg-rose', 'bg-sky', 'bg-sand'];
 const tilts = ['sm:-rotate-[1.5deg]', 'sm:rotate-1', 'sm:-rotate-[0.8deg]', '', ''];
 const color = colors[index % colors.length];
-const tilt = wide ? '' : tilts[index % tilts.length];
+const tilt = tilts[index % tilts.length];
 const loading = eager ? 'eager' : 'lazy';
 const href = `/angebote/${offer._sys.filename}`;
 const showNotice = offer.status === 'notice' && offer.notice;
 const hover = 'transition-transform motion-safe:hover:-translate-y-1';
 ---
 
-{wide ? (
-  <a
-    href={href}
-    class:list={[
-      'flex items-center gap-4 rounded-card p-3 text-ink no-underline hover:text-ink sm:gap-5',
-      color,
-      hover,
-    ]}
+<a
+  href={href}
+  class:list={[
+    'flex flex-col gap-3 rounded-card p-3.5 pb-6 text-ink no-underline hover:text-ink',
+    color,
+    tilt,
+    hover,
+  ]}
+>
+  {offer.image?.src && (
+    <Picture
+      src={offer.image.src}
+      alt=""
+      data-tina-field={tinaField(offer, 'image')}
+      sizes="(min-width: 1024px) 360px, (min-width: 640px) 50vw, 100vw"
+      loading={loading}
+      class="h-44 w-full rounded-3xl object-cover sm:h-52"
+    />
+  )}
+  <span
+    class="mx-2.5 font-display text-2xl font-extrabold sm:text-card"
+    data-tina-field={tinaField(offer, 'title')}
   >
-    {offer.image?.src && (
-      <Picture
-        src={offer.image.src}
-        alt=""
-        data-tina-field={tinaField(offer, 'image')}
-        sizes="(min-width: 640px) 176px, 112px"
-        loading={loading}
-        class="h-24 w-28 shrink-0 rounded-2xl object-cover sm:h-36 sm:w-44 sm:rounded-3xl"
-      />
-    )}
-    <span class="flex min-w-0 flex-col">
-      <span
-        class="font-display text-2xl font-extrabold break-words hyphens-auto sm:text-card"
-        data-tina-field={tinaField(offer, 'title')}
-      >
-        {offer.title}
-      </span>
-      {showNotice ? (
-        <span
-          class="text-sm font-extrabold text-tomato-dark sm:text-base"
-          data-tina-field={tinaField(offer, 'notice')}
-        >
-          {offer.notice}
-        </span>
-      ) : (
-        <span class="text-base" data-tina-field={tinaField(offer, 'teaser')}>
-          {offer.teaser}
-        </span>
-      )}
-    </span>
-  </a>
-) : (
-  <a
-    href={href}
-    class:list={[
-      'flex flex-col gap-3 rounded-card p-3.5 pb-6 text-ink no-underline hover:text-ink',
-      color,
-      tilt,
-      hover,
-    ]}
-  >
-    {offer.image?.src && (
-      <Picture
-        src={offer.image.src}
-        alt=""
-        data-tina-field={tinaField(offer, 'image')}
-        sizes="(min-width: 1024px) 360px, (min-width: 640px) 50vw, 100vw"
-        loading={loading}
-        class="h-44 w-full rounded-3xl object-cover sm:h-52"
-      />
-    )}
+    {offer.title}
+  </span>
+  {showNotice ? (
     <span
-      class="mx-2.5 font-display text-2xl font-extrabold sm:text-card"
-      data-tina-field={tinaField(offer, 'title')}
+      class="mx-2.5 text-base font-extrabold text-tomato-dark"
+      data-tina-field={tinaField(offer, 'notice')}
     >
-      {offer.title}
+      {offer.notice}
     </span>
-    {showNotice ? (
-      <span
-        class="mx-2.5 text-base font-extrabold text-tomato-dark"
-        data-tina-field={tinaField(offer, 'notice')}
-      >
-        {offer.notice}
-      </span>
-    ) : (
-      <span class="mx-2.5 text-base" data-tina-field={tinaField(offer, 'teaser')}>
-        {offer.teaser}
-      </span>
-    )}
-  </a>
-)}
+  ) : (
+    <span class="mx-2.5 text-base" data-tina-field={tinaField(offer, 'teaser')}>
+      {offer.teaser}
+    </span>
+  )}
+</a>
