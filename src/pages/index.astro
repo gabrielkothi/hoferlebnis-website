@@ -37,8 +37,8 @@ const site = Astro.site ?? new URL(Astro.url.origin);
     <h2 id="offers-heading" class="text-center text-4xl sm:text-section">
       Was möchtest du erleben?
     </h2>
-    <TinaIsland name="offers" wrapper={islands.offers.wrapper} params={{ variant: 'home' }}>
-      <OfferList offers={offers} variant="home" />
+    <TinaIsland name="offers" wrapper={islands.offers.wrapper}>
+      <OfferList offers={offers} />
     </TinaIsland>
   </section>
 

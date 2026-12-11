@@ -101,9 +101,8 @@ export const islands = {
     fetch: () => getOfferConnection(),
     component: OfferList,
     wrapper: { tag: 'div', className: 'flex flex-col gap-8' },
-    propsFromData: (data, params) => ({
+    propsFromData: (data) => ({
       offers: visibleOffers((data as { data?: Parameters<typeof visibleOffers>[0] }).data),
-      variant: params.get('variant') === 'home' ? 'home' : 'page',
     }),
   },
   events: {
