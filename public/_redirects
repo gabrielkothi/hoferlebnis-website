@@ -3,19 +3,19 @@
 # Specific rules first, the catch-all last.
 
 /index.php                                         /                                  301
-/index.php/ueber-uns                               /ueber-uns                         301
-/index.php/angebot                                 /angebote                          301
-/index.php/angebot/erlebnisnachmittage             /angebote/erlebnisnachmittage      301
-/index.php/angebot/schule-am-bauernhof             /angebote/schule-am-bauernhof      301
-/index.php/angebot/vermietung                      /angebote/vermietung               301
-/index.php/angebot/ausfluege                       /angebote/ausfluege                301
-/index.php/angebot/kindergeburtstag                /angebote                          301
-/index.php/aktuelles                               /termine                           301
+/index.php/ueber-uns                               /ueber-uns/                        301
+/index.php/angebot                                 /angebote/                         301
+/index.php/angebot/erlebnisnachmittage             /angebote/erlebnisnachmittage/     301
+/index.php/angebot/schule-am-bauernhof             /angebote/schule-am-bauernhof/     301
+/index.php/angebot/vermietung                      /angebote/vermietung/              301
+/index.php/angebot/ausfluege                       /angebote/ausfluege/               301
+/index.php/angebot/kindergeburtstag                /angebote/                         301
+/index.php/aktuelles                               /termine/                          301
 /index.php/fotos                                   /                                  301
-/index.php/anfahrt                                 /anfahrt                           301
-/index.php/kontakt                                 /kontakt                           301
-/index.php/impressum                               /impressum                         301
-/index.php/datenschutz                             /datenschutz                       301
+/index.php/anfahrt                                 /anfahrt/                          301
+/index.php/kontakt                                 /kontakt/                          301
+/index.php/impressum                               /impressum/                        301
+/index.php/datenschutz                             /datenschutz/                      301
 /index.php/*                                       /                                  301
 
 # Photo page removed (06.12.2026), keep old links working.
