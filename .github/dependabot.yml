@@ -17,6 +17,11 @@ updates:
     commit-message:
       prefix: 'Abhängigkeiten'
     labels: [dependencies]
+    ignore:
+      # The Node types must match the Node version of the build (.nvmrc).
+      # Major versions are updated by hand together with .nvmrc.
+      - dependency-name: '@types/node'
+        update-types: ['version-update:semver-major']
     groups:
       # TinaCMS packages must be updated together.
       tina:
