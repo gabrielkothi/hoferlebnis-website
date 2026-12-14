@@ -5,7 +5,7 @@ Umsetzungsplan für den kompletten Neubau von **www.hoferlebnis.at** (Erlebnisba
 - **Arbeitsverzeichnis:** `C:\git\HoferlebnisWebsite`
 - **IDE:** Visual Studio Code
 - **Projekt-Board:** https://github.com/users/gabrielkothi/projects/1
-- **Stand:** 04.12.2026, v4 (Phase 0 erledigt, Hosting auf Cloudflare Workers umgestellt)
+- **Stand:** 11.12.2026, v5 (live seit 10.12.2026 auf www.hoferlebnis.at)
 
 ---
 
@@ -22,7 +22,8 @@ Umsetzungsplan für den kompletten Neubau von **www.hoferlebnis.at** (Erlebnisba
 - **Phase 3 (Teil 2):** nächtlicher Neu-Build. (Cookie-Banner + GA4 waren vorbereitet, am 05.12. durch Cloudflare Web Analytics ersetzt, siehe 3.5.)
 - **Phase 4 (05.12.2026):** Tina Cloud läuft live (Login über GitHub, Speichern committet auf `main`). Visuelles Bearbeiten auf allen Seiten inkl. Termine, Fotos und Angebots-Karten. Tina Cloud lehnt Abfragen aus dem Worker mit 403 ab, daher liest der Editor aus einer Build-Kopie (`content-snapshot`).
 - **Phase 4 abgeschlossen (06.12.2026):** Mama arbeitet selbstständig im Admin. Fotos-Seite auf ihren Wunsch entfernt, Termine ohne fixes Datum möglich (#56).
-- **Nächster Schritt:** Phase 6 – Mama ruft am 07.12. bei Tech-Media an (Auth-Code, Postfächer, Vertrag), danach Anbieter für Domain + E-Mail wählen.
+- **Phase 6 – Livegang (10.12.2026):** Domain bei easyname (Mail Business, Inhaberin Sandra Kothbauer), DNS bei Cloudflare, Postfach `info@hoferlebnis.at` bei easyname CloudPit, Website live auf https://www.hoferlebnis.at. SPF, DKIM und DMARC bestehen (Test 11.12.).
+- **Nächster Schritt:** Abschluss mit Tech-Media Ende Dezember (#60). Danach nur noch Pflege (siehe „Danach“).
 
 ## 0. Startreife – was zum Programmieren nötig ist (und was nicht)
 
@@ -133,18 +134,18 @@ Mama (Tina-Admin) ────────────────────�
 - Eingebunden über `PUBLIC_CF_ANALYTICS_TOKEN` (Build-Variable). Im Tina-Editor (iframe) wird nicht gezählt.
 - Verworfen: Google Analytics (Cookies + Banner nötig), Umami Cloud (nur 6 Monate Verlauf), Plausible (kostet ca. 9 $/Monat).
 
-### 3.6 Domain & E-Mail – TODO (parallel, Pflicht erst zum Livegang)
+### 3.6 Domain & E-Mail ✅ (10.–11.12.2026)
 
-- [ ] **Bei Tech-Media klären:** Läuft `@hoferlebnis.at`-E-Mail über sie? Welche Postfächer und Weiterleitungen gibt es? Wer ist eingetragener Domain-Inhaber?
-- [ ] **Auth-Code** (Transfer-Code) für hoferlebnis.at anfordern
-- [ ] **Export der alten Seite** und **Original-Logo** (SVG/hochauflösend) bei Tech-Media anfragen
-- [ ] Anbieter für Domain + E-Mail vergleichen. Kandidaten: österreichische Hoster mit Domain+Mail-Paket (z. B. World4You, easyname) oder reine Mail-Dienste (z. B. Zoho Mail, Proton, Microsoft 365, Google Workspace). Kriterien: Preis, EU-Serverstandort, Webmail + Handy-App für Mama.
-- [ ] DNS-Verwaltung: beim neuen Registrar oder kostenlos bei Cloudflare
-- [ ] Neues Postfach `info@hoferlebnis.at` anlegen, **bevor** die Domain umzieht
-- [ ] Alte E-Mails per IMAP ins neue Postfach umziehen
-- [ ] Domain-Transfer, DNS setzen: MX, SPF, DKIM, DMARC, Website-Einträge für Cloudflare Workers
-- [ ] Senden und Empfangen testen, Handy und PC von Mama umstellen
-- [ ] Erst danach Vertrag bei Tech-Media kündigen
+- [x] **Bei Tech-Media klären:** nur `info@hoferlebnis.at` (ca. 4 GB); Inhaberin laut nic.at Sandra Kothbauer
+- [x] **Auth-Code** angefordert (kam 09.12., wurde nicht gebraucht: easyname hat die Domain bei der Bestellung übernommen)
+- [x] ~~Export der alten Seite und Original-Logo~~ → Inhalte in `docs/inhalte-alte-website.md` gesichert, Logo liegt unter `public/uploads/logo.png`
+- [x] Anbieter gewählt: **easyname Mail Business** (10 GB, `.at` 12 Monate inklusive, danach 35,90 €/Jahr). Codepun-Angebot (WordPress-Betreuung bzw. Domain+Mail 75 € netto) abgelehnt
+- [x] DNS-Verwaltung kostenlos bei **Cloudflare** (Nameserver `jaime`/`may.ns.cloudflare.com`)
+- [x] Neues Postfach `info@hoferlebnis.at` angelegt (Server `web8.wh20.easyname.systems`, IMAP 993 / SMTP 465 SSL)
+- [x] Alte E-Mails mit Thunderbird ins neue Postfach kopiert
+- [x] DNS gesetzt: MX `mx03`/`mx04.secure-mailgate.com`, A `mail-in`, SPF, DKIM (`cloudpit._domainkey`), DMARC `p=none`, `autoconfig`/`autodiscover`
+- [x] Senden und Empfangen getestet (SPF/DKIM/DMARC PASS), Handy und PC von Mama umgestellt
+- [ ] Ende Dezember: Tech-Media Bescheid geben, alte DNS-Einträge (`mail`, `*` → 23.88.26.198) und `ip4:23.88.26.198` im SPF entfernen (#60)
 
 > **Wichtig:** Die Domain zieht erst um, wenn das neue Postfach bereit ist, sonst gehen E-Mails verloren. Die Anfrage an Tech-Media sollte **sofort** rausgehen, weil die Antwort dauern kann.
 
@@ -276,7 +277,7 @@ Weil es schnell gehen soll, laufen die Phasen teilweise **parallel**. Grobe Sch�
 - [ ] Neue eigene Fotos sammeln (alte Fotos sind nur ca. 530 px breit; neue Querformat-Fotos verbessern auch das Teilen-Vorschaubild)
 - [x] Texte auf „du/ihr“ umschreiben, kürzer, klare Aufrufe („Jetzt anfragen“)
 - [x] Impressumsdaten liefern (Abschnitt 7)
-- [ ] **TODO:** Alter (von–bis) und Dauer der Erlebnisnachmittage. Auf der Seite stehen noch die Platzhalter `[ALTER]`/`[DAUER]`, **muss vor dem Livegang ersetzt werden**
+- [x] Alter und Dauer der Erlebnisnachmittage eingetragen („ab dem Kindergartenalter, Dauer ca. 2,5 Stunden“)
 
 ### Phase 2 – Design
 
@@ -313,17 +314,19 @@ Weil es schnell gehen soll, laufen die Phasen teilweise **parallel**. Grobe Sch�
 - [ ] Formular-Test, Statistik-Test, Links + Weiterleitungen prüfen (✅ 05.12.: Statistik zählt, 73 interne Adressen ohne Fehler, alte `index.php`-Adressen leiten mit 301 weiter. Offen: Formular-Test mit echter Hof-Adresse zum Livegang)
 - [ ] **Abhängigkeiten überwachen** (✅ `dependabot.yml` + wöchentliche `pnpm audit`-Action im Repo; offen: Gabriel schaltet die Alerts in den Einstellungen ein): GitHub Dependabot einschalten (Repo → Settings → Advanced Security: „Dependabot alerts“ + „Dependabot security updates“). Dazu `.github/dependabot.yml`: wöchentliche, gruppierte Update-PRs für npm/pnpm und GitHub Actions. Sicherheitswarnungen kommen per Mail an Gabriel, jedes Update läuft als PR mit Cloudflare-Vorschau. Optional zusätzlich eine wöchentliche GitHub Action mit `pnpm audit`, die bei Funden fehlschlägt (GitHub schickt dann eine Mail)
 
-### Phase 6 – Livegang
+### Phase 6 – Livegang ✅ (10.12.2026)
 
-- [ ] Voraussetzung: Domain im eigenen Account, E-Mail läuft beim neuen Anbieter
-- [ ] Cloudflare Web Analytics: Hostname auf `www.hoferlebnis.at` ändern
-- [ ] Domain im Cloudflare Worker verbinden, HTTPS, Weiterleitung `hoferlebnis.at` → `www.hoferlebnis.at`
-- [ ] `PUBLIC_LIVE=true` setzen (entfernt `noindex`, gibt `robots.txt` frei)
-- [ ] Forminit: Konto-E-Mail auf `info@hoferlebnis.at` ändern (Gratis-Plan schickt nur an die Konto-Adresse) oder Konto neu mit `info@` anlegen und Formular-ID bei Cloudflare tauschen; Redirect und Authorized domain auf `www.hoferlebnis.at`
-- [ ] Alte Joomla-Seite sichern, danach abschalten
-- [ ] Google Search Console einrichten, Sitemap einreichen
+- [x] Voraussetzung: Domain im eigenen Account, E-Mail läuft beim neuen Anbieter
+- [x] Cloudflare Web Analytics: Hostname auf `www.hoferlebnis.at` geändert (Token unverändert)
+- [x] `hoferlebnis.at` und `www.hoferlebnis.at` als Custom Domains am Worker, Always Use HTTPS, Redirect Rule `https://hoferlebnis.at/*` → `https://www.hoferlebnis.at/${1}` (301)
+- [x] `PUBLIC_LIVE=true` gesetzt (kein `noindex`, `robots.txt` frei)
+- [x] Tina Cloud: Site URL `https://www.hoferlebnis.at` ergänzt, Bearbeiten auf www getestet
+- [x] Forminit: Benachrichtigung an `info@hoferlebnis.at`, Redirect `/kontakt/danke/`, erlaubte Domain www, Test erfolgreich
+- [ ] Alte Joomla-Seite abschalten → macht Tech-Media Ende Dezember (Inhalte gesichert, #60)
+- [x] Google Search Console (Domain-Property über Cloudflare bestätigt), Sitemap eingereicht
 - [x] **Mail, wenn die Website ausfällt:** Better Stack eingerichtet (05.12.): Monitor „Hoferlebnis Website“, Stichwort `Erlebnisbauernhof`, GET, alle 3 Minuten, Europa + Nordamerika, Mail an Gabriel. Ablauf von SSL/Domain nur im Bezahl-Plan (nicht genutzt; Cloudflare erneuert SSL automatisch)
-- [ ] **Better Stack: Monitor-URL** von `…workers.dev/` auf `https://www.hoferlebnis.at/` umstellen
+- [x] **Better Stack: Monitor-URL** auf `https://www.hoferlebnis.at/` umgestellt
+- [x] Weiterleitungen der alten Adressen ohne Zwischensprung (#58), Startseite zeigt Angebote wie `/angebote` (#59)
 
 ### Danach
 
@@ -334,12 +337,12 @@ Weil es schnell gehen soll, laufen die Phasen teilweise **parallel**. Grobe Sch�
 
 ## 10. Noch offen
 
-| #   | Frage / TODO                                                                          | Wer                  | Blockiert            |
-| --- | ------------------------------------------------------------------------------------- | -------------------- | -------------------- |
-| 1   | E-Mail bei Tech-Media? Postfächer, Domain-Inhaber, Auth-Code, Export, Logo            | Familie / Tech-Media | Livegang             |
-| 2   | Anbieter für Domain + E-Mail auswählen                                                | Gabriel              | Livegang             |
-| 3   | ~~Impressumsdaten~~ → eingetragen (05.12.)                                            | Familie              | –                    |
-| 4   | Neue Fotos (Einverständnis bei Kinderfotos liegt vor)                                 | Familie              | – (alte Fotos gehen) |
-| 8   | Alter und Dauer der Erlebnisnachmittage (`[ALTER]`/`[DAUER]` auf der Seite)           | Familie              | Livegang             |
-| 6   | ~~Formular-Dienst auswählen~~ → Forminit                                              | Gabriel              | Phase 3              |
-| 7   | ~~Kindergeburtstag~~ → bleibt „mit Hinweis“ (05.12.), steht nicht im Anfrage-Formular | Gabriel              | –                    |
+| #   | Frage / TODO                                                                             | Wer     | Blockiert            |
+| --- | ---------------------------------------------------------------------------------------- | ------- | -------------------- |
+| 1   | ~~Tech-Media: Postfächer, Inhaber, Auth-Code~~ → erledigt; Abschluss Ende Dezember (#60) | Gabriel | –                    |
+| 2   | ~~Anbieter für Domain + E-Mail~~ → easyname Mail Business                                | Gabriel | –                    |
+| 3   | ~~Impressumsdaten~~ → eingetragen (05.12.)                                               | Familie | –                    |
+| 4   | Neue Fotos (Einverständnis bei Kinderfotos liegt vor)                                    | Familie | – (alte Fotos gehen) |
+| 8   | ~~Alter und Dauer der Erlebnisnachmittage~~ → eingetragen                                | Familie | –                    |
+| 6   | ~~Formular-Dienst auswählen~~ → Forminit                                                 | Gabriel | Phase 3              |
+| 7   | ~~Kindergeburtstag~~ → bleibt „mit Hinweis“ (05.12.), steht nicht im Anfrage-Formular    | Gabriel | –                    |
