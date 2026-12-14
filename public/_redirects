@@ -21,3 +21,11 @@
 # Photo page removed (06.12.2026), keep old links working.
 /fotos                                             /                                  301
 /fotos/                                            /                                  301
+
+# Pages of an even older static site that Google still knows (Search Console, 14.12.2026).
+/angebot.html                                      /angebote/                         301
+/kindergeburtstag.html                             /angebote/                         301
+
+# Old sitemap location and the classic favicon path requested by browsers and crawlers.
+/sitemap.xml                                       /sitemap-index.xml                 301
+/favicon.ico                                       /favicon.svg                       301

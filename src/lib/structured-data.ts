@@ -3,6 +3,7 @@
  * Validate with https://validator.schema.org or Google's Rich Results Test.
  */
 import type { Event, Settings } from './content';
+import { richTextToPlain } from './rich-text';
 
 const timeZone = 'Europe/Vienna';
 
@@ -61,6 +62,12 @@ function endDate(event: Event): string | undefined {
   return `${day}T${hours.padStart(2, '0')}:${minutes}:00${viennaOffset(start)}`;
 }
 
+/** The event's own image, otherwise the site's share image. */
+function eventImage(event: Event, settings: Settings, site: URL): string[] | undefined {
+  const src = event.image?.src ?? settings.shareImage;
+  return src ? [new URL(src, site).href] : undefined;
+}
+
 /**
  * One schema.org Event per upcoming event (events page). Events without a fixed date
  * are left out: their date is only a placeholder and must not be published as fact.
@@ -81,8 +88,9 @@ export function events(list: Event[], settings: Settings, site: URL) {
         name: event.location || settings.name,
         address: postalAddress(settings),
       },
-      image: event.image?.src ? [new URL(event.image.src, site).href] : undefined,
+      description: richTextToPlain(event.body) || undefined,
+      image: eventImage(event, settings, site),
       organizer: { '@type': 'Organization', name: settings.name, url: site.href },
-      url: new URL('/termine', site).href,
+      url: new URL('/termine/', site).href,
     }));
 }
